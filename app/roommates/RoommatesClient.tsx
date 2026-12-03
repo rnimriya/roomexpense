@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -11,7 +12,7 @@ import { toast } from "sonner";
 import { RoommateForm } from "./RoommateForm";
 import { RemoveRoommateButton } from "./RemoveRoommateButton";
 import { InviteLinkBox } from "./InviteLinkBox";
-import { updateRoommateProfileAction, toggleAdminAction } from "@/app/actions";
+import { updateRoommateProfileAction, toggleAdminAction, setActiveApartmentAction } from "@/app/actions";
 
 const AVATARS = [
   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=250&auto=format&fit=crop",
@@ -28,11 +29,28 @@ export function RoommatesClient({
   apartment,
   members,
   currentUserId,
+  myApartments = [],
 }: {
   apartment: any;
   members: any[];
   currentUserId: string;
+  myApartments?: { id: string; name: string }[];
 }) {
+  const router = useRouter();
+  const [switching, setSwitching] = useState(false);
+
+  const handleSwitchApartment = async (apartmentId: string) => {
+    if (apartmentId === apartment.id || switching) return;
+    setSwitching(true);
+    try {
+      await setActiveApartmentAction(apartmentId);
+      router.refresh();
+    } catch {
+      toast.error("Could not switch apartment.");
+    } finally {
+      setSwitching(false);
+    }
+  };
   const [search, setSearch] = useState("");
   const [inviteOpen, setInviteOpen] = useState(false);
   const [addFormOpen, setAddFormOpen] = useState(false);
@@ -123,6 +141,19 @@ export function RoommatesClient({
         <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 flex justify-between items-center">
           <div>
             <h3 className="font-black text-white text-sm">{apartment.name}</h3>
+            {myApartments.length > 1 && (
+              <select
+                value={apartment.id}
+                disabled={switching}
+                onChange={(e) => handleSwitchApartment(e.target.value)}
+                className="mt-2 bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] font-bold text-zinc-200 outline-none cursor-pointer disabled:opacity-60"
+                aria-label="Switch apartment"
+              >
+                {myApartments.map((a) => (
+                  <option key={a.id} value={a.id}>{a.name}</option>
+                ))}
+              </select>
+            )}
             <p className="text-[10px] text-zinc-455 mt-1 leading-relaxed">
               {apartment.plan === "PRO" 
                 ? "Pro Plan Active (Unlimited roommates)" 
@@ -159,22 +190,23 @@ export function RoommatesClient({
 
           <div className="space-y-3">
             {filteredMembers.map((member) => {
-              const isPhantom = !member.user.email || !["alice@example.com", "bob@example.com", "charlie@example.com"].includes(member.user.email);
+              const isPhantom = !!member.user.isPhantom;
               return (
                 <div key={member.userId} className="flex flex-col gap-3 bg-[#181a1b] p-4.5 rounded-[20px] border border-zinc-900">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3.5 min-w-0">
                       <Avatar className="h-10 w-10 border border-zinc-800 shrink-0 overflow-hidden relative">
-                        {member.user.image && (
-                          <img loading="lazy" width={40} height={40} 
-                            src={member.user.image} 
-                            alt={member.user.name || "Roommate"} 
-                            className="h-full w-full object-cover rounded-full" 
+                        {member.user.image ? (
+                          <img loading="lazy" width={40} height={40}
+                            src={member.user.image}
+                            alt={member.user.name || "Roommate"}
+                            className="h-full w-full object-cover rounded-full"
                           />
+                        ) : (
+                          <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
+                            <User className="h-4 w-4" />
+                          </AvatarFallback>
                         )}
-                        <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-                          <User className="h-4 w-4" />
-                        </AvatarFallback>
                       </Avatar>
                       <div className="min-w-0 flex-1 flex items-center gap-2">
                       <div className="min-w-0">

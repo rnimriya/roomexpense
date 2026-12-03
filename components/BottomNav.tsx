@@ -9,14 +9,10 @@ import { signOut } from "next-auth/react";
 export function BottomNav() {
   const pathname = usePathname();
 
-  // Hide on auth, creation, and invite flows
-  if (
-    pathname === "/login" ||
-    pathname === "/register" ||
-    pathname.startsWith("/expense/new") ||
-    pathname.startsWith("/apartment/new") ||
-    pathname.startsWith("/invite")
-  ) {
+  // Show only inside the signed-in app (hidden on auth pages, 404s, creation/invite flows)
+  const appRoutes = ["/dashboard", "/activity", "/roommates", "/settle", "/profile"];
+  const inApp = appRoutes.some((r) => pathname === r || pathname.startsWith(r + "/")) || /^\/expense\/[^/]+$/.test(pathname);
+  if (!inApp) {
     return null;
   }
 

@@ -91,13 +91,14 @@ export default async function DashboardPage() {
       <div className="pt-8 pb-4 px-6 flex justify-between items-center border-b border-zinc-900 bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="flex items-center gap-2">
           <Avatar className="h-8 w-8 border border-[#82d0ad]/20 overflow-hidden relative">
-            {me?.image && (
+            {me?.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={me.image} alt={session.user.name || "User"} width={32} height={32} loading="lazy" className="h-full w-full object-cover rounded-full" />
+            ) : (
+              <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
+                <User className="h-4 w-4" />
+              </AvatarFallback>
             )}
-            <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-              <User className="h-4 w-4" />
-            </AvatarFallback>
           </Avatar>
           <h1 className="text-base font-black tracking-wide text-white">
             <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
@@ -170,13 +171,14 @@ export default async function DashboardPage() {
                 >
                   <div className="flex items-center gap-3.5">
                     <Avatar className="h-10 w-10 border border-zinc-800 overflow-hidden relative shrink-0">
-                      {rUser.image && (
+                      {rUser.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={rUser.image} alt={rUser.name || "Roommate"} width={40} height={40} loading="lazy" className="h-full w-full object-cover rounded-full" />
+                      ) : (
+                        <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
+                          <User className="h-4 w-4" />
+                        </AvatarFallback>
                       )}
-                      <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-                        <User className="h-4 w-4" />
-                      </AvatarFallback>
                     </Avatar>
                     <div>
                       <h4 className="font-extrabold text-zinc-150 text-sm leading-tight">{rUser.name}</h4>
@@ -263,7 +265,7 @@ export default async function DashboardPage() {
       {/* Floating Action Button (FAB) */}
       <Link
         href="/expense/new"
-        className="fixed bottom-22 right-5 z-40 bg-[#82d0ad] text-zinc-950 shadow-xl px-4.5 py-2.5 rounded-full flex items-center justify-center gap-1 font-black text-[10px] tracking-wider uppercase active:scale-95 transition-all select-none border border-zinc-900/50 hover:bg-[#71bda0]"
+        className="fixed bottom-22 right-[max(1.25rem,calc(50%-220px))] z-40 bg-[#82d0ad] text-zinc-950 shadow-xl px-4.5 py-2.5 rounded-full flex items-center justify-center gap-1 font-black text-[10px] tracking-wider uppercase active:scale-95 transition-all select-none border border-zinc-900/50 hover:bg-[#71bda0]"
       >
         <Plus className="h-4 w-4 stroke-[3]" /> Add
       </Link>

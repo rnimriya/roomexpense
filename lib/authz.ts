@@ -1,7 +1,10 @@
 import { getServerSession } from "next-auth";
+import { cookies } from "next/headers";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { cache } from "react";
+
+export const ACTIVE_APARTMENT_COOKIE = "rentify_apt";
 
 /** Returns the signed-in user's id or throws. Never falls back to a seeded user. */
 export async function requireUserId(): Promise<string> {
@@ -11,8 +14,17 @@ export async function requireUserId(): Promise<string> {
   return id;
 }
 
-/** The user's (first) apartment membership, or null. Deduped per request. */
+/** The user's active apartment membership (cookie-selected, else first), or null. Deduped per request. */
 export const getUserMembership = cache(async (userId: string) => {
+  const cookieStore = await cookies();
+  const activeId = cookieStore.get(ACTIVE_APARTMENT_COOKIE)?.value;
+  if (activeId) {
+    const active = await prisma.apartmentMember.findUnique({
+      where: { apartmentId_userId: { apartmentId: activeId, userId } },
+      include: { apartment: true },
+    });
+    if (active) return active;
+  }
   return prisma.apartmentMember.findFirst({
     where: { userId },
     orderBy: { joinedAt: "asc" },

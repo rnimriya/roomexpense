@@ -8,6 +8,7 @@ import { ExportCSVButton } from "@/components/ExportCSVButton";
 import Link from "next/link";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { NotificationsBell } from "@/components/NotificationsBell";
+import { getUserMembership } from "@/lib/authz";
 
 import { formatCurrency as fmt } from "@/lib/format";
 const formatCurrency = (cents: number, currency: string = "USD") => fmt(cents, currency);
@@ -19,11 +20,7 @@ export default async function ActivityPage() {
   const currentUserId = (session.user as { id?: string }).id;
   if (!currentUserId) redirect("/login");
 
-  const membership = await prisma.apartmentMember.findFirst({
-    where: { userId: currentUserId },
-    orderBy: { joinedAt: "asc" },
-    select: { apartmentId: true, apartment: { select: { currency: true } } },
-  });
+  const membership = await getUserMembership(currentUserId);
   if (!membership) redirect("/apartment/new");
   const apartmentId = membership.apartmentId;
   const currency = membership.apartment.currency;
@@ -128,9 +125,9 @@ export default async function ActivityPage() {
         <Link 
           key={idx} 
           href={`/expense/${expense.id}`} 
-          className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between hover:bg-[#1f2122] transition-colors text-left"
+          className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between gap-3 hover:bg-[#1f2122] transition-colors text-left"
         >
-          <div className="flex items-center gap-3.5 min-w-0">
+          <div className="flex items-center gap-3.5 min-w-0 flex-1">
             <div className="relative h-11 w-11 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center shrink-0">
               <IconComp className="h-5 w-5 text-zinc-400" />
             </div>
@@ -160,9 +157,9 @@ export default async function ActivityPage() {
       return (
         <div 
           key={idx} 
-          className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between hover:bg-[#1f2122] transition-colors text-left"
+          className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between gap-3 hover:bg-[#1f2122] transition-colors text-left"
         >
-          <div className="flex items-center gap-3.5 min-w-0">
+          <div className="flex items-center gap-3.5 min-w-0 flex-1">
             <div className="relative h-11 w-11 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center shrink-0">
               <IconComp className="h-5 w-5 text-zinc-400" />
             </div>

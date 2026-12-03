@@ -97,7 +97,7 @@ export default function SettleUpPage() {
         <div className="w-10"></div>
       </div>
 
-      <div className="flex-1 px-6 pt-4 pb-8 overflow-y-auto text-left">
+      <div className="flex-1 px-6 pt-4 pb-36 overflow-y-auto text-left">
         {fetching ? (
           <div className="flex flex-col items-center justify-center h-full text-center">
             <p className="text-zinc-550 font-medium text-xs">Loading your debts...</p>
@@ -122,7 +122,7 @@ export default function SettleUpPage() {
             <div className="space-y-6 flex-1">
               <div>
                 <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-3">WHO DID YOU PAY?</label>
-                <Select value={payeeId} onValueChange={(val) => setPayeeId(val || "")}>
+                <Select value={payeeId} onValueChange={(val) => setPayeeId(val || "")} items={peopleYouOwe.map((p) => ({ value: p.userId, label: `${p.user?.name || "Roommate"} (You owe $${(p.amountOwed / 100).toFixed(2)})` }))}>
                   <SelectTrigger className="w-full h-14 bg-[#1e2021] border-zinc-900 text-sm rounded-xl px-4 focus:ring-[#82d0ad]/20 text-zinc-200">
                     <SelectValue placeholder="Select roommate" />
                   </SelectTrigger>

@@ -9,14 +9,14 @@ import { applyPaidPlan } from "@/lib/payments";
 import { notifyApartmentMembers } from "@/lib/notify";
 
 export async function POST(req: Request) {
-  if (!paypalConfigured()) {
-    return NextResponse.json({ error: "Payments are not configured yet." }, { status: 501 });
-  }
-
   const session = await getServerSession(authOptions);
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) {
     return NextResponse.json({ error: "Not signed in." }, { status: 401 });
+  }
+
+  if (!paypalConfigured()) {
+    return NextResponse.json({ error: "Payments are not configured yet." }, { status: 501 });
   }
 
   let orderId = "";

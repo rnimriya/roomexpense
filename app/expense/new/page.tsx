@@ -65,7 +65,7 @@ export default function AddExpensePage() {
 
   const handleSubmit = async () => {
     setLoading(true);
-    let customSplits: { userId: string; value: number }[] | undefined;
+    let customSplits: { userId: string; amount?: number; percent?: number }[] | undefined;
     let activeSplitType = splitType;
 
     if (selectedTemplateId) {
@@ -77,9 +77,9 @@ export default function AddExpensePage() {
     } else if (splitType === "EXACT") {
       customSplits = members.map((m) => ({
         userId: m.userId,
-        value: Math.round(parseFloat(exactInputs[m.userId] || "0") * 100),
+        amount: Math.round(parseFloat(exactInputs[m.userId] || "0") * 100),
       }));
-      if (customSplits.reduce((s, x) => s + x.value, 0) !== amountCents) {
+      if (customSplits.reduce((s, x) => s + (x.amount ?? 0), 0) !== amountCents) {
         toast.error(`Exact amounts must add up to ${symbol}${formattedAmount}.`);
         setLoading(false);
         return;
@@ -87,9 +87,9 @@ export default function AddExpensePage() {
     } else if (splitType === "PERCENTAGE") {
       customSplits = members.map((m) => ({
         userId: m.userId,
-        value: parseFloat(percentInputs[m.userId] || "0"),
+        percent: parseFloat(percentInputs[m.userId] || "0"),
       }));
-      if (Math.abs(customSplits.reduce((s, x) => s + x.value, 0) - 100) > 0.01) {
+      if (Math.abs(customSplits.reduce((s, x) => s + (x.percent ?? 0), 0) - 100) > 0.01) {
         toast.error("Percentages must add up to 100%.");
         setLoading(false);
         return;

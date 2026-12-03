@@ -7,14 +7,14 @@ import { createPayPalOrder, paypalConfigured } from "@/lib/paypal";
 import { planPriceCents } from "@/lib/plans";
 
 export async function POST(req: Request) {
-  if (!paypalConfigured()) {
-    return NextResponse.json({ error: "Payments are not configured yet." }, { status: 501 });
-  }
-
   const session = await getServerSession(authOptions);
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) {
     return NextResponse.json({ error: "Not signed in." }, { status: 401 });
+  }
+
+  if (!paypalConfigured()) {
+    return NextResponse.json({ error: "Payments are not configured yet." }, { status: 501 });
   }
 
   let plan = "";

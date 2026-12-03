@@ -3,6 +3,8 @@
 import { prisma } from "@/lib/prisma";
 import { effectivePlan } from "@/lib/plans";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { ACTIVE_APARTMENT_COOKIE } from "@/lib/authz";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import { enforceRateLimit, checkRateLimit } from "@/lib/rateLimit";
@@ -520,6 +522,7 @@ export async function addRoommateAction(data: { name: string; email: string; ima
       data: {
         name: data.name.trim(),
         email,
+        isPhantom: true,
         password: hashedPassword,
         image: data.imageUrl || null,
       },
@@ -573,6 +576,9 @@ export async function joinApartmentWithTokenAction(token: string, _userId?: stri
       link: "/roommates",
     });
   }
+
+  const cookieStore = await cookies();
+  cookieStore.set(ACTIVE_APARTMENT_COOKIE, apartment.id, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
 
   revalidatePath("/dashboard");
   return { apartmentId: apartment.id, apartmentName: apartment.name, alreadyMember: isMember };
@@ -677,9 +683,24 @@ export async function createApartmentAction(name: string, _creatorId?: string) {
     },
   });
 
+  const cookieStore = await cookies();
+  cookieStore.set(ACTIVE_APARTMENT_COOKIE, apartment.id, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+
   revalidatePath("/dashboard");
   revalidatePath("/roommates");
   return apartment;
+}
+
+export async function setActiveApartmentAction(apartmentId: string) {
+  const userId = await requireUserId();
+  await requireMembership(userId, apartmentId);
+  const cookieStore = await cookies();
+  cookieStore.set(ACTIVE_APARTMENT_COOKIE, apartmentId, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+  revalidatePath("/dashboard");
+  revalidatePath("/roommates");
+  revalidatePath("/activity");
+  revalidatePath("/settle");
+  return { ok: true as const };
 }
 
 export async function removeRoommateAction(apartmentId: string, userIdToRemove: string) {
@@ -870,7 +891,7 @@ export async function resetPasswordAction(email: string, token: string, newPassw
 
   const hashed = await bcrypt.hash(newPassword, 10);
   await prisma.$transaction([
-    prisma.user.update({ where: { id: user.id }, data: { password: hashed } }),
+    prisma.user.update({ where: { id: user.id }, data: { password: hashed, isPhantom: false } }),
     prisma.verificationToken.deleteMany({ where: { identifier: normalized } }),
   ]);
   return { ok: true as const };
@@ -886,7 +907,7 @@ export async function changePasswordAction(currentPassword: string, newPassword:
   const ok = await bcrypt.compare(currentPassword || "", user.password);
   if (!ok) throw new Error("Current password is incorrect.");
   const hashed = await bcrypt.hash(newPassword, 10);
-  await prisma.user.update({ where: { id: userId }, data: { password: hashed } });
+  await prisma.user.update({ where: { id: userId }, data: { password: hashed, isPhantom: false } });
   return { ok: true as const };
 }
 
