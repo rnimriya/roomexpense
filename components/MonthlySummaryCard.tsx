@@ -1,6 +1,5 @@
 "use client";
 
-import { Receipt, Wallet, ChevronDown } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 
 type SummaryExpense = {
@@ -9,6 +8,8 @@ type SummaryExpense = {
   createdAt: string;
   participants: { userId: string; amountPaid: number; amountOwed: number }[];
 };
+
+const SEGMENT_COLORS = ["#82d0ad", "#71bda0", "#3f3f46", "#27272a"];
 
 export function MonthlySummaryCard({
   expenses,
@@ -37,60 +38,43 @@ export function MonthlySummaryCard({
   const topCategories = Array.from(byCategory.entries())
     .sort((a, b) => b[1] - a[1])
     .slice(0, 4);
-  const maxCategory = topCategories[0]?.[1] ?? 0;
 
   return (
-    <div className="px-6 mb-6">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-base font-bold text-zinc-100 tracking-tight">Monthly Summary</h2>
-        <div className="flex items-center gap-1 bg-[#1e2021] border border-zinc-900 rounded-lg px-2.5 py-1 text-[9px] font-black text-zinc-400 uppercase tracking-widest select-none">
-          {monthName} <ChevronDown className="h-3 w-3" />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3.5">
-        <div className="bg-[#181a1b] border border-zinc-900 p-4.5 rounded-2xl flex flex-col justify-between h-32 text-left">
-          <div className="flex items-center gap-1.5 text-[#82d0ad] text-xs font-bold uppercase tracking-wider">
-            <Receipt className="h-4.5 w-4.5" /> Spending
-          </div>
-          <div>
-            <span className="text-[10px] text-zinc-500 font-bold block mb-0.5 uppercase tracking-widest">Total Spent</span>
-            <span className="text-lg font-black text-white">{formatCurrency(totalGroupSpend, currency)}</span>
-          </div>
-        </div>
-
-        <div className="bg-[#181a1b] border border-zinc-900 p-4.5 rounded-2xl flex flex-col justify-between h-32 text-left">
-          <div className="flex items-center gap-1.5 text-orange-400 text-xs font-bold uppercase tracking-wider">
-            <Wallet className="h-4.5 w-4.5" /> Your Share
-          </div>
-          <div>
-            <span className="text-[10px] text-zinc-550 font-bold block mb-0.5 uppercase tracking-widest">You Owe Share</span>
-            <span className="text-lg font-black text-white">{formatCurrency(yourShare, currency)}</span>
-          </div>
-        </div>
+    <div className="bg-[#181a1b] border border-zinc-800 rounded-2xl p-5 text-left">
+      <h3 className="text-[15px] font-extrabold mb-3.5">{monthName.replace(/ \d{4}$/, "")} Summary</h3>
+      <div className="text-[28px] font-extrabold text-zinc-50 leading-[1.1]">
+        {formatCurrency(totalGroupSpend, currency)}
       </div>
 
       {topCategories.length > 0 && (
-        <div className="mt-3.5 bg-[#181a1b] border border-zinc-900 rounded-2xl p-4.5 text-left">
-          <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mb-3">Top categories</p>
-          <div className="space-y-2.5">
+        <>
+          <div className="flex h-2 bg-zinc-800 rounded-full overflow-hidden mt-2.5 mb-1">
+            {topCategories.map(([category, amount], idx) => (
+              <div
+                key={category}
+                className="h-full"
+                style={{
+                  width: `${totalGroupSpend > 0 ? (amount / totalGroupSpend) * 100 : 0}%`,
+                  backgroundColor: SEGMENT_COLORS[idx % SEGMENT_COLORS.length],
+                }}
+              />
+            ))}
+          </div>
+          <div>
             {topCategories.map(([category, amount]) => (
-              <div key={category}>
-                <div className="flex justify-between text-[11px] mb-1">
-                  <span className="text-zinc-300 font-semibold">{category}</span>
-                  <span className="text-zinc-400 font-bold">{formatCurrency(amount, currency)}</span>
-                </div>
-                <div className="h-1.5 bg-zinc-900 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[#82d0ad] rounded-full"
-                    style={{ width: `${maxCategory > 0 ? Math.round((amount / maxCategory) * 100) : 0}%` }}
-                  />
-                </div>
+              <div key={category} className="flex justify-between text-[13px] py-[7px] text-zinc-300">
+                <span>{category}</span>
+                <b className="text-zinc-50">{formatCurrency(amount, currency)}</b>
               </div>
             ))}
           </div>
-        </div>
+        </>
       )}
+
+      <div className="flex justify-between text-[13px] py-[7px] mt-1 border-t border-zinc-800 text-zinc-400">
+        <span>Your share</span>
+        <b className="text-zinc-50">{formatCurrency(yourShare, currency)}</b>
+      </div>
     </div>
   );
 }
