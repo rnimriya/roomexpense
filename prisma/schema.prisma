@@ -74,18 +74,15 @@ model VerificationToken {
   @@map("verification_tokens")
 }
 
-enum Plan {
-  FREE
-  BASIC
-  PRO
-}
-
+// NOTE: plan stays a String (not a DB enum) — converting String->enum makes
+// `prisma db push` drop/recreate the column, which fails without
+// --accept-data-loss in the Vercel build command. Values: FREE | BASIC | PRO.
 model Apartment {
   id                 String    @id @default(cuid())
   name               String
   inviteLinkToken    String    @unique @default(cuid())
   inviteExpiresAt    DateTime?
-  plan               Plan      @default(FREE)
+  plan               String    @default("FREE")
   currency           String    @default("USD")
   billingProvider    String?
   subscriptionId     String?
