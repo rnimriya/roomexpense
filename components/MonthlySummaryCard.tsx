@@ -40,7 +40,7 @@ export function MonthlySummaryCard({
   const maxCategory = topCategories[0]?.[1] ?? 0;
 
   return (
-    <div className="px-6 mb-6">
+    <div className="w-full">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-base font-bold text-zinc-100 tracking-tight">Monthly Summary</h2>
         <div className="flex items-center gap-1 bg-[#1e2021] border border-zinc-900 rounded-lg px-2.5 py-1 text-[9px] font-black text-zinc-400 uppercase tracking-widest select-none">
