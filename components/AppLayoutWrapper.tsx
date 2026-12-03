@@ -6,6 +6,11 @@ import { BottomNav } from "@/components/BottomNav";
 export function AppLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   
+  // Dashboard (Design B) is full-width with its own sidebar / bottom nav
+  if (pathname === "/dashboard") {
+    return <div className="w-full min-h-screen bg-[#07090d]">{children}</div>;
+  }
+
   // Public landing page is full-width (website style)
   const isLandingPage = pathname === "/";
 

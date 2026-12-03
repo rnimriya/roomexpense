@@ -51,31 +51,29 @@ export function NotificationsBell() {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger
         aria-label="Notifications"
-        className="relative p-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer outline-none"
+        className="relative flex h-[43px] w-[43px] shrink-0 items-center justify-center rounded-[13px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.045)] transition-colors hover:bg-[rgba(255,255,255,0.08)] cursor-pointer outline-none"
       >
-        <Bell className="h-5 w-5 text-zinc-400" />
+        <Bell className="h-[19px] w-[19px] text-[#dbe4ec]" />
         {unread > 0 && (
-          <span className="absolute top-1 right-1 h-4 min-w-4 px-0.5 bg-red-500 rounded-full border-2 border-zinc-950 flex items-center justify-center text-[8px] font-black text-white pointer-events-none">
-            {unread > 9 ? "9+" : unread}
-          </span>
+          <span className="absolute top-[9px] right-[10px] h-[7px] w-[7px] rounded-full bg-[#fb7185] shadow-[0_0_8px_#fb7185] pointer-events-none" />
         )}
       </DialogTrigger>
-      <DialogContent className="bg-zinc-900 border-zinc-800 text-zinc-50 max-w-[90%] rounded-2xl">
+      <DialogContent className="bg-[#0d1117] border-[rgba(255,255,255,0.09)] text-[#f2f5f7] max-w-[90%] rounded-[22px]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 text-zinc-100">
-            <Bell className="h-5 w-5 text-green-500" /> Notifications
+          <DialogTitle className="flex items-center gap-2 text-[#f2f5f7]">
+            <Bell className="h-5 w-5 text-[#5eead4]" /> Notifications
           </DialogTitle>
         </DialogHeader>
         <ScrollArea className="max-h-[320px] mt-4 pr-2">
           {items.length === 0 ? (
-            <p className="text-zinc-550 text-xs text-center py-8 italic">No notifications yet.</p>
+            <p className="text-[#8b96a3] text-xs text-center py-8 italic">No notifications yet.</p>
           ) : (
             <div className="space-y-3">
               {items.map((n) => (
-                <div key={n.id} className="p-3.5 bg-zinc-950 border border-zinc-850 rounded-xl space-y-1">
-                  <p className="text-xs font-bold text-zinc-100">{n.title}</p>
-                  <p className="text-xs text-zinc-300 leading-normal">{n.body}</p>
-                  <p className="text-[10px] text-zinc-500">{new Date(n.createdAt).toLocaleString()}</p>
+                <div key={n.id} className="p-3.5 bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.09)] rounded-[15px] space-y-1">
+                  <p className="text-xs font-bold text-[#f2f5f7]">{n.title}</p>
+                  <p className="text-xs text-[#c9d4de] leading-normal">{n.body}</p>
+                  <p className="text-[10px] text-[#8b96a3]">{new Date(n.createdAt).toLocaleString()}</p>
                 </div>
               ))}
             </div>
