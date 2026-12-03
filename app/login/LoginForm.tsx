@@ -46,10 +46,7 @@ export function LoginForm() {
     <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative overflow-hidden px-6 pb-8 pt-10 justify-between">
       {/* Brand Logo - Mock 4 */}
       <div className="text-center pt-4">
-        <span className="text-xl font-black tracking-[0.25em] text-[#82d0ad] uppercase">
-          RENTIFY
-        </span>
-        <div className="h-0.5 w-10 bg-[#82d0ad] mx-auto mt-1.5 rounded-full" />
+        <img src="/logo.webp" alt="Rentify" className="h-10 w-auto mx-auto" />
       </div>
 
       <div className="max-w-sm mx-auto w-full my-auto">

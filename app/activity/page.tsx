@@ -197,7 +197,7 @@ export default async function ActivityPage() {
             </AvatarFallback>
           </Avatar>
           <h1 className="text-base font-black tracking-wide text-white">
-            <span className="text-[#82d0ad]">Rent</span>ify
+            <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
           </h1>
         </div>
         <div className="flex items-center gap-3">
