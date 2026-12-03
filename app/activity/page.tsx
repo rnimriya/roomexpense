@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ArrowUpRight, ArrowDownLeft, Receipt, Pizza, Utensils, Droplet, Landmark, ShoppingCart } from "lucide-react";
+import { ArrowUpRight, ArrowDownLeft, Receipt, Pizza, Utensils, Droplet, Landmark, ShoppingCart, User } from "lucide-react";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
@@ -193,7 +193,7 @@ export default async function ActivityPage() {
         <div className="flex items-center gap-2">
           <Avatar className="h-8 w-8 border border-[#82d0ad]/20">
             <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-              U
+              <User className="h-4 w-4" />
             </AvatarFallback>
           </Avatar>
           <h1 className="text-base font-black tracking-wide text-white">

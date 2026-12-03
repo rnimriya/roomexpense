@@ -40,7 +40,7 @@ export default async function ProfilePage() {
               <img src={user.image} alt={session.user.name || "User"} width={40} height={40} loading="lazy" className="h-full w-full object-cover rounded-full" />
             )}
             <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-              {session.user.name?.charAt(0) || "U"}
+              <User className="h-4 w-4" />
             </AvatarFallback>
           </Avatar>
           <h1 className="text-base font-black tracking-wide text-white">
@@ -63,7 +63,7 @@ export default async function ProfilePage() {
                   <img src={user.image} alt={session.user.name || "User"} width={40} height={40} loading="lazy" className="h-full w-full object-cover rounded-full" />
                 )}
                 <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-extrabold text-lg">
-                  {session.user.name?.charAt(0) || "U"}
+                  <User className="h-7 w-7" />
                 </AvatarFallback>
               </Avatar>
               <div>

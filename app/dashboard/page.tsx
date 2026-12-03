@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { MonthlySummaryCard } from "@/components/MonthlySummaryCard";
 import { NotificationsBell } from "@/components/NotificationsBell";
-import { Plus, ArrowUpRight, ArrowDownLeft, Receipt, TrendingUp } from "lucide-react";
+import { Plus, ArrowUpRight, ArrowDownLeft, Receipt, TrendingUp, User } from "lucide-react";
 import { getUserMembership, ensureApartmentAdmin } from "@/lib/authz";
 import { getApartmentBalances } from "@/lib/balances";
 import { formatCurrency } from "@/lib/format";
@@ -96,7 +96,7 @@ export default async function DashboardPage() {
               <img src={me.image} alt={session.user.name || "User"} width={32} height={32} loading="lazy" className="h-full w-full object-cover rounded-full" />
             )}
             <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-              {session.user.name?.charAt(0) || "U"}
+              <User className="h-4 w-4" />
             </AvatarFallback>
           </Avatar>
           <h1 className="text-base font-black tracking-wide text-white">
@@ -175,7 +175,7 @@ export default async function DashboardPage() {
                         <img src={rUser.image} alt={rUser.name || "Roommate"} width={40} height={40} loading="lazy" className="h-full w-full object-cover rounded-full" />
                       )}
                       <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-                        {rUser.name?.charAt(0) || "R"}
+                        <User className="h-4 w-4" />
                       </AvatarFallback>
                     </Avatar>
                     <div>

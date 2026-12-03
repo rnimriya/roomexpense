@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Paperclip } from "lucide-react";
+import { Check, Paperclip, User } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { createExpenseAction, getSplitTemplatesAction, getApartmentMembersAction } from "@/app/actions";
@@ -134,7 +134,7 @@ export default function AddExpensePage() {
           {step === 1 ? "Add Expense" : `Step ${step} of 3`}
         </span>
         <Avatar className="h-8 w-8 border border-[#82d0ad]/20">
-          <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">U</AvatarFallback>
+          <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs"><User className="h-4 w-4" /></AvatarFallback>
         </Avatar>
       </div>
 

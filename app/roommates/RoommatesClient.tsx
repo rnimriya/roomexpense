@@ -112,7 +112,7 @@ export function RoommatesClient({
           </button>
           <Avatar className="h-8 w-8 border border-[#82d0ad]/20">
             <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-              U
+              <User className="h-4 w-4" />
             </AvatarFallback>
           </Avatar>
         </div>
@@ -173,7 +173,7 @@ export function RoommatesClient({
                           />
                         )}
                         <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-                          {member.user.name?.charAt(0) || "R"}
+                          <User className="h-4 w-4" />
                         </AvatarFallback>
                       </Avatar>
                       <div className="min-w-0 flex-1 flex items-center gap-2">
