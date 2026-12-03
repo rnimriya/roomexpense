@@ -14,6 +14,16 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Service worker must never be served stale from cache.
+        source: "/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           {

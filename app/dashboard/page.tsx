@@ -12,6 +12,7 @@ import { getUserMembership, ensureApartmentAdmin } from "@/lib/authz";
 import { getApartmentBalances } from "@/lib/balances";
 import { formatCurrency } from "@/lib/format";
 import { lazyTriggerRecurringExpenses, lazyTriggerMonthlySummaryEmail } from "@/app/actions";
+import { after } from "next/server";
 
 export default async function DashboardPage() {
   const session = await getServerSession(authOptions);
@@ -24,10 +25,13 @@ export default async function DashboardPage() {
   if (!membership) redirect("/apartment/new");
   const apartment = membership.apartment;
 
-  await ensureApartmentAdmin(apartment.id);
-  // Lazy cron: post due recurring instances + monthly summary notification.
-  await lazyTriggerRecurringExpenses().catch(() => undefined);
-  await lazyTriggerMonthlySummaryEmail().catch(() => undefined);
+  // Background maintenance (admin self-heal, recurring posts, monthly
+  // summary) runs AFTER the response so it never blocks page load.
+  after(async () => {
+    await ensureApartmentAdmin(apartment.id).catch(() => undefined);
+    await lazyTriggerRecurringExpenses().catch(() => undefined);
+    await lazyTriggerMonthlySummaryEmail().catch(() => undefined);
+  });
 
   const [members, expenses, balancesResult] = await Promise.all([
     prisma.apartmentMember.findMany({

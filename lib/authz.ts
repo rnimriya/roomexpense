@@ -1,6 +1,7 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { cache } from "react";
 
 /** Returns the signed-in user's id or throws. Never falls back to a seeded user. */
 export async function requireUserId(): Promise<string> {
@@ -10,14 +11,14 @@ export async function requireUserId(): Promise<string> {
   return id;
 }
 
-/** The user's (first) apartment membership, or null. */
-export async function getUserMembership(userId: string) {
+/** The user's (first) apartment membership, or null. Deduped per request. */
+export const getUserMembership = cache(async (userId: string) => {
   return prisma.apartmentMember.findFirst({
     where: { userId },
     orderBy: { joinedAt: "asc" },
     include: { apartment: true },
   });
-}
+});
 
 /** Throws unless the user is a member of the apartment. Returns the membership. */
 export async function requireMembership(userId: string, apartmentId: string) {

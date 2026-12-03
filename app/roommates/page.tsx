@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { RoommatesClient } from "./RoommatesClient";
 import { ensureApartmentAdmin } from "@/lib/authz";
 import { effectivePlan } from "@/lib/plans";
+import { after } from "next/server";
 
 export default async function RoommatesPage() {
   const session = await getServerSession(authOptions);
@@ -20,7 +21,9 @@ export default async function RoommatesPage() {
   });
   if (!membership) redirect("/apartment/new");
 
-  await ensureApartmentAdmin(membership.apartmentId);
+  after(async () => {
+    await ensureApartmentAdmin(membership.apartmentId).catch(() => undefined);
+  });
 
   const apartment = await prisma.apartment.findUnique({
     where: { id: membership.apartmentId },

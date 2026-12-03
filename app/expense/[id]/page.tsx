@@ -48,15 +48,16 @@ export default async function ExpenseDetailPage({ params }: { params: Promise<{ 
     redirect("/dashboard");
   }
 
-  const membership = await prisma.apartmentMember.findUnique({
-    where: { apartmentId_userId: { apartmentId: expense.apartmentId, userId: currentUserId } },
-  });
+  const [membership, users] = await Promise.all([
+    prisma.apartmentMember.findUnique({
+      where: { apartmentId_userId: { apartmentId: expense.apartmentId, userId: currentUserId } },
+    }),
+    prisma.user.findMany({
+      where: { apartmentMembers: { some: { apartmentId: expense.apartmentId } } },
+      select: { id: true, name: true, email: true, image: true },
+    }),
+  ]);
   if (!membership) redirect("/dashboard");
-
-  const users = await prisma.user.findMany({
-    where: { apartmentMembers: { some: { apartmentId: expense.apartmentId } } },
-    select: { id: true, name: true, email: true, image: true },
-  });
 
   return (
     <ExpenseDetailClient 

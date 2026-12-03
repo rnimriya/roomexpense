@@ -28,27 +28,27 @@ export default async function ActivityPage() {
   const apartmentId = membership.apartmentId;
   const currency = membership.apartment.currency;
 
-  const users = await prisma.user.findMany({
-    where: { apartmentMembers: { some: { apartmentId } } },
-    select: { id: true, name: true, email: true, image: true },
-  });
-
-  // Exclude soft deleted expenses and templates from activity list
-  const expenses = await prisma.expense.findMany({
-    where: {
-      apartmentId,
-      isDeleted: false,
-      isRecurring: false,
-    },
-    orderBy: { createdAt: "desc" },
-    take: 100,
-  });
-
-  const settlements = await prisma.settlement.findMany({
-    where: { apartmentId },
-    orderBy: { createdAt: "desc" },
-    take: 100,
-  });
+  const [users, expenses, settlements] = await Promise.all([
+    prisma.user.findMany({
+      where: { apartmentMembers: { some: { apartmentId } } },
+      select: { id: true, name: true, email: true, image: true },
+    }),
+    // Exclude soft deleted expenses and templates from activity list
+    prisma.expense.findMany({
+      where: {
+        apartmentId,
+        isDeleted: false,
+        isRecurring: false,
+      },
+      orderBy: { createdAt: "desc" },
+      take: 100,
+    }),
+    prisma.settlement.findMany({
+      where: { apartmentId },
+      orderBy: { createdAt: "desc" },
+      take: 100,
+    }),
+  ]);
 
   // Combine and sort by date descending
   const allActivity = [
