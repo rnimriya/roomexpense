@@ -11,7 +11,7 @@ export function BottomNav() {
 
   // Show only inside the signed-in app (hidden on auth pages, 404s, creation/invite flows)
   const appRoutes = ["/dashboard", "/activity", "/roommates", "/settle", "/profile"];
-  const inApp = appRoutes.some((r) => pathname === r || pathname.startsWith(r + "/")) || /^\/expense\/[^/]+$/.test(pathname);
+  const inApp = appRoutes.some((r) => pathname === r || pathname.startsWith(r + "/")) || /^\/expense\/(?!new$)[^/]+$/.test(pathname);
   if (!inApp) {
     return null;
   }
