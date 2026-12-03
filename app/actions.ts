@@ -1,167 +1,260 @@
 "use server";
 
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
-import { enforceRateLimit } from "@/lib/rateLimit";
+import crypto from "crypto";
+import { enforceRateLimit, checkRateLimit } from "@/lib/rateLimit";
+import {
+  requireUserId,
+  requireMembership,
+  requireUserApartment,
+  ensureApartmentAdmin,
+} from "@/lib/authz";
+import { getApartmentBalances, splitEqual, splitByPercent } from "@/lib/balances";
+import { notifyApartmentMembers, notifyUser } from "@/lib/notify";
+import { sendMail, isMailConfigured } from "@/lib/mail";
+import { formatCurrency } from "@/lib/format";
+import { MIN_PASSWORD_LENGTH } from "@/lib/auth";
+
+const PLAN_LIMITS: Record<string, number> = { FREE: 1, BASIC: 2, PRO: Infinity };
+
+function planLimitError(apartment: { plan: string }, memberCount: number): string | null {
+  if (apartment.plan === "FREE" && memberCount >= PLAN_LIMITS.FREE) {
+    return "PAYWALL_BASIC_TRIGGERED: Adding a 2nd roommate requires a Basic subscription ($2.50 each per month).";
+  }
+  if (apartment.plan === "BASIC" && memberCount >= PLAN_LIMITS.BASIC) {
+    return "PAYWALL_PRO_TRIGGERED: Adding a 3rd roommate requires a Pro subscription ($4/roommate/month).";
+  }
+  return null;
+}
+
+function assertValidAmount(amount: number) {
+  if (!Number.isFinite(amount) || !Number.isInteger(amount) || amount <= 0) {
+    throw new Error("Amount must be a positive amount.");
+  }
+}
+
+function assertValidDescription(description: string) {
+  const d = (description || "").trim();
+  if (!d) throw new Error("Description is required.");
+  if (d.length > 200) throw new Error("Description is too long (max 200 characters).");
+  return d;
+}
 
 export async function createExpenseAction(data: {
-  creatorId: string;
+  creatorId?: string;
   description: string;
   totalAmount: number;
   splitType: "EQUAL" | "EXACT" | "PERCENTAGE";
+  category?: string;
   receiptUrl?: string;
   isRecurring?: boolean;
   recurringInterval?: string;
   customSplits?: { userId: string; percent?: number; amount?: number }[];
 }) {
-  await enforceRateLimit(15, 60000); // Max 15 expense creations per minute per IP
-  const users = await prisma.user.findMany();
-  const numParticipants = users.length;
-  
-  if (numParticipants === 0) throw new Error("No roommates in database to split with");
+  await enforceRateLimit(15, 60000);
+  const creatorId = await requireUserId();
+  const membership = await requireUserApartment(creatorId);
+  const apartmentId = membership.apartmentId;
 
-  // Determine splits
+  assertValidAmount(data.totalAmount);
+  const description = assertValidDescription(data.description);
+  if (data.receiptUrl && !/^https?:\/\//i.test(data.receiptUrl)) {
+    throw new Error("Receipt URL must be an http(s) link.");
+  }
+
+  const members = await prisma.apartmentMember.findMany({
+    where: { apartmentId },
+    select: { userId: true },
+    orderBy: { joinedAt: "asc" },
+  });
+  const memberIds = members.map((m) => m.userId);
+  if (memberIds.length === 0) throw new Error("No roommates in this apartment to split with.");
+
   let participantsData: { userId: string; amountPaid: number; amountOwed: number }[] = [];
 
-  if (data.splitType === "PERCENTAGE" && data.customSplits) {
-    // Percentage Split
-    participantsData = users.map((u: any) => {
-      const custom = data.customSplits?.find(cs => cs.userId === u.id);
-      const percent = custom?.percent || 0;
-      const amountOwed = Math.round((data.totalAmount * percent) / 100);
-      return {
-        userId: u.id,
-        amountPaid: u.id === data.creatorId ? data.totalAmount : 0,
-        amountOwed,
-      };
-    });
+  if (data.splitType === "EXACT") {
+    if (!data.customSplits || data.customSplits.length === 0) {
+      throw new Error("Exact split requires an amount for each roommate.");
+    }
+    const byUser = new Map(data.customSplits.map((cs) => [cs.userId, cs.amount ?? 0]));
+    for (const uid of byUser.keys()) {
+      if (!memberIds.includes(uid)) throw new Error("Split includes someone who is not in this apartment.");
+    }
+    const owed = memberIds.map((uid) => byUser.get(uid) ?? 0);
+    if (owed.some((v) => !Number.isInteger(v) || v < 0)) throw new Error("Split amounts must be zero or positive.");
+    const sum = owed.reduce((a, b) => a + b, 0);
+    if (sum !== data.totalAmount) throw new Error("Exact split amounts must add up to the total amount.");
+    participantsData = memberIds.map((uid, i) => ({
+      userId: uid,
+      amountPaid: uid === creatorId ? data.totalAmount : 0,
+      amountOwed: owed[i],
+    }));
+  } else if (data.splitType === "PERCENTAGE") {
+    if (!data.customSplits || data.customSplits.length === 0) {
+      throw new Error("Percentage split requires a percentage for each roommate.");
+    }
+    const byUser = new Map(data.customSplits.map((cs) => [cs.userId, cs.percent ?? 0]));
+    for (const uid of byUser.keys()) {
+      if (!memberIds.includes(uid)) throw new Error("Split includes someone who is not in this apartment.");
+    }
+    const percents = memberIds.map((uid) => byUser.get(uid) ?? 0);
+    if (percents.some((v) => v < 0 || v > 100)) throw new Error("Percentages must be between 0 and 100.");
+    const sum = percents.reduce((a, b) => a + b, 0);
+    if (Math.abs(sum - 100) > 0.01) throw new Error("Percentages must add up to 100%.");
+    const owed = splitByPercent(data.totalAmount, percents);
+    participantsData = memberIds.map((uid, i) => ({
+      userId: uid,
+      amountPaid: uid === creatorId ? data.totalAmount : 0,
+      amountOwed: owed[i],
+    }));
   } else {
-    // Equal Split (Default fallback)
-    const splitAmount = Math.floor(data.totalAmount / numParticipants);
-    const remainder = data.totalAmount % numParticipants;
-    participantsData = users.map((u: any, i: number) => ({
-      userId: u.id,
-      amountPaid: u.id === data.creatorId ? data.totalAmount : 0,
-      amountOwed: splitAmount + (i === 0 ? remainder : 0),
+    const owed = splitEqual(data.totalAmount, memberIds.length);
+    participantsData = memberIds.map((uid, i) => ({
+      userId: uid,
+      amountPaid: uid === creatorId ? data.totalAmount : 0,
+      amountOwed: owed[i],
     }));
   }
 
-  await prisma.$transaction(async (tx) => {
-    // Setup next recurring date if marked recurring
-    let nextRecurringDate: Date | null = null;
-    if (data.isRecurring && data.recurringInterval === "MONTHLY") {
-      const now = new Date();
-      nextRecurringDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-    }
+  let nextRecurringDate: Date | null = null;
+  if (data.isRecurring && data.recurringInterval === "MONTHLY") {
+    const now = new Date();
+    nextRecurringDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  }
 
-    const expense = await tx.expense.create({
+  const expense = await prisma.$transaction(async (tx) => {
+    const created = await tx.expense.create({
       data: {
-        apartmentId: "a1",
-        creatorId: data.creatorId,
-        description: data.description,
+        apartmentId,
+        creatorId,
+        description,
+        category: (data.category || "General").slice(0, 50),
         totalAmount: data.totalAmount,
         splitType: data.splitType,
-        receiptUrl: data.receiptUrl,
+        receiptUrl: data.receiptUrl || null,
         isRecurring: data.isRecurring || false,
-        recurringInterval: data.recurringInterval,
+        recurringInterval: data.recurringInterval || null,
         nextRecurringDate,
       },
     });
-
     await tx.expenseParticipant.createMany({
-      data: participantsData.map(p => ({
-        expenseId: expense.id,
-        userId: p.userId,
-        amountPaid: p.amountPaid,
-        amountOwed: p.amountOwed,
-      })),
+      data: participantsData.map((p) => ({ expenseId: created.id, ...p })),
     });
+    return created;
+  });
+
+  const creator = await prisma.user.findUnique({ where: { id: creatorId }, select: { name: true } });
+  await notifyApartmentMembers({
+    apartmentId,
+    actorId: creatorId,
+    type: "expense",
+    title: "New expense added",
+    body: `${creator?.name || "A roommate"} added "${description}" (${formatCurrency(data.totalAmount, membership.apartment.currency)}).`,
+    link: `/expense/${expense.id}`,
   });
 
   revalidatePath("/dashboard");
   revalidatePath("/activity");
+  return { id: expense.id };
 }
 
 export async function createSettlementAction(data: {
-  payerId: string;
+  payerId?: string;
   payeeId: string;
   amount: number;
 }) {
-  await enforceRateLimit(15, 60000); // Max 15 settlements per minute per IP
+  await enforceRateLimit(15, 60000);
+  const payerId = await requireUserId();
+  const membership = await requireUserApartment(payerId);
+  const apartmentId = membership.apartmentId;
+
+  assertValidAmount(data.amount);
+  if (!data.payeeId || data.payeeId === payerId) {
+    throw new Error("Choose a roommate to settle with.");
+  }
+  await requireMembership(data.payeeId, apartmentId);
+
+  // Overpayment guard: you cannot settle more than the simplified debt says you owe.
+  const { debts } = await getApartmentBalances(apartmentId);
+  const owed = debts
+    .filter((d) => d.debtor === payerId && d.creditor === data.payeeId)
+    .reduce((sum, d) => sum + d.amount, 0);
+  if (owed <= 0) throw new Error("You do not owe this roommate anything right now.");
+  if (data.amount > owed) {
+    throw new Error(`Amount exceeds what you owe (${formatCurrency(owed, membership.apartment.currency)}).`);
+  }
+
   await prisma.settlement.create({
-    data: {
-      apartmentId: "a1",
-      payerId: data.payerId,
-      payeeId: data.payeeId,
-      amount: data.amount,
-    },
+    data: { apartmentId, payerId, payeeId: data.payeeId, amount: data.amount },
+  });
+
+  const payer = await prisma.user.findUnique({ where: { id: payerId }, select: { name: true } });
+  await notifyUser({
+    userId: data.payeeId,
+    apartmentId,
+    type: "settlement",
+    title: "Settlement received",
+    body: `${payer?.name || "A roommate"} settled ${formatCurrency(data.amount, membership.apartment.currency)} with you.`,
+    link: "/activity",
   });
 
   revalidatePath("/dashboard");
   revalidatePath("/activity");
+  revalidatePath("/settle");
 }
 
-// Lazy Cron Recurring Auto-Posting Check
+// Lazy Cron Recurring Auto-Posting Check (scoped to the caller's apartment, catch-up loop)
 export async function lazyTriggerRecurringExpenses() {
+  const userId = await requireUserId();
+  const membership = await requireUserApartment(userId);
   const now = new Date();
 
-  // Find recurring templates that are active and due
   const recurringTemplates = await prisma.expense.findMany({
     where: {
+      apartmentId: membership.apartmentId,
       isRecurring: true,
-      nextRecurringDate: {
-        lte: now,
-      },
+      nextRecurringDate: { lte: now },
       isDeleted: false,
     },
-    include: {
-      participants: true,
-    },
+    include: { participants: true },
   });
 
   if (recurringTemplates.length === 0) return;
 
   await prisma.$transaction(async (tx) => {
     for (const template of recurringTemplates) {
-      // Create a copy as a standard expense
-      const nextDate = template.nextRecurringDate || now;
-      const formattedMonth = nextDate.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-      const description = `${template.description} (${formattedMonth})`;
-
-      const newExpense = await tx.expense.create({
-        data: {
-          apartmentId: template.apartmentId,
-          creatorId: template.creatorId,
-          description: description,
-          totalAmount: template.totalAmount,
-          splitType: template.splitType,
-          isRecurring: false, // Instance is not a template
-          createdAt: nextDate,
-        },
-      });
-
-      // Clone participants
-      await tx.expenseParticipant.createMany({
-        data: template.participants.map(p => ({
-          expenseId: newExpense.id,
-          userId: p.userId,
-          amountPaid: p.amountPaid,
-          amountOwed: p.amountOwed,
-        })),
-      });
-
-      // Update template to next recurring date (1st of next month)
-      const currentNext = template.nextRecurringDate || now;
-      const updatedNext = new Date(currentNext.getFullYear(), currentNext.getMonth() + 1, 1);
-
+      let nextDate = template.nextRecurringDate || now;
+      let guard = 0;
+      while (nextDate <= now && guard < 24) {
+        const formattedMonth = nextDate.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+        const newExpense = await tx.expense.create({
+          data: {
+            apartmentId: template.apartmentId,
+            creatorId: template.creatorId,
+            description: `${template.description} (${formattedMonth})`,
+            category: template.category,
+            totalAmount: template.totalAmount,
+            splitType: template.splitType,
+            isRecurring: false,
+            createdAt: nextDate,
+          },
+        });
+        await tx.expenseParticipant.createMany({
+          data: template.participants.map((p) => ({
+            expenseId: newExpense.id,
+            userId: p.userId,
+            amountPaid: p.amountPaid,
+            amountOwed: p.amountOwed,
+          })),
+        });
+        nextDate = new Date(nextDate.getFullYear(), nextDate.getMonth() + 1, 1);
+        guard += 1;
+      }
       await tx.expense.update({
         where: { id: template.id },
-        data: {
-          nextRecurringDate: updatedNext,
-        },
+        data: { nextRecurringDate: nextDate },
       });
     }
   });
@@ -170,18 +263,15 @@ export async function lazyTriggerRecurringExpenses() {
   revalidatePath("/activity");
 }
 
+// Monthly summary as an in-app notification (no mail provider is configured by default)
 export async function lazyTriggerMonthlySummaryEmail() {
+  const userId = await requireUserId();
+  const membership = await requireUserApartment(userId);
+  const apartment = membership.apartment;
   const now = new Date();
-  
-  const apartment = await prisma.apartment.findUnique({
-    where: { id: "a1" },
-  });
-
-  if (!apartment) return;
 
   const lastSent = apartment.lastSummarySent;
-  const isDue = !lastSent || (lastSent.getMonth() !== now.getMonth() || lastSent.getFullYear() !== now.getFullYear());
-
+  const isDue = !lastSent || lastSent.getMonth() !== now.getMonth() || lastSent.getFullYear() !== now.getFullYear();
   if (!isDue) return;
 
   const prevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -193,39 +283,28 @@ export async function lazyTriggerMonthlySummaryEmail() {
       apartmentId: apartment.id,
       isDeleted: false,
       isRecurring: false,
-      createdAt: {
-        gte: startOfPrevMonth,
-        lte: endOfPrevMonth,
-      },
+      createdAt: { gte: startOfPrevMonth, lte: endOfPrevMonth },
     },
+    select: { totalAmount: true },
   });
 
   const totalCents = prevMonthExpenses.reduce((sum, e) => sum + e.totalAmount, 0);
-  const totalStr = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(totalCents / 100);
-
   const monthName = prevMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
-  const latestExpense = await prisma.expense.findFirst({
-    where: {
-      apartmentId: apartment.id,
-      isDeleted: false,
-      isRecurring: false,
-    },
-    orderBy: { createdAt: "desc" },
+  const members = await prisma.apartmentMember.findMany({
+    where: { apartmentId: apartment.id },
+    select: { userId: true },
   });
-
-  if (latestExpense) {
-    await prisma.comment.create({
-      data: {
-        expenseId: latestExpense.id,
-        userId: latestExpense.creatorId,
-        content: `📬 AUTOMATED MONTHLY SUMMARY DISPATCH: Spending report for ${monthName} has been compiled and emailed to all roommates. Total group spending: ${totalStr}.`,
-      },
-    });
-  }
+  await prisma.notification.createMany({
+    data: members.map((m) => ({
+      userId: m.userId,
+      apartmentId: apartment.id,
+      type: "monthly_summary",
+      title: `Monthly summary: ${monthName}`,
+      body: `Total group spending in ${monthName} was ${formatCurrency(totalCents, apartment.currency)}.`,
+      link: "/activity",
+    })),
+  });
 
   await prisma.apartment.update({
     where: { id: apartment.id },
@@ -235,141 +314,110 @@ export async function lazyTriggerMonthlySummaryEmail() {
   revalidatePath("/dashboard");
 }
 
-// Fetch who you owe, excluding soft deleted expenses
-export async function getPeopleYouOweAction(userId: string) {
-  const users = await prisma.user.findMany();
-  
-  // Exclude soft deleted expenses from balance calculation
-  const participants = await prisma.expenseParticipant.findMany({
-    where: {
-      expense: {
-        isDeleted: false,
-      },
-    },
+// Fetch who you owe (scoped to your apartment, settlements included)
+export async function getPeopleYouOweAction(_userId?: string) {
+  const userId = await requireUserId();
+  const membership = await requireUserApartment(userId);
+  const { debts } = await getApartmentBalances(membership.apartmentId);
+
+  const creditorIds = Array.from(new Set(debts.filter((d) => d.debtor === userId).map((d) => d.creditor)));
+  const users = await prisma.user.findMany({
+    where: { id: { in: creditorIds } },
+    select: { id: true, name: true, email: true, image: true },
   });
-  
-  const settlements = await prisma.settlement.findMany();
-
-  const calculateUserNetBalance = (uId: string) => {
-    let netBalance = 0;
-    for (const p of participants) {
-      if (p.userId === uId) {
-        netBalance += p.amountPaid;
-        netBalance -= p.amountOwed;
-      }
-    }
-    for (const s of settlements) {
-      if (s.payerId === uId) netBalance += s.amount;
-      if (s.payeeId === uId) netBalance -= s.amount;
-    }
-    return netBalance;
-  };
-
-  const netBalances = new Map<string, number>();
-  for (const u of users) {
-    netBalances.set(u.id, calculateUserNetBalance(u.id));
-  }
-
-  const debtors = Array.from(netBalances.entries())
-    .filter(([_, bal]) => bal < 0)
-    .sort((a, b) => a[1] - b[1]);
-  const creditors = Array.from(netBalances.entries())
-    .filter(([_, bal]) => bal > 0)
-    .sort((a, b) => b[1] - a[1]);
-
-  const debts: { debtor: string; creditor: string; amount: number }[] = [];
-  let i = 0, j = 0;
-  const workingBalances = new Map(netBalances);
-
-  while (i < debtors.length && j < creditors.length) {
-    const debtorId = debtors[i][0];
-    const creditorId = creditors[j][0];
-    
-    const debtorBal = workingBalances.get(debtorId) || 0;
-    const creditorBal = workingBalances.get(creditorId) || 0;
-
-    const amountToSettle = Math.min(-debtorBal, creditorBal);
-    if (amountToSettle > 0) {
-      debts.push({ debtor: debtorId, creditor: creditorId, amount: amountToSettle });
-      workingBalances.set(debtorId, debtorBal + amountToSettle);
-      workingBalances.set(creditorId, creditorBal - amountToSettle);
-    }
-    
-    if ((workingBalances.get(debtorId) || 0) === 0) i++;
-    if ((workingBalances.get(creditorId) || 0) === 0) j++;
-  }
 
   return debts
-    .filter(d => d.debtor === userId)
-    .map(d => ({
+    .filter((d) => d.debtor === userId)
+    .map((d) => ({
       userId: d.creditor,
       amountOwed: d.amount,
-      user: users.find(u => u.id === d.creditor),
+      user: users.find((u) => u.id === d.creditor),
     }));
 }
 
 // Create Comment
-export async function createCommentAction(expenseId: string, userId: string, content: string) {
-  if (!content.trim()) throw new Error("Comment content cannot be empty");
+export async function createCommentAction(expenseId: string, _userId: string, content: string) {
+  const userId = await requireUserId();
+  const text = (content || "").trim();
+  if (!text) throw new Error("Comment content cannot be empty");
+  if (text.length > 1000) throw new Error("Comment is too long (max 1000 characters).");
 
-  await prisma.comment.create({
-    data: {
-      expenseId,
-      userId,
-      content,
-    },
+  const expense = await prisma.expense.findUnique({
+    where: { id: expenseId },
+    select: { apartmentId: true, creatorId: true, description: true },
   });
+  if (!expense) throw new Error("Expense not found");
+  await requireMembership(userId, expense.apartmentId);
+
+  await prisma.comment.create({ data: { expenseId, userId, content: text } });
+
+  if (expense.creatorId !== userId) {
+    const commenter = await prisma.user.findUnique({ where: { id: userId }, select: { name: true } });
+    await notifyUser({
+      userId: expense.creatorId,
+      apartmentId: expense.apartmentId,
+      type: "comment",
+      title: "New comment",
+      body: `${commenter?.name || "A roommate"} commented on "${expense.description}".`,
+      link: `/expense/${expenseId}`,
+    });
+  }
 
   revalidatePath(`/expense/${expenseId}`);
 }
 
-// Edit Expense (with Edit History)
+// Edit Expense (with Edit History) — preserves the original split ratios
 export async function updateExpenseAction(data: {
   id: string;
-  editorId: string;
+  editorId?: string;
   description: string;
   totalAmount: number;
+  category?: string;
 }) {
+  const editorId = await requireUserId();
+  assertValidAmount(data.totalAmount);
+  const description = assertValidDescription(data.description);
+
   const existing = await prisma.expense.findUnique({
     where: { id: data.id },
     include: { participants: true },
   });
-
   if (!existing) throw new Error("Expense not found");
+  await requireMembership(editorId, existing.apartmentId);
+
+  const oldTotal = existing.totalAmount;
+  const scale = (value: number) => (oldTotal > 0 ? Math.round((value * data.totalAmount) / oldTotal) : 0);
+  let owed = existing.participants.map((p) => scale(p.amountOwed));
+  let paid = existing.participants.map((p) => scale(p.amountPaid));
+  const fixSum = (arr: number[]) => {
+    const diff = data.totalAmount - arr.reduce((a, b) => a + b, 0);
+    if (arr.length > 0) arr[0] += diff;
+    return arr;
+  };
+  owed = fixSum(owed);
+  paid = fixSum(paid);
 
   await prisma.$transaction(async (tx) => {
-    // 1. Create audit trail
     await tx.expenseEditHistory.create({
       data: {
         expenseId: data.id,
-        editorId: data.editorId,
+        editorId,
         previousAmount: existing.totalAmount,
         previousDescription: existing.description,
       },
     });
-
-    // 2. Update core expense data
     await tx.expense.update({
       where: { id: data.id },
       data: {
-        description: data.description,
+        description,
         totalAmount: data.totalAmount,
+        ...(data.category ? { category: data.category.slice(0, 50) } : {}),
       },
     });
-
-    // 3. Recalculate and update splits (equal split update for edit simplicity)
-    const numParticipants = existing.participants.length;
-    const splitAmount = Math.floor(data.totalAmount / numParticipants);
-    const remainder = data.totalAmount % numParticipants;
-
     for (let i = 0; i < existing.participants.length; i++) {
-      const p = existing.participants[i];
       await tx.expenseParticipant.update({
-        where: { id: p.id },
-        data: {
-          amountPaid: p.userId === existing.creatorId ? data.totalAmount : 0,
-          amountOwed: splitAmount + (i === 0 ? remainder : 0),
-        },
+        where: { id: existing.participants[i].id },
+        data: { amountPaid: paid[i], amountOwed: owed[i] },
       });
     }
   });
@@ -379,91 +427,114 @@ export async function updateExpenseAction(data: {
   revalidatePath("/activity");
 }
 
-// Soft Delete Expense
+// Soft Delete Expense (creator or apartment admin only)
 export async function softDeleteExpenseAction(expenseId: string) {
-  await prisma.expense.update({
+  const userId = await requireUserId();
+  const expense = await prisma.expense.findUnique({
     where: { id: expenseId },
-    data: { isDeleted: true },
+    select: { apartmentId: true, creatorId: true },
   });
+  if (!expense) throw new Error("Expense not found");
+  const membership = await requireMembership(userId, expense.apartmentId);
+  if (expense.creatorId !== userId && !membership.isAdmin) {
+    throw new Error("Only the expense creator or an apartment admin can delete this expense.");
+  }
+
+  await prisma.expense.update({ where: { id: expenseId }, data: { isDeleted: true } });
 
   revalidatePath("/dashboard");
   revalidatePath("/activity");
 }
 
-// Fetch Split Templates
+// Fetch Split Templates (scoped to your apartment)
 export async function getSplitTemplatesAction() {
-  return await prisma.splitTemplate.findMany();
+  const userId = await requireUserId();
+  const membership = await requireUserApartment(userId);
+  return prisma.splitTemplate.findMany({
+    where: { apartmentId: membership.apartmentId },
+    orderBy: { createdAt: "desc" },
+  });
 }
 
 // Create Split Template
 export async function createSplitTemplateAction(data: {
   name: string;
-  creatorId: string;
+  creatorId?: string;
   splits: { userId: string; percent: number }[];
 }) {
-  return await prisma.splitTemplate.create({
+  const creatorId = await requireUserId();
+  const membership = await requireUserApartment(creatorId);
+  const name = (data.name || "").trim();
+  if (!name) throw new Error("Template name is required.");
+  if (!data.splits || data.splits.length === 0) throw new Error("Template needs at least one split.");
+
+  const memberIds = (
+    await prisma.apartmentMember.findMany({
+      where: { apartmentId: membership.apartmentId },
+      select: { userId: true },
+    })
+  ).map((m) => m.userId);
+  for (const s of data.splits) {
+    if (!memberIds.includes(s.userId)) throw new Error("Template includes someone who is not in this apartment.");
+    if (s.percent < 0 || s.percent > 100) throw new Error("Percentages must be between 0 and 100.");
+  }
+  const sum = data.splits.reduce((a, s) => a + s.percent, 0);
+  if (Math.abs(sum - 100) > 0.01) throw new Error("Template percentages must add up to 100%.");
+
+  return prisma.splitTemplate.create({
     data: {
-      name: data.name,
-      apartmentId: "a1",
-      creatorId: data.creatorId,
+      name,
+      apartmentId: membership.apartmentId,
+      creatorId,
       splits: JSON.stringify(data.splits),
     },
   });
 }
 
 export async function addRoommateAction(data: { name: string; email: string; imageUrl?: string }) {
-  if (!data.name || !data.email) throw new Error("Name and Email are required");
+  const currentUserId = await requireUserId();
+  if (!data.name?.trim() || !data.email?.trim()) throw new Error("Name and Email are required");
+  const email = data.email.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid email address.");
 
+  const membership = await requireUserApartment(currentUserId);
   const apartment = await prisma.apartment.findUnique({
-    where: { id: "a1" },
-    include: { members: true },
+    where: { id: membership.apartmentId },
+    include: { members: { select: { userId: true } } },
   });
-
   if (!apartment) throw new Error("Apartment not found");
 
-  // 1. If plan is FREE and trying to add a 2nd user, trigger BASIC upgrade ($2.50 each)
-  if (apartment.plan === "FREE" && apartment.members.length >= 1) {
-    throw new Error("PAYWALL_BASIC_TRIGGERED: Adding a 2nd roommate requires a Basic subscription ($2.50 each per month).");
-  }
+  const limitError = planLimitError(apartment, apartment.members.length);
+  if (limitError) throw new Error(limitError);
 
-  // 2. If plan is BASIC and trying to add a 3rd user, trigger PRO upgrade ($4.00 each)
-  if (apartment.plan === "BASIC" && apartment.members.length >= 2) {
-    throw new Error("PAYWALL_PRO_TRIGGERED: Adding a 3rd roommate requires a Pro subscription ($4/roommate/month).");
-  }
-
-  // 1. Check if user already exists
-  let user = await prisma.user.findUnique({
-    where: { email: data.email },
-  });
+  let user = await prisma.user.findUnique({ where: { email } });
 
   if (!user) {
-    const hashedPassword = await bcrypt.hash("password", 10);
+    // New roommate accounts get a random password nobody knows; they set their
+    // own via "Forgot password" on the login page.
+    const randomPassword = crypto.randomBytes(24).toString("hex");
+    const hashedPassword = await bcrypt.hash(randomPassword, 10);
     user = await prisma.user.create({
       data: {
-        name: data.name,
-        email: data.email,
+        name: data.name.trim(),
+        email,
         password: hashedPassword,
         image: data.imageUrl || null,
       },
     });
+    if (isMailConfigured()) {
+      await sendMail({
+        to: email,
+        subject: "You've been added to a Rentify apartment",
+        text: `Hi ${data.name.trim()},\n\nYou were added to the apartment "${apartment.name}" on Rentify.\nUse "Forgot password" on the sign-in page to set your password and log in.`,
+      });
+    }
   }
 
-  // 2. Link user to the seeded apartment 'a1'
-  const isMember = await prisma.apartmentMember.findUnique({
-    where: {
-      apartmentId_userId: {
-        apartmentId: "a1",
-        userId: user.id,
-      },
-    },
-  });
-
+  const isMember = apartment.members.some((m) => m.userId === user!.id);
   if (!isMember) {
     await prisma.apartmentMember.create({
-      data: {
-        apartmentId: "a1",
-        userId: user.id,
-      },
+      data: { apartmentId: apartment.id, userId: user.id },
     });
   }
 
@@ -471,205 +542,162 @@ export async function addRoommateAction(data: { name: string; email: string; ima
   revalidatePath("/dashboard");
 }
 
-export async function joinApartmentWithTokenAction(token: string, userId: string) {
-  // Find apartment by token
+export async function joinApartmentWithTokenAction(token: string, _userId?: string) {
+  const userId = await requireUserId();
+
   const apartment = await prisma.apartment.findUnique({
     where: { inviteLinkToken: token },
-    include: { members: true },
+    include: { members: { select: { userId: true } } },
   });
-
   if (!apartment) throw new Error("Invalid invite link token");
-
-  const isMember = apartment.members.some(m => m.userId === userId);
-  if (!isMember) {
-    if (apartment.plan === "FREE" && apartment.members.length >= 1) {
-      throw new Error("PAYWALL_BASIC_TRIGGERED");
-    }
-    if (apartment.plan === "BASIC" && apartment.members.length >= 2) {
-      throw new Error("PAYWALL_PRO_TRIGGERED");
-    }
+  if (apartment.inviteExpiresAt && apartment.inviteExpiresAt < new Date()) {
+    throw new Error("This invite link has expired. Ask an admin for a new one.");
   }
 
-  // Check membership
-  const memberExists = await prisma.apartmentMember.findUnique({
-    where: {
-      apartmentId_userId: {
-        apartmentId: apartment.id,
-        userId: userId,
-      },
-    },
-  });
-
-  if (!memberExists) {
+  const isMember = apartment.members.some((m) => m.userId === userId);
+  if (!isMember) {
+    const limitError = planLimitError(apartment, apartment.members.length);
+    if (limitError) throw new Error(limitError);
     await prisma.apartmentMember.create({
-      data: {
-        apartmentId: apartment.id,
-        userId: userId,
-      },
+      data: { apartmentId: apartment.id, userId },
+    });
+    const joiner = await prisma.user.findUnique({ where: { id: userId }, select: { name: true } });
+    await notifyApartmentMembers({
+      apartmentId: apartment.id,
+      actorId: userId,
+      type: "member_joined",
+      title: "New roommate joined",
+      body: `${joiner?.name || "A new roommate"} joined ${apartment.name}.`,
+      link: "/roommates",
     });
   }
 
   revalidatePath("/dashboard");
+  return { apartmentId: apartment.id, apartmentName: apartment.name, alreadyMember: isMember };
 }
 
-export async function sendNudgeAction(senderId: string, recipientId: string, amountCents: number) {
-  // 1. Get sender and recipient names
-  const sender = await prisma.user.findUnique({ where: { id: senderId } });
-  const recipient = await prisma.user.findUnique({ where: { id: recipientId } });
-  
+export async function rotateInviteTokenAction(apartmentId: string) {
+  const userId = await requireUserId();
+  await ensureApartmentAdmin(apartmentId);
+  const membership = await requireMembership(userId, apartmentId);
+  if (!membership.isAdmin) throw new Error("Only admins can rotate the invite link.");
+
+  const token = crypto.randomUUID();
+  const expires = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+  await prisma.apartment.update({
+    where: { id: apartmentId },
+    data: { inviteLinkToken: token, inviteExpiresAt: expires },
+  });
+  revalidatePath("/roommates");
+  return { token, expiresAt: expires.toISOString() };
+}
+
+export async function sendNudgeAction(_senderId: string, recipientId: string, amountCents: number) {
+  const senderId = await requireUserId();
+  const membership = await requireUserApartment(senderId);
+  const apartmentId = membership.apartmentId;
+  assertValidAmount(amountCents);
+  await requireMembership(recipientId, apartmentId);
+
+  const sender = await prisma.user.findUnique({ where: { id: senderId }, select: { name: true } });
+  const recipient = await prisma.user.findUnique({ where: { id: recipientId }, select: { name: true } });
   if (!sender || !recipient) throw new Error("Users not found");
 
-  // 2. Find the latest active expense in the apartment
+  const amountStr = formatCurrency(amountCents, membership.apartment.currency);
+
+  await notifyUser({
+    userId: recipientId,
+    apartmentId,
+    type: "nudge",
+    title: "Settle-up reminder",
+    body: `${sender.name || "A roommate"} nudged you to settle up ${amountStr}.`,
+    link: "/settle",
+  });
+
   const latestExpense = await prisma.expense.findFirst({
-    where: {
-      apartmentId: "a1",
-      isDeleted: false,
-      isRecurring: false,
-    },
+    where: { apartmentId, isDeleted: false, isRecurring: false },
     orderBy: { createdAt: "desc" },
+    select: { id: true },
   });
+  if (latestExpense) {
+    await prisma.comment.create({
+      data: {
+        expenseId: latestExpense.id,
+        userId: senderId,
+        content: `Friendly reminder to ${recipient.name || "roommate"}: please settle up ${amountStr}.`,
+      },
+    });
+    revalidatePath(`/expense/${latestExpense.id}`);
+  }
 
-  if (!latestExpense) throw new Error("No active expense found to comment on");
-
-  // 3. Post a system comment
-  const amountStr = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(amountCents / 100);
-
-  await prisma.comment.create({
-    data: {
-      expenseId: latestExpense.id,
-      userId: senderId,
-      content: `⚠️ SYSTEM NUDGE: Hey ${recipient.name}, friendly reminder to settle up ${amountStr}!`,
-    },
-  });
-
-  revalidatePath(`/expense/${latestExpense.id}`);
   revalidatePath("/dashboard");
 }
 
+/**
+ * Plan changes. Upgrades require a real payment provider, which is not
+ * configured yet — so upgrades are refused honestly instead of faking a
+ * charge. Downgrades to FREE are allowed for apartment admins.
+ */
 export async function upgradeApartmentAction(apartmentId: string, plan: string) {
-  await prisma.apartment.update({
-    where: { id: apartmentId },
-    data: { plan },
-  });
+  const userId = await requireUserId();
+  await ensureApartmentAdmin(apartmentId);
+  const membership = await requireMembership(userId, apartmentId);
+  if (!membership.isAdmin) throw new Error("Only admins can change the apartment plan.");
+
+  if (plan !== "FREE") {
+    throw new Error(
+      "Payments are not configured yet, so plan upgrades are unavailable. Add a payment provider (Razorpay/Stripe) to enable upgrades."
+    );
+  }
+
+  await prisma.apartment.update({ where: { id: apartmentId }, data: { plan: "FREE" } });
   revalidatePath("/roommates");
   revalidatePath("/dashboard");
 }
 
+export async function createApartmentAction(name: string, _creatorId?: string) {
+  const creatorId = await requireUserId();
+  const trimmed = (name || "").trim();
+  if (!trimmed) throw new Error("Apartment name is required");
 
-export async function createApartmentAction(name: string, creatorId: string) {
-  if (!name) throw new Error("Apartment name is required");
-
-  // Verify creatorId exists in the database to prevent foreign key errors from stale sessions
-  const userExists = await prisma.user.findUnique({
-    where: { id: creatorId },
-  });
-
-  if (!userExists) {
-    throw new Error("Your session is invalid or stale (database may have been reset). Please log out and log back in.");
-  }
-
-  // Generate a random token
-  const token = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+  const token = crypto.randomUUID();
+  const expires = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
   const apartment = await prisma.apartment.create({
     data: {
-      name,
+      name: trimmed,
       inviteLinkToken: token,
-      members: {
-        create: {
-          userId: creatorId,
-        },
-      },
+      inviteExpiresAt: expires,
+      members: { create: { userId: creatorId, isAdmin: true } },
     },
   });
 
   revalidatePath("/dashboard");
   revalidatePath("/roommates");
-  
   return apartment;
 }
 
 export async function removeRoommateAction(apartmentId: string, userIdToRemove: string) {
-  const session = await getServerSession(authOptions);
-  if (!session?.user?.email) throw new Error("Unauthorized");
+  const currentUserId = await requireUserId();
+  await ensureApartmentAdmin(apartmentId);
+  const membership = await requireMembership(currentUserId, apartmentId);
+  if (!membership.isAdmin) throw new Error("Only admins can remove roommates.");
+  if (currentUserId === userIdToRemove) throw new Error("You cannot remove yourself from the apartment.");
 
-  const currentUser = await prisma.user.findUnique({ where: { email: session.user.email } });
-  if (!currentUser) throw new Error("User not found");
-
-  // Check if current user is admin
-  const membership = await prisma.apartmentMember.findUnique({
-    where: { apartmentId_userId: { apartmentId, userId: currentUser.id } }
-  });
-
-  if (!membership?.isAdmin) {
-    throw new Error("Only admins can remove roommates.");
-  }
-
-  // Prevent admin from removing themselves here if needed, but maybe they can?
-  if (currentUser.id === userIdToRemove) {
-    throw new Error("You cannot remove yourself from the apartment.");
-  }
-
-  // 1. Calculate the user's net balance in the apartment
-  const participants = await prisma.expenseParticipant.findMany({
-    where: {
-      userId: userIdToRemove,
-      expense: {
-        apartmentId,
-        isDeleted: false,
-        isRecurring: false,
-      },
-    },
-  });
-
-  let balance = 0;
-  for (const p of participants) {
-    balance += p.amountPaid;
-    balance -= p.amountOwed;
-  }
-
-  const settlementsPaid = await prisma.settlement.findMany({
-    where: {
-      apartmentId,
-      payerId: userIdToRemove,
-    },
-  });
-
-  const settlementsReceived = await prisma.settlement.findMany({
-    where: {
-      apartmentId,
-      payeeId: userIdToRemove,
-    },
-  });
-
-  for (const s of settlementsPaid) {
-    balance += s.amount;
-  }
-  for (const s of settlementsReceived) {
-    balance -= s.amount;
-  }
-
-  // 2. Check if balance is exactly 0
+  const { netBalances } = await getApartmentBalances(apartmentId);
+  const balance = netBalances.get(userIdToRemove) ?? 0;
   if (balance !== 0) {
-    const formattedBalance = new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-    }).format(Math.abs(balance) / 100);
-    
-    throw new Error(`Cannot remove roommate. Net balance must be exactly $0.00 (Current balance: ${balance > 0 ? '+' : '-'}${formattedBalance})`);
+    const apartment = await prisma.apartment.findUnique({
+      where: { id: apartmentId },
+      select: { currency: true },
+    });
+    throw new Error(
+      `Cannot remove roommate. Net balance must be exactly ${formatCurrency(0, apartment?.currency)} (Current balance: ${balance > 0 ? "+" : "-"}${formatCurrency(balance, apartment?.currency)})`
+    );
   }
 
-  // 3. Remove membership
   await prisma.apartmentMember.delete({
-    where: {
-      apartmentId_userId: {
-        apartmentId,
-        userId: userIdToRemove,
-      },
-    },
+    where: { apartmentId_userId: { apartmentId, userId: userIdToRemove } },
   });
 
   revalidatePath("/roommates");
@@ -677,14 +705,28 @@ export async function removeRoommateAction(apartmentId: string, userIdToRemove: 
 }
 
 export async function updateRoommateProfileAction(
-  userId: string, 
+  userId: string,
   data: { name?: string; email?: string; phone?: string; imageUrl?: string }
 ) {
+  const currentUserId = await requireUserId();
   if (!userId) throw new Error("User ID is required");
-  
-  // If email is provided, check if it's already taken by someone else
-  if (data.email) {
-    const existing = await prisma.user.findUnique({ where: { email: data.email } });
+
+  if (userId !== currentUserId) {
+    // Editing someone else requires being an admin of a shared apartment.
+    const shared = await prisma.apartmentMember.findFirst({
+      where: {
+        userId: currentUserId,
+        isAdmin: true,
+        apartment: { members: { some: { userId } } },
+      },
+    });
+    if (!shared) throw new Error("You can only edit your own profile, or a roommate's profile as an apartment admin.");
+  }
+
+  const email = data.email?.trim().toLowerCase();
+  if (email) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid email address.");
+    const existing = await prisma.user.findUnique({ where: { email } });
     if (existing && existing.id !== userId) {
       throw new Error("This email is already in use by another user");
     }
@@ -692,43 +734,186 @@ export async function updateRoommateProfileAction(
 
   await prisma.user.update({
     where: { id: userId },
-    data: { 
-      name: data.name,
-      email: data.email || null,
+    data: {
+      name: data.name?.trim() || undefined,
+      email: email || undefined,
       phone: data.phone || null,
-      image: data.imageUrl 
+      image: data.imageUrl || undefined,
     },
   });
-  
+
   revalidatePath("/roommates");
+  revalidatePath("/dashboard");
+  revalidatePath("/profile");
+}
+
+export async function updateProfileAction(data: { name?: string; phone?: string; imageUrl?: string }) {
+  const userId = await requireUserId();
+  await prisma.user.update({
+    where: { id: userId },
+    data: {
+      name: data.name?.trim() || undefined,
+      phone: data.phone || null,
+      image: data.imageUrl || undefined,
+    },
+  });
+  revalidatePath("/profile");
+  revalidatePath("/profile/account");
+  revalidatePath("/dashboard");
+}
+
+export async function updateApartmentSettingsAction(data: { currency: string }) {
+  const userId = await requireUserId();
+  const membership = await requireUserApartment(userId);
+  await ensureApartmentAdmin(membership.apartmentId);
+  const fresh = await requireMembership(userId, membership.apartmentId);
+  if (!fresh.isAdmin) throw new Error("Only admins can change apartment settings.");
+  const currency = (data.currency || "USD").toUpperCase();
+  if (!/^[A-Z]{3}$/.test(currency)) throw new Error("Currency must be a 3-letter code (e.g. USD, INR).");
+  await prisma.apartment.update({
+    where: { id: membership.apartmentId },
+    data: { currency },
+  });
+  revalidatePath("/profile/account");
   revalidatePath("/dashboard");
 }
 
 export async function toggleAdminAction(apartmentId: string, targetUserId: string, makeAdmin: boolean) {
-  const session = await getServerSession(authOptions);
-  if (!session?.user?.email) throw new Error("Unauthorized");
-
-  const currentUser = await prisma.user.findUnique({ where: { email: session.user.email } });
-  if (!currentUser) throw new Error("User not found");
-
-  // Check if current user is admin
-  const currentMembership = await prisma.apartmentMember.findUnique({
-    where: { apartmentId_userId: { apartmentId, userId: currentUser.id } }
-  });
-
-  if (!currentMembership?.isAdmin) {
-    throw new Error("Only admins can change roles.");
-  }
-
-  // Prevent removing own admin status
-  if (currentUser.id === targetUserId && !makeAdmin) {
+  const currentUserId = await requireUserId();
+  await ensureApartmentAdmin(apartmentId);
+  const currentMembership = await requireMembership(currentUserId, apartmentId);
+  if (!currentMembership.isAdmin) throw new Error("Only admins can change roles.");
+  if (currentUserId === targetUserId && !makeAdmin) {
     throw new Error("You cannot revoke your own admin status.");
   }
 
   await prisma.apartmentMember.update({
     where: { apartmentId_userId: { apartmentId, userId: targetUserId } },
-    data: { isAdmin: makeAdmin }
+    data: { isAdmin: makeAdmin },
   });
 
   revalidatePath("/roommates");
+}
+
+// ---------- Apartment members (for split UIs) ----------
+
+export async function getApartmentMembersAction() {
+  const userId = await requireUserId();
+  const membership = await requireUserApartment(userId);
+  const members = await prisma.apartmentMember.findMany({
+    where: { apartmentId: membership.apartmentId },
+    include: { user: { select: { id: true, name: true, email: true, image: true } } },
+    orderBy: { joinedAt: "asc" },
+  });
+  return {
+    apartmentId: membership.apartmentId,
+    currency: membership.apartment.currency,
+    members: members.map((m) => ({
+      userId: m.userId,
+      isAdmin: m.isAdmin,
+      user: m.user,
+    })),
+  };
+}
+
+// ---------- Password reset & change ----------
+
+const RESET_TOKEN_TTL_MS = 60 * 60 * 1000;
+
+export async function requestPasswordResetAction(email: string) {
+  const normalized = (email || "").trim().toLowerCase();
+  // Always return the same message to avoid account enumeration.
+  const generic = { ok: true as const };
+  if (!normalized) return generic;
+  if (!checkRateLimit(`pwreset:${normalized}`, 5, 60 * 60 * 1000)) return generic;
+
+  const user = await prisma.user.findUnique({ where: { email: normalized }, select: { id: true } });
+  if (!user) return generic;
+
+  const rawToken = crypto.randomBytes(32).toString("hex");
+  const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
+  await prisma.verificationToken.deleteMany({ where: { identifier: normalized } });
+  await prisma.verificationToken.create({
+    data: { identifier: normalized, token: tokenHash, expires: new Date(Date.now() + RESET_TOKEN_TTL_MS) },
+  });
+
+  const base = process.env.NEXTAUTH_URL || "https://roomexpense-seven.vercel.app";
+  const link = `${base}/reset-password?token=${rawToken}&email=${encodeURIComponent(normalized)}`;
+  await sendMail({
+    to: normalized,
+    subject: "Reset your Rentify password",
+    text: `Hi,\n\nUse this link within 1 hour to reset your Rentify password:\n${link}\n\nIf you did not request this, ignore this email.`,
+  });
+  return generic;
+}
+
+export async function resetPasswordAction(email: string, token: string, newPassword: string) {
+  const normalized = (email || "").trim().toLowerCase();
+  if (!normalized || !token) throw new Error("Invalid reset link.");
+  if (!newPassword || newPassword.length < MIN_PASSWORD_LENGTH) {
+    throw new Error(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+  }
+  const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+  const record = await prisma.verificationToken.findUnique({
+    where: { identifier_token: { identifier: normalized, token: tokenHash } },
+  });
+  if (!record || record.expires < new Date()) {
+    throw new Error("This reset link is invalid or has expired. Request a new one.");
+  }
+  const user = await prisma.user.findUnique({ where: { email: normalized }, select: { id: true } });
+  if (!user) throw new Error("This reset link is invalid or has expired. Request a new one.");
+
+  const hashed = await bcrypt.hash(newPassword, 10);
+  await prisma.$transaction([
+    prisma.user.update({ where: { id: user.id }, data: { password: hashed } }),
+    prisma.verificationToken.deleteMany({ where: { identifier: normalized } }),
+  ]);
+  return { ok: true as const };
+}
+
+export async function changePasswordAction(currentPassword: string, newPassword: string) {
+  const userId = await requireUserId();
+  if (!newPassword || newPassword.length < MIN_PASSWORD_LENGTH) {
+    throw new Error(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+  }
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { password: true } });
+  if (!user?.password) throw new Error("This account does not use a password.");
+  const ok = await bcrypt.compare(currentPassword || "", user.password);
+  if (!ok) throw new Error("Current password is incorrect.");
+  const hashed = await bcrypt.hash(newPassword, 10);
+  await prisma.user.update({ where: { id: userId }, data: { password: hashed } });
+  return { ok: true as const };
+}
+
+// ---------- Notifications ----------
+
+export async function getNotificationsAction() {
+  const userId = await requireUserId();
+  const items = await prisma.notification.findMany({
+    where: { userId },
+    orderBy: { createdAt: "desc" },
+    take: 30,
+  });
+  const unread = items.filter((n) => !n.isRead).length;
+  return {
+    unread,
+    items: items.map((n) => ({
+      id: n.id,
+      type: n.type,
+      title: n.title,
+      body: n.body,
+      link: n.link,
+      isRead: n.isRead,
+      createdAt: n.createdAt.toISOString(),
+    })),
+  };
+}
+
+export async function markNotificationsReadAction() {
+  const userId = await requireUserId();
+  await prisma.notification.updateMany({
+    where: { userId, isRead: false },
+    data: { isRead: true },
+  });
+  return { ok: true as const };
 }

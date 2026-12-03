@@ -11,7 +11,8 @@ export default async function ProfilePage() {
   const session = await getServerSession(authOptions);
   if (!session || !session.user) redirect("/login");
 
-  const currentUserId = (session.user as any).id || "u1";
+  const currentUserId = (session.user as { id?: string }).id;
+  if (!currentUserId) redirect("/login");
 
   // Load user details and apartment
   const user = await prisma.user.findUnique({
@@ -35,7 +36,7 @@ export default async function ProfilePage() {
         <div className="flex items-center gap-2">
           <Avatar className="h-8 w-8 border border-[#82d0ad]/20 overflow-hidden relative shrink-0">
             {user?.image && (
-              <img src={user.image} alt={session.user.name || "User"} className="h-full w-full object-cover rounded-full" />
+              <img src={user.image} alt={session.user.name || "User"} width={40} height={40} loading="lazy" className="h-full w-full object-cover rounded-full" />
             )}
             <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
               {session.user.name?.charAt(0) || "U"}
@@ -58,7 +59,7 @@ export default async function ProfilePage() {
             <div className="flex items-center gap-4 relative z-10">
               <Avatar className="h-16 w-16 border-2 border-[#82d0ad]/30 overflow-hidden relative shrink-0">
                 {user?.image && (
-                  <img src={user.image} alt={session.user.name || "User"} className="h-full w-full object-cover rounded-full" />
+                  <img src={user.image} alt={session.user.name || "User"} width={40} height={40} loading="lazy" className="h-full w-full object-cover rounded-full" />
                 )}
                 <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-extrabold text-lg">
                   {session.user.name?.charAt(0) || "U"}

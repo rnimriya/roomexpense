@@ -1,11 +1,45 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Wallet, Sparkles, Receipt, RefreshCw, Zap, ShieldCheck, Check } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Wallet, Sparkles, MessagesSquare, RefreshCw, Zap, ShieldCheck, Check } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Rentify — Split Room Expenses with Roommates",
+  description:
+    "Rentify helps roommates split bills fairly: add shared expenses, split equally, by exact amounts or percentages, see who owes whom, and settle up with the fewest payments.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Rentify — Split Room Expenses with Roommates",
+    description:
+      "Add shared expenses, split them fairly, track balances, and settle up with roommates in a few taps.",
+    type: "website",
+    images: [{ url: "/images/dashboard.webp", alt: "Rentify dashboard preview" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rentify — Split Room Expenses with Roommates",
+    description: "Split bills, track balances, and settle up with roommates.",
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Rentify",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Web",
+  description:
+    "Rentify is a roommate expense-splitting web app: add shared expenses, split them equally, by exact amounts or percentages, track who owes whom, and settle up with minimized payments.",
+  url: "https://roomexpense-seven.vercel.app",
+};
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#121212] text-zinc-50 relative overflow-hidden flex flex-col w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Background glow features */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-[30%] -left-20 w-[400px] h-[400px] bg-green-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -51,7 +85,7 @@ export default function LandingPage() {
             </h1>
             
             <p className="text-sm md:text-base text-zinc-400 leading-relaxed max-w-lg mx-auto lg:mx-0">
-              Scan grocery slips with AI receipt parsing, automate monthly utility bills, and settle group expenses natively via simulated Razorpay checkouts.
+              Add shared bills in seconds, split them equally, by exact amounts or percentages, and settle up with the fewest payments possible.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3.5 pt-4 justify-center lg:justify-start">
@@ -59,7 +93,7 @@ export default function LandingPage() {
                 href="/login" 
                 className="h-13 px-8 bg-white text-[#121212] hover:bg-zinc-200 text-sm font-black rounded-full flex items-center justify-center gap-1.5 transition-all shadow-[0_0_30px_-5px_rgba(255,255,255,0.15)] active:scale-98"
               >
-                Start Free Trial <ArrowRight className="h-4 w-4" />
+                Get Started Free <ArrowRight className="h-4 w-4" />
               </Link>
               <Link 
                 href="/login?callbackUrl=/dashboard" 
@@ -78,9 +112,12 @@ export default function LandingPage() {
                 <div className="h-1.5 w-6 rounded-full bg-zinc-900" />
               </div>
               <div className="rounded-[24px] overflow-hidden border border-zinc-900 bg-[#121212]">
-                <img 
-                  src="/images/dashboard.png" 
-                  alt="Rentify Dashboard Preview" 
+                <Image
+                  src="/images/dashboard.webp"
+                  alt="Rentify Dashboard Preview"
+                  width={420}
+                  height={900}
+                  priority
                   className="w-full h-auto object-cover select-none pointer-events-none"
                 />
               </div>
@@ -98,12 +135,12 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-[#1c1c1e] border border-zinc-850 p-6 rounded-2xl flex flex-col justify-between h-56">
               <div className="h-10 w-10 bg-green-500/10 border border-green-500/20 rounded-xl flex items-center justify-center">
-                <Receipt className="h-5 w-5 text-green-400" />
+                <MessagesSquare className="h-5 w-5 text-green-400" />
               </div>
               <div className="mt-4">
-                <h3 className="text-sm font-extrabold text-white uppercase tracking-wider mb-2">OCR Receipt Scanning</h3>
+                <h3 className="text-sm font-extrabold text-white uppercase tracking-wider mb-2">Comments & Audit Trail</h3>
                 <p className="text-xs text-zinc-450 leading-relaxed">
-                  Upload receipts to scan items and split them automatically among housemates.
+                  Discuss any expense in its thread, and every edit is logged with a full history.
                 </p>
               </div>
             </div>
@@ -194,7 +231,7 @@ export default function LandingPage() {
                     <Check className="h-4 w-4 text-green-500 shrink-0" /> Minimized debt networks
                   </div>
                   <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <Check className="h-4 w-4 text-green-500 shrink-0" /> 1-Month free trial setup
+                    <Check className="h-4 w-4 text-green-500 shrink-0" /> Split templates & recurring bills
                   </div>
                 </div>
               </div>
@@ -202,7 +239,7 @@ export default function LandingPage() {
                 href="/login" 
                 className="w-full h-11 bg-[#0584eb] hover:bg-[#2094f0] text-white text-xs font-extrabold rounded-xl mt-8 flex items-center justify-center transition-colors shadow-[0_0_20px_-3px_rgba(5,132,235,0.3)]"
               >
-                Try Free for 30 Days
+                Get Started
               </Link>
             </div>
 
@@ -230,7 +267,7 @@ export default function LandingPage() {
                     <Check className="h-4 w-4 text-green-500 shrink-0" /> Audit trail edit log histories
                   </div>
                   <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <Check className="h-4 w-4 text-green-500 shrink-0" /> Razorpay card/UPI autopay
+                    <Check className="h-4 w-4 text-green-500 shrink-0" /> Monthly spending summaries
                   </div>
                 </div>
               </div>
@@ -238,7 +275,7 @@ export default function LandingPage() {
                 href="/login" 
                 className="w-full h-11 bg-green-500 hover:bg-green-400 text-zinc-955 text-xs font-extrabold rounded-xl mt-8 flex items-center justify-center transition-colors shadow-[0_0_20px_-3px_rgba(34,197,94,0.3)]"
               >
-                Try Free for 30 Days
+                Get Started
               </Link>
             </div>
 
@@ -247,7 +284,7 @@ export default function LandingPage() {
 
         {/* Secure Trust Badge */}
         <p className="text-[9px] text-zinc-550 text-center flex items-center justify-center gap-1.5 mt-16">
-          <ShieldCheck className="h-3.5 w-3.5 text-green-500" /> Cancel subscription anytime. Transactions processed securely by Razorpay.
+          <ShieldCheck className="h-3.5 w-3.5 text-green-500" /> No card required to start. Your apartment data stays private to your group.
         </p>
       </div>
     </div>

@@ -14,7 +14,7 @@ test.describe("Rentify MVP Critical Paths", () => {
 
     // Verify dashboard navigation succeeds
     await expect(page).toHaveURL(/.*dashboard/);
-    await expect(page.locator("h1")).toContainText("$");
+    await expect(page.locator("h1")).toContainText("Rentify");
 
     // 2. Add an Expense
     await page.goto("http://localhost:3000/expense/new");

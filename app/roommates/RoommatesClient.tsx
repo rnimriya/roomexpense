@@ -163,7 +163,7 @@ export function RoommatesClient({
                     <div className="flex items-center gap-3.5 min-w-0">
                       <Avatar className="h-10 w-10 border border-zinc-800 shrink-0 overflow-hidden relative">
                         {member.user.image && (
-                          <img 
+                          <img loading="lazy" width={40} height={40} 
                             src={member.user.image} 
                             alt={member.user.name || "Roommate"} 
                             className="h-full w-full object-cover rounded-full" 
@@ -316,7 +316,7 @@ export function RoommatesClient({
             <p className="text-[10px] text-zinc-400 leading-relaxed mb-4">
               Add a roommate immediately. They can track bills right away, and we can link their email profile once they sign up.
             </p>
-            <RoommateForm />
+            <RoommateForm apartmentId={apartment.id} />
           </div>
         </DialogContent>
       </Dialog>
@@ -396,7 +396,7 @@ export function RoommatesClient({
             {editImageUrl && (
               <div className="flex items-center gap-4 p-3 bg-zinc-900/30 border border-zinc-900 rounded-xl">
                 <div className="h-12 w-12 rounded-full border border-zinc-800 overflow-hidden shrink-0">
-                  <img src={editImageUrl} alt="Preview" className="h-full w-full object-cover" />
+                  <img src={editImageUrl} alt="Preview" width={40} height={40} loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 <p className="text-[9px] text-zinc-500 truncate flex-1">Avatar preview loaded successfully</p>
               </div>

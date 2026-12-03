@@ -56,15 +56,16 @@ async function main() {
     data: {
       id: "a1",
       name: "Downtown Loft",
-      inviteLinkToken: "invite-token-123",
-      plan: "PRO",
+      inviteLinkToken: crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, ""),
+      inviteExpiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+      plan: "FREE",
     },
   });
 
   // 3. Create Apartment Members
   await prisma.apartmentMember.createMany({
     data: [
-      { apartmentId: "a1", userId: "u1" },
+      { apartmentId: "a1", userId: "u1", isAdmin: true },
       { apartmentId: "a1", userId: "u2" },
       { apartmentId: "a1", userId: "u3" },
     ],
@@ -78,6 +79,7 @@ async function main() {
       apartmentId: "a1",
       creatorId: "u1",
       description: "Internet Bill",
+      category: "Internet",
       totalAmount: 6000,
       splitType: SplitType.EQUAL,
       participants: {
@@ -99,6 +101,7 @@ async function main() {
       apartmentId: "a1",
       creatorId: "u2",
       description: "Groceries",
+      category: "Groceries",
       totalAmount: 12050,
       splitType: SplitType.EQUAL,
       participants: {

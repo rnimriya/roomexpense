@@ -10,7 +10,8 @@ export default async function ExpenseDetailPage({ params }: { params: Promise<{ 
 
   const { id } = await params;
   
-  const currentUserId = (session.user as any).id || "u1";
+  const currentUserId = (session.user as { id?: string }).id;
+  if (!currentUserId) redirect("/login");
 
   const expense = await prisma.expense.findUnique({
     where: { 
@@ -18,15 +19,15 @@ export default async function ExpenseDetailPage({ params }: { params: Promise<{ 
       isDeleted: false, // Ensure we don't load deleted ones
     },
     include: {
-      creator: true,
+      creator: { select: { id: true, name: true, email: true, image: true } },
       participants: {
         include: {
-          user: true,
+          user: { select: { id: true, name: true, email: true, image: true } },
         },
       },
       comments: {
         include: {
-          user: true,
+          user: { select: { id: true, name: true, email: true, image: true } },
         },
         orderBy: {
           createdAt: "asc",
@@ -34,7 +35,7 @@ export default async function ExpenseDetailPage({ params }: { params: Promise<{ 
       },
       editHistories: {
         include: {
-          editor: true,
+          editor: { select: { id: true, name: true, email: true, image: true } },
         },
         orderBy: {
           createdAt: "desc",
@@ -47,7 +48,15 @@ export default async function ExpenseDetailPage({ params }: { params: Promise<{ 
     redirect("/dashboard");
   }
 
-  const users = await prisma.user.findMany();
+  const membership = await prisma.apartmentMember.findUnique({
+    where: { apartmentId_userId: { apartmentId: expense.apartmentId, userId: currentUserId } },
+  });
+  if (!membership) redirect("/dashboard");
+
+  const users = await prisma.user.findMany({
+    where: { apartmentMembers: { some: { apartmentId: expense.apartmentId } } },
+    select: { id: true, name: true, email: true, image: true },
+  });
 
   return (
     <ExpenseDetailClient 

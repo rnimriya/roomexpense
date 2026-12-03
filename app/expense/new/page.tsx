@@ -2,106 +2,110 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, Paperclip, Receipt, Sparkles } from "lucide-react";
+import { Check, Paperclip } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { useSession } from "next-auth/react";
-import { createExpenseAction, getSplitTemplatesAction } from "@/app/actions";
+import { createExpenseAction, getSplitTemplatesAction, getApartmentMembersAction } from "@/app/actions";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { currencySymbol } from "@/lib/format";
+
+const CATEGORIES = ["General", "Rent", "Groceries", "Utilities", "Internet", "Cleaning", "Food", "Transport", "Entertainment", "Other"];
+
+type Member = { userId: string; isAdmin: boolean; user: { id: string; name: string | null; email: string | null; image: string | null } };
 
 export default function AddExpensePage() {
   const router = useRouter();
-  const { data: session } = useSession();
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [amountString, setAmountString] = useState("0");
   const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("General");
   const [splitType, setSplitType] = useState<"EQUAL" | "EXACT" | "PERCENTAGE">("EQUAL");
   const [loading, setLoading] = useState(false);
-  
-  // V2 features
+
   const [templates, setTemplates] = useState<any[]>([]);
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>("");
   const [receiptUrl, setReceiptUrl] = useState<string>("");
   const [isRecurring, setIsRecurring] = useState(false);
-  const [scanning, setScanning] = useState(false);
 
-  // Fetch templates
+  const [members, setMembers] = useState<Member[]>([]);
+  const [currency, setCurrency] = useState("USD");
+  const [exactInputs, setExactInputs] = useState<Record<string, string>>({});
+  const [percentInputs, setPercentInputs] = useState<Record<string, string>>({});
+
   useEffect(() => {
-    async function fetchTemplates() {
+    async function load() {
       try {
-        const data = await getSplitTemplatesAction();
-        setTemplates(data);
+        const [tpl, data] = await Promise.all([getSplitTemplatesAction(), getApartmentMembersAction()]);
+        setTemplates(tpl);
+        setMembers(data.members);
+        setCurrency(data.currency);
       } catch (err) {
-        console.error("Failed to load templates", err);
+        console.error("Failed to load expense form data", err);
       }
     }
-    fetchTemplates();
+    load();
   }, []);
 
-  // Handle keypad input
   const handleKeypadClick = (val: string) => {
     if (val === "BACKSPACE") {
-      setAmountString(prev => (prev.length > 1 ? prev.slice(0, -1) : "0"));
+      setAmountString((prev) => (prev.length > 1 ? prev.slice(0, -1) : "0"));
     } else if (val === ".") {
-      // ignore decimal since amountString represents cents natively
       return;
     } else {
-      setAmountString(prev => (prev === "0" ? val : prev + val));
+      setAmountString((prev) => (prev === "0" ? val : prev + val));
     }
   };
 
-  const amountCents = parseInt(amountString, 10);
+  const amountCents = parseInt(amountString, 10) || 0;
   const formattedAmount = (amountCents / 100).toFixed(2);
+  const symbol = currencySymbol(currency);
 
-  // Attach a mock receipt image
-  const handleAttachMockReceipt = () => {
-    const mockReceipt = "https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=600&auto=format&fit=crop";
-    setReceiptUrl(mockReceipt);
-    toast.success("Mock receipt attached!");
-  };
-
-  // Simulate OCR Scanning - Mock 2
-  const handleOCRScan = () => {
-    if (scanning) return;
-    setScanning(true);
-    
-    // Simulate OCR delay (1.5 seconds)
-    setTimeout(() => {
-      setScanning(false);
-      setAmountString("1320"); // $13.20
-      setDescription("Groceries (OCR Scan)");
-      setReceiptUrl("https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?q=80&w=600&auto=format&fit=crop");
-      toast.success("OCR scanning complete! Total: $13.20. Details filled.");
-      setStep(2); // Jump to Step 2 to verify description
-    }, 1500);
-  };
+  const exactTotal = members.reduce((sum, m) => sum + Math.round(parseFloat(exactInputs[m.userId] || "0") * 100), 0);
+  const percentTotal = members.reduce((sum, m) => sum + parseFloat(percentInputs[m.userId] || "0"), 0);
 
   const handleSubmit = async () => {
     setLoading(true);
-    const creatorId = (session?.user as any)?.id || "u1";
-
-    let customSplits: any[] = [];
+    let customSplits: { userId: string; value: number }[] | undefined;
     let activeSplitType = splitType;
 
-    // If template selected, parse splits
     if (selectedTemplateId) {
-      const template = templates.find(t => t.id === selectedTemplateId);
+      const template = templates.find((t) => t.id === selectedTemplateId);
       if (template) {
         customSplits = JSON.parse(template.splits);
         activeSplitType = "PERCENTAGE";
+      }
+    } else if (splitType === "EXACT") {
+      customSplits = members.map((m) => ({
+        userId: m.userId,
+        value: Math.round(parseFloat(exactInputs[m.userId] || "0") * 100),
+      }));
+      if (customSplits.reduce((s, x) => s + x.value, 0) !== amountCents) {
+        toast.error(`Exact amounts must add up to ${symbol}${formattedAmount}.`);
+        setLoading(false);
+        return;
+      }
+    } else if (splitType === "PERCENTAGE") {
+      customSplits = members.map((m) => ({
+        userId: m.userId,
+        value: parseFloat(percentInputs[m.userId] || "0"),
+      }));
+      if (Math.abs(customSplits.reduce((s, x) => s + x.value, 0) - 100) > 0.01) {
+        toast.error("Percentages must add up to 100%.");
+        setLoading(false);
+        return;
       }
     }
 
     try {
       await createExpenseAction({
-        creatorId,
         description,
         totalAmount: amountCents,
         splitType: activeSplitType,
-        receiptUrl: receiptUrl || undefined,
+        category,
+        receiptUrl: receiptUrl.trim() || undefined,
         isRecurring,
         recurringInterval: isRecurring ? "MONTHLY" : undefined,
-        customSplits: customSplits.length > 0 ? customSplits : undefined,
+        customSplits,
       });
       toast.success("Expense added successfully!");
       router.push("/dashboard");
@@ -115,13 +119,13 @@ export default function AddExpensePage() {
 
   return (
     <div className="flex flex-col h-screen bg-[#0c0e0e] text-zinc-550 relative overflow-hidden select-none">
-      {/* Header - Mock 2 */}
       <div className="flex items-center justify-between p-6 bg-[#0c0e0e] z-40 shrink-0">
-        <button 
+        <button
+          type="button"
           onClick={() => {
-            if (step > 1) setStep((s) => (s - 1) as any);
+            if (step > 1) setStep((s) => (s - 1) as 1 | 2 | 3);
             else router.push("/dashboard");
-          }} 
+          }}
           className="text-xs font-bold text-zinc-400 hover:text-white uppercase tracking-wider cursor-pointer"
         >
           close
@@ -130,42 +134,21 @@ export default function AddExpensePage() {
           {step === 1 ? "Add Expense" : `Step ${step} of 3`}
         </span>
         <Avatar className="h-8 w-8 border border-[#82d0ad]/20">
-          <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-            U
-          </AvatarFallback>
+          <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">U</AvatarFallback>
         </Avatar>
       </div>
 
-      {/* Screen 1: Amount entry - Mock 2 */}
       {step === 1 && (
         <div className="flex flex-col flex-1 pb-safe px-6 justify-between">
           <div className="flex-1 flex flex-col items-center justify-center space-y-6">
-            <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-[10px]">
-              ENTER AMOUNT
-            </p>
+            <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-[10px]">ENTER AMOUNT</p>
             <div className="flex items-baseline justify-center text-[#82d0ad] relative">
-              <span className="text-3xl font-normal mr-1.5 select-none opacity-80">$</span>
-              <span className="text-5xl font-normal tracking-tight leading-none">
-                {formattedAmount}
-              </span>
+              <span className="text-3xl font-normal mr-1.5 select-none opacity-80">{symbol}</span>
+              <span className="text-5xl font-normal tracking-tight leading-none">{formattedAmount}</span>
             </div>
-
-            {/* Scan receipt button - Mock 2 */}
-            <button
-              type="button"
-              onClick={handleOCRScan}
-              disabled={scanning}
-              className="px-6 py-3 bg-[#1e2021] border border-zinc-900 hover:bg-zinc-850 hover:border-zinc-800 text-zinc-300 rounded-xl flex items-center justify-center gap-2 mb-4 active:scale-95 transition-all text-xs font-extrabold cursor-pointer disabled:opacity-50"
-            >
-              <Receipt className="h-4.5 w-4.5 text-[#82d0ad]" />
-              <span className="text-[#82d0ad] tracking-wide">
-                {scanning ? "Parsing receipt text..." : "Scan Receipt with OCR"}
-              </span>
-            </button>
           </div>
-          
+
           <div className="pb-8 space-y-6">
-            {/* 3x4 numeric keypad - Mock 2 */}
             <div className="grid grid-cols-3 gap-y-4 gap-x-8 max-w-xs mx-auto">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                 <button
@@ -199,10 +182,10 @@ export default function AddExpensePage() {
                 backspace
               </button>
             </div>
-            
-            <button 
+
+            <button
               type="button"
-              onClick={() => setStep(2)} 
+              onClick={() => setStep(2)}
               disabled={amountCents === 0}
               className="w-full h-13 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-xl cursor-pointer active:scale-98 disabled:opacity-50"
             >
@@ -212,10 +195,9 @@ export default function AddExpensePage() {
         </div>
       )}
 
-      {/* Screen 2: Description & Receipt Attachment */}
       {step === 2 && (
         <div className="flex flex-col flex-1 px-6 pb-8 justify-between text-left">
-          <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-8">
+          <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-6">
             <div className="text-center w-full">
               <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-[10px] mb-4">WHAT IS THIS FOR?</p>
               <Input
@@ -227,31 +209,39 @@ export default function AddExpensePage() {
               />
             </div>
 
-            {/* V2 Attachment */}
             <div className="w-full">
-              <button 
-                type="button"
-                onClick={handleAttachMockReceipt}
-                className={`w-full p-4 rounded-xl border border-dashed flex items-center justify-center gap-2 text-xs font-bold transition-all ${
-                  receiptUrl 
-                    ? 'border-[#82d0ad]/50 bg-[#82d0ad]/5 text-[#82d0ad]' 
-                    : 'border-zinc-800 hover:border-zinc-700 bg-zinc-900/30 text-zinc-400 hover:text-zinc-300'
-                }`}
+              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Category</label>
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="w-full h-12 bg-[#1e2021] border border-zinc-900 rounded-xl text-sm text-zinc-200 px-3 cursor-pointer"
               >
-                <Paperclip className="h-4 w-4" />
-                {receiptUrl ? "Receipt Attached" : "Attach Mock Receipt"}
-              </button>
-              
-              {receiptUrl && (
-                <p className="text-center text-[9px] text-zinc-500 mt-2 truncate max-w-xs mx-auto">
-                  Receipt preview loaded successfully.
-                </p>
-              )}
+                {CATEGORIES.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
+              </select>
             </div>
 
-            {/* V2 Recurring check */}
+            <div className="w-full">
+              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">
+                Receipt link (optional)
+              </label>
+              <div className="relative flex items-center">
+                <Paperclip className="absolute left-4 h-4 w-4 text-zinc-500" />
+                <Input
+                  value={receiptUrl}
+                  onChange={(e) => setReceiptUrl(e.target.value)}
+                  placeholder="https://... (link to a photo of the receipt)"
+                  className="h-12 bg-[#1e2021] border-zinc-900 rounded-xl text-sm pl-11 text-zinc-200"
+                />
+              </div>
+              <p className="text-[9px] text-zinc-550 mt-1.5">
+                Receipt photo uploads are not enabled yet — paste a link to the receipt image instead.
+              </p>
+            </div>
+
             <div className="flex items-center gap-3 bg-[#181a1b] p-4.5 rounded-xl border border-zinc-900 w-full">
-              <input 
+              <input
                 type="checkbox"
                 id="isRecurring"
                 checked={isRecurring}
@@ -264,9 +254,9 @@ export default function AddExpensePage() {
             </div>
           </div>
 
-          <button 
+          <button
             type="button"
-            onClick={() => setStep(3)} 
+            onClick={() => setStep(3)}
             disabled={description.trim() === ""}
             className="w-full h-13 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-xl mt-auto cursor-pointer active:scale-98 disabled:opacity-50"
           >
@@ -275,91 +265,132 @@ export default function AddExpensePage() {
         </div>
       )}
 
-      {/* Screen 3: Split Logic & Templates */}
       {step === 3 && (
         <div className="flex flex-col flex-1 px-6 pb-8 overflow-y-auto text-left justify-between">
           <div className="flex-1 mt-6 space-y-6">
             <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-[10px] text-center">HOW TO SPLIT?</p>
-            
+
             <div className="space-y-3">
               {[
                 { id: "EQUAL", label: "Equally", desc: "Split the cost evenly among everyone." },
                 { id: "EXACT", label: "Exact Amounts", desc: "Specify exactly who owes what." },
-                { id: "PERCENTAGE", label: "Percentages", desc: "Split by percentage." }
+                { id: "PERCENTAGE", label: "Percentages", desc: "Split by percentage." },
               ].map((type) => (
-                <div 
+                <button
                   key={type.id}
+                  type="button"
                   onClick={() => {
-                    setSplitType(type.id as any);
-                    setSelectedTemplateId(""); // Deselect template if manual selected
+                    setSplitType(type.id as "EQUAL" | "EXACT" | "PERCENTAGE");
+                    setSelectedTemplateId("");
                   }}
-                  className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                  className={`w-full p-4 rounded-xl border cursor-pointer transition-all text-left ${
                     splitType === type.id && !selectedTemplateId
-                      ? 'border-[#82d0ad] bg-[#82d0ad]/5' 
-                      : 'border-zinc-900 bg-[#181a1b] hover:border-zinc-800'
+                      ? "border-[#82d0ad] bg-[#82d0ad]/5"
+                      : "border-zinc-900 bg-[#181a1b] hover:border-zinc-800"
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className={`font-bold text-sm ${splitType === type.id && !selectedTemplateId ? 'text-[#82d0ad]' : 'text-zinc-100'}`}>
+                      <h3 className={`font-bold text-sm ${splitType === type.id && !selectedTemplateId ? "text-[#82d0ad]" : "text-zinc-100"}`}>
                         {type.label}
                       </h3>
                       <p className="text-[10px] text-zinc-550 mt-0.5">{type.desc}</p>
                     </div>
                     {splitType === type.id && !selectedTemplateId && <Check className="h-4 w-4 text-[#82d0ad]" />}
                   </div>
-                </div>
+                </button>
               ))}
             </div>
 
-            {/* V2 Split Templates Section */}
+            {splitType === "EXACT" && !selectedTemplateId && (
+              <div className="bg-[#181a1b] border border-zinc-900 rounded-xl p-4 space-y-3">
+                <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">
+                  Amount each person owes (total {symbol}{formattedAmount})
+                </p>
+                {members.map((m) => (
+                  <div key={m.userId} className="flex items-center gap-3">
+                    <span className="flex-1 text-xs font-semibold text-zinc-300">{m.user.name || m.user.email}</span>
+                    <Input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      value={exactInputs[m.userId] || ""}
+                      onChange={(e) => setExactInputs((prev) => ({ ...prev, [m.userId]: e.target.value }))}
+                      placeholder="0.00"
+                      className="w-28 h-10 bg-[#1e2021] border-zinc-900 rounded-lg text-sm text-zinc-200"
+                    />
+                  </div>
+                ))}
+                <p className={`text-[10px] font-bold ${exactTotal === amountCents ? "text-[#82d0ad]" : "text-orange-400"}`}>
+                  Entered: {symbol}{(exactTotal / 100).toFixed(2)} / {symbol}{formattedAmount}
+                </p>
+              </div>
+            )}
+
+            {splitType === "PERCENTAGE" && !selectedTemplateId && (
+              <div className="bg-[#181a1b] border border-zinc-900 rounded-xl p-4 space-y-3">
+                <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Percentage each person owes</p>
+                {members.map((m) => (
+                  <div key={m.userId} className="flex items-center gap-3">
+                    <span className="flex-1 text-xs font-semibold text-zinc-300">{m.user.name || m.user.email}</span>
+                    <Input
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="0.01"
+                      value={percentInputs[m.userId] || ""}
+                      onChange={(e) => setPercentInputs((prev) => ({ ...prev, [m.userId]: e.target.value }))}
+                      placeholder="0"
+                      className="w-28 h-10 bg-[#1e2021] border-zinc-900 rounded-lg text-sm text-zinc-200"
+                    />
+                    <span className="text-xs text-zinc-500">%</span>
+                  </div>
+                ))}
+                <p className={`text-[10px] font-bold ${Math.abs(percentTotal - 100) < 0.01 ? "text-[#82d0ad]" : "text-orange-400"}`}>
+                  Entered: {percentTotal.toFixed(2)}% / 100%
+                </p>
+              </div>
+            )}
+
             {templates.length > 0 && (
               <div className="pt-2">
                 <p className="text-zinc-500 font-bold uppercase tracking-wider text-[11px] mb-3">Saved Split Templates</p>
                 <div className="space-y-3">
                   {templates.map((template) => (
-                    <div 
+                    <button
                       key={template.id}
+                      type="button"
                       onClick={() => {
                         setSelectedTemplateId(template.id);
                         setSplitType("PERCENTAGE");
                       }}
-                      className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                      className={`w-full p-4 rounded-xl border cursor-pointer transition-all text-left ${
                         selectedTemplateId === template.id
-                          ? 'border-[#82d0ad] bg-[#82d0ad]/5' 
-                          : 'border-zinc-900 bg-[#181a1b] hover:border-zinc-800'
+                          ? "border-[#82d0ad] bg-[#82d0ad]/5"
+                          : "border-zinc-900 bg-[#181a1b] hover:border-zinc-800"
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <div>
-                          <h3 className={`font-bold text-sm ${selectedTemplateId === template.id ? 'text-[#82d0ad]' : 'text-zinc-100'}`}>
+                          <h3 className={`font-bold text-sm ${selectedTemplateId === template.id ? "text-[#82d0ad]" : "text-zinc-100"}`}>
                             {template.name}
                           </h3>
-                          <p className="text-[10px] text-zinc-500 mt-0.5">
-                            Saved percentage ratio for rent splitting.
-                          </p>
+                          <p className="text-[10px] text-zinc-500 mt-0.5">Saved percentage ratio for rent splitting.</p>
                         </div>
                         {selectedTemplateId === template.id && <Check className="h-4 w-4 text-[#82d0ad]" />}
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
             )}
-            
-            {/* MVP Note for custom math */}
-            {splitType !== "EQUAL" && !selectedTemplateId && (
-              <div className="p-3 bg-[#181a1b] rounded-xl border border-zinc-900 text-[10px] text-zinc-500 text-center">
-                Custom exact or manual splits default to Equal Splits in this MVP. Select a Saved Template above to apply complex percentages.
-              </div>
-            )}
           </div>
 
-          <button 
+          <button
             type="button"
-            onClick={handleSubmit} 
+            onClick={handleSubmit}
             disabled={loading}
-            className="w-full h-13 bg-[#82d0ad] text-zinc-955 hover:bg-[#71bda0] text-sm font-black rounded-xl mt-6 shrink-0 cursor-pointer active:scale-98 disabled:opacity-50"
+            className="w-full h-13 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-xl mt-6 shrink-0 cursor-pointer active:scale-98 disabled:opacity-50"
           >
             {loading ? "Adding..." : "Add Expense"}
           </button>

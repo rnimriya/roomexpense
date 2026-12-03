@@ -1,39 +1,53 @@
 import { prisma } from "@/lib/prisma";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ArrowUpRight, ArrowDownLeft, Receipt, Pizza, Utensils, Droplet, Landmark, ShoppingCart, Bell } from "lucide-react";
+import { ArrowUpRight, ArrowDownLeft, Receipt, Pizza, Utensils, Droplet, Landmark, ShoppingCart } from "lucide-react";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { ExportCSVButton } from "@/components/ExportCSVButton";
 import Link from "next/link";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { NotificationsBell } from "@/components/NotificationsBell";
 
-// Format cents to dollars
-const formatCurrency = (cents: number) => {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(Math.abs(cents) / 100);
-};
+import { formatCurrency as fmt } from "@/lib/format";
+const formatCurrency = (cents: number, currency: string = "USD") => fmt(cents, currency);
 
 export default async function ActivityPage() {
   const session = await getServerSession(authOptions);
   if (!session || !session.user) redirect("/login");
 
-  const currentUserId = (session.user as any).id || "u1";
-  const users = await prisma.user.findMany();
-  
+  const currentUserId = (session.user as { id?: string }).id;
+  if (!currentUserId) redirect("/login");
+
+  const membership = await prisma.apartmentMember.findFirst({
+    where: { userId: currentUserId },
+    orderBy: { joinedAt: "asc" },
+    select: { apartmentId: true, apartment: { select: { currency: true } } },
+  });
+  if (!membership) redirect("/apartment/new");
+  const apartmentId = membership.apartmentId;
+  const currency = membership.apartment.currency;
+
+  const users = await prisma.user.findMany({
+    where: { apartmentMembers: { some: { apartmentId } } },
+    select: { id: true, name: true, email: true, image: true },
+  });
+
   // Exclude soft deleted expenses and templates from activity list
   const expenses = await prisma.expense.findMany({
     where: {
+      apartmentId,
       isDeleted: false,
       isRecurring: false,
     },
     orderBy: { createdAt: "desc" },
+    take: 100,
   });
-  
+
   const settlements = await prisma.settlement.findMany({
+    where: { apartmentId },
     orderBy: { createdAt: "desc" },
+    take: 100,
   });
 
   // Combine and sort by date descending
@@ -127,7 +141,7 @@ export default async function ActivityPage() {
           </div>
           <div className="text-right shrink-0">
             <p className={`text-base font-black ${isPaidByMe ? 'text-[#82d0ad]' : 'text-zinc-200'}`}>
-              {isPaidByMe ? '+' : '-'}{formatCurrency(expense.totalAmount)}
+              {isPaidByMe ? '+' : '-'}{formatCurrency(expense.totalAmount, currency)}
             </p>
             <p className="text-[9px] text-zinc-500 mt-0.5">
               {new Date(act.date).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
@@ -161,7 +175,7 @@ export default async function ActivityPage() {
           </div>
           <div className="text-right shrink-0">
             <p className={`text-base font-black ${!isPaidByMe ? 'text-[#82d0ad]' : 'text-zinc-200'}`}>
-              {!isPaidByMe ? '+' : '-'}{formatCurrency(settlement.amount)}
+              {!isPaidByMe ? '+' : '-'}{formatCurrency(settlement.amount, currency)}
             </p>
             <p className="text-[9px] text-zinc-550 mt-0.5">
               {new Date(act.date).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
@@ -183,16 +197,12 @@ export default async function ActivityPage() {
             </AvatarFallback>
           </Avatar>
           <h1 className="text-base font-black tracking-wide text-white">
-            <span className="text-[#82d0ad]">Roomie</span>Pay
+            <span className="text-[#82d0ad]">Rent</span>ify
           </h1>
         </div>
         <div className="flex items-center gap-3">
           <ExportCSVButton activities={serializedActivity} users={serializedUsers} />
-          <button 
-            className="text-[10px] font-bold text-zinc-400 hover:text-zinc-200 tracking-wider flex items-center gap-1"
-          >
-            <Bell className="h-4 w-4" />
-          </button>
+          <NotificationsBell />
         </div>
       </div>
 

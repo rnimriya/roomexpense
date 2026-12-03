@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
   turbopack: {
     // Pin the Turbopack root to the current project directory to avoid home directory lockfile conflicts
     root: __dirname,

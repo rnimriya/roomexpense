@@ -205,7 +205,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
           </h3>
           <div className="mt-2 relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900">
             {/* Display receipt as embedded image */}
-            <img 
+            <img loading="lazy" 
               src={expense.receiptUrl} 
               alt="Receipt" 
               className="w-full max-h-[300px] object-cover hover:scale-105 transition-transform duration-300"

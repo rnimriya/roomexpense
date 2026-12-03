@@ -21,7 +21,10 @@ export default function SettleUpPage() {
   const [fetching, setFetching] = useState(true);
   const [stripeOpen, setStripeOpen] = useState(false);
 
-  const currentUserId = (session?.user as any)?.id || "u1";
+  const currentUserId = (session?.user as { id?: string })?.id;
+  useEffect(() => {
+    if (session && !currentUserId) router.replace("/login");
+  }, [session, currentUserId, router]);
 
   // Fetch people the user owes from database
   useEffect(() => {
@@ -53,24 +56,10 @@ export default function SettleUpPage() {
   const selectedPayee = peopleYouOwe.find(p => p.userId === payeeId);
   const payeeEmail = selectedPayee?.user?.email || "";
   const payeeName = selectedPayee?.user?.name || "Roommate";
-  const payeeUsername = payeeEmail.split("@")[0] || "";
   const paymentAmount = parseFloat(amountStr) || 0;
 
   // Payment deep links
   const venmoLink = `https://venmo.com/?txn=pay&recipients=${encodeURIComponent(payeeEmail)}&amount=${paymentAmount}&note=${encodeURIComponent("Rentify Settlement")}`;
-  const paypalLink = `https://www.paypal.com/paypalme/${payeeUsername}/${paymentAmount}`;
-
-  // Execute actual database logging upon stripe charge success
-  const handleStripeSuccess = async () => {
-    const amountCents = Math.round(parseFloat(amountStr) * 100);
-    await createSettlementAction({
-      payerId: currentUserId,
-      payeeId,
-      amount: amountCents,
-    });
-    router.push("/dashboard");
-    router.refresh();
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -174,7 +163,7 @@ export default function SettleUpPage() {
                     onClick={() => setStripeOpen(true)}
                     className="w-full h-12 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-transform text-xs cursor-pointer shadow-[0_0_20px_-5px_rgba(130,208,173,0.3)]"
                   >
-                    <CreditCard className="h-4.5 w-4.5" /> Pay with Stripe Connect
+                    <CreditCard className="h-4.5 w-4.5" /> Pay by Card
                   </button>
 
                   <div className="flex gap-3">
@@ -186,17 +175,9 @@ export default function SettleUpPage() {
                     >
                       Venmo Link
                     </a>
-                    <a
-                      href={paypalLink}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 h-11 bg-zinc-900 border border-zinc-850 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-transform text-xs text-center"
-                    >
-                      PayPal Link
-                    </a>
                   </div>
                   <p className="text-[9px] text-zinc-550 text-center leading-relaxed">
-                    Paying via Stripe settles the balance natively immediately. Venmo/PayPal require confirming details in their apps.
+                    Card payments are not configured yet. Pay your roommate directly, then record the payment here so balances stay correct.
                   </p>
                 </div>
               )}
@@ -218,9 +199,7 @@ export default function SettleUpPage() {
         <StripeCheckoutModal
           open={stripeOpen}
           onOpenChange={setStripeOpen}
-          amount={Math.round(paymentAmount * 100)} // amount in cents
-          payeeName={payeeName}
-          onSuccess={handleStripeSuccess}
+          amountCents={Math.round(paymentAmount * 100)}
         />
       )}
     </div>

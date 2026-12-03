@@ -1,15 +1,34 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/Providers";
 import { AppLayoutWrapper } from "@/components/AppLayoutWrapper";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 
-const inter = Inter({ subsets: ["latin"] });
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://roomexpense-seven.vercel.app"),
   title: "Rentify",
   description: "Split expenses easily",
+  applicationName: "Rentify",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/icon-192.png",
+    apple: "/icon-192.png",
+  },
+  openGraph: {
+    siteName: "Rentify",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({
@@ -18,13 +37,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark h-full">
-      <body className={`${inter.className} min-h-full bg-black text-white`}>
+    <html lang="en" className={`${manrope.variable} dark h-full`}>
+      <body className="font-sans min-h-full bg-black text-white">
         <Providers>
           <AppLayoutWrapper>
             {children}
           </AppLayoutWrapper>
           <Toaster theme="dark" />
+          <ServiceWorkerRegister />
         </Providers>
       </body>
     </html>

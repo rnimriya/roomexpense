@@ -19,7 +19,7 @@ const AVATARS = [
   "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=250&auto=format&fit=crop"
 ];
 
-export function RoommateForm() {
+export function RoommateForm({ apartmentId }: { apartmentId: string }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -116,7 +116,7 @@ export function RoommateForm() {
           {imageUrl && (
             <div className="mt-3 flex items-center gap-3.5 p-3.5 bg-zinc-900/30 border border-zinc-900 rounded-xl">
               <div className="h-10 w-10 rounded-full border border-zinc-850 overflow-hidden shrink-0">
-                <img src={imageUrl} alt="Preview" className="h-full w-full object-cover" />
+                <img src={imageUrl} alt="Preview" width={40} height={40} loading="lazy" className="h-full w-full object-cover" />
               </div>
               <p className="text-[9px] text-zinc-500 truncate flex-1">Avatar preview loaded successfully</p>
             </div>
@@ -137,7 +137,7 @@ export function RoommateForm() {
         <PaywallUpgradeModal
           open={paywallOpen}
           onOpenChange={setPaywallOpen}
-          apartmentId="a1"
+          apartmentId={apartmentId}
           tier={paywallTier}
           onSuccess={handlePaywallSuccess}
         />

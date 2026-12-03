@@ -3,21 +3,32 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { RoommatesClient } from "./RoommatesClient";
+import { ensureApartmentAdmin } from "@/lib/authz";
 
 export default async function RoommatesPage() {
   const session = await getServerSession(authOptions);
   if (!session || !session.user) redirect("/login");
 
-  const currentUserId = (session.user as any).id;
+  const currentUserId = (session.user as { id?: string }).id;
+  if (!currentUserId) redirect("/login");
 
-  // Load current apartment (assume 'a1' for V2 MVP)
+  const membership = await prisma.apartmentMember.findFirst({
+    where: { userId: currentUserId },
+    orderBy: { joinedAt: "asc" },
+    select: { apartmentId: true },
+  });
+  if (!membership) redirect("/apartment/new");
+
+  await ensureApartmentAdmin(membership.apartmentId);
+
   const apartment = await prisma.apartment.findUnique({
-    where: { id: "a1" },
+    where: { id: membership.apartmentId },
     include: {
       members: {
         include: {
-          user: true,
+          user: { select: { id: true, name: true, email: true, image: true, phone: true } },
         },
+        orderBy: { joinedAt: "asc" },
       },
     },
   });

@@ -24,6 +24,7 @@ model Account {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([provider, providerAccountId])
+  @@index([userId])
   @@map("accounts")
 }
 
@@ -34,6 +35,7 @@ model Session {
   expires      DateTime
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([userId])
   @@map("sessions")
 }
 
@@ -58,6 +60,7 @@ model User {
   comments            Comment[]
   editHistories       ExpenseEditHistory[]
   splitTemplates      SplitTemplate[]
+  notifications       Notification[]
 
   @@map("users")
 }
@@ -71,19 +74,32 @@ model VerificationToken {
   @@map("verification_tokens")
 }
 
+enum Plan {
+  FREE
+  BASIC
+  PRO
+}
+
 model Apartment {
-  id              String   @id @default(cuid())
-  name            String
-  inviteLinkToken String   @unique @default(cuid())
-  plan            String   @default("FREE")
-  lastSummarySent DateTime?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  id                 String    @id @default(cuid())
+  name               String
+  inviteLinkToken    String    @unique @default(cuid())
+  inviteExpiresAt    DateTime?
+  plan               Plan      @default(FREE)
+  currency           String    @default("USD")
+  billingProvider    String?
+  subscriptionId     String?
+  subscriptionStatus String?
+  currentPeriodEnd   DateTime?
+  lastSummarySent    DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
 
   members        ApartmentMember[]
   expenses       Expense[]
   settlements    Settlement[]
   splitTemplates SplitTemplate[]
+  notifications  Notification[]
 
   @@map("apartments")
 }
@@ -98,6 +114,7 @@ model ApartmentMember {
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([apartmentId, userId])
+  @@index([userId])
   @@map("apartment_members")
 }
 
@@ -112,6 +129,7 @@ model Expense {
   apartmentId        String
   creatorId          String
   description        String
+  category           String    @default("General")
   totalAmount        Int       // Stored in cents
   splitType          SplitType
   isDeleted          Boolean   @default(false)
@@ -128,6 +146,8 @@ model Expense {
   comments     Comment[]
   editHistories ExpenseEditHistory[]
 
+  @@index([apartmentId, createdAt])
+  @@index([creatorId])
   @@map("expenses")
 }
 
@@ -141,6 +161,8 @@ model ExpenseParticipant {
   expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@unique([expenseId, userId])
+  @@index([userId])
   @@map("expense_participants")
 }
 
@@ -157,6 +179,9 @@ model Settlement {
   payer     User      @relation("SettlementPayer", fields: [payerId], references: [id])
   payee     User      @relation("SettlementPayee", fields: [payeeId], references: [id])
 
+  @@index([apartmentId, createdAt])
+  @@index([payerId])
+  @@index([payeeId])
   @@map("settlements")
 }
 
@@ -170,6 +195,7 @@ model Comment {
   expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([expenseId])
   @@map("comments")
 }
 
@@ -184,6 +210,7 @@ model ExpenseEditHistory {
   expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
   editor  User    @relation(fields: [editorId], references: [id], onDelete: Cascade)
 
+  @@index([expenseId])
   @@map("expense_edit_histories")
 }
 
@@ -198,5 +225,24 @@ model SplitTemplate {
   apartment Apartment @relation(fields: [apartmentId], references: [id], onDelete: Cascade)
   creator   User      @relation(fields: [creatorId], references: [id], onDelete: Cascade)
 
+  @@index([apartmentId])
   @@map("split_templates")
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  userId      String
+  apartmentId String?
+  type        String
+  title       String
+  body        String
+  link        String?
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  apartment Apartment? @relation(fields: [apartmentId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+  @@map("notifications")
 }
