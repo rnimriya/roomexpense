@@ -2,6 +2,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { effectivePlan } from "@/lib/plans";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Shield, Bell, HelpCircle, ChevronRight, User } from "lucide-react";
@@ -27,7 +28,7 @@ export default async function ProfilePage() {
   });
 
   const apartmentName = user?.apartmentMembers?.[0]?.apartment?.name || "Downtown Loft";
-  const apartmentPlan = user?.apartmentMembers?.[0]?.apartment?.plan || "FREE";
+  const apartmentPlan = user?.apartmentMembers?.[0]?.apartment ? effectivePlan(user.apartmentMembers[0].apartment) : "FREE";
 
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24 select-none">

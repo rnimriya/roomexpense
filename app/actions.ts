@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { effectivePlan } from "@/lib/plans";
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
@@ -19,11 +20,12 @@ import { MIN_PASSWORD_LENGTH } from "@/lib/auth";
 
 const PLAN_LIMITS: Record<string, number> = { FREE: 1, BASIC: 2, PRO: Infinity };
 
-function planLimitError(apartment: { plan: string }, memberCount: number): string | null {
-  if (apartment.plan === "FREE" && memberCount >= PLAN_LIMITS.FREE) {
+function planLimitError(apartment: { plan: string; planExpiresAt?: Date | null }, memberCount: number): string | null {
+  const plan = effectivePlan(apartment);
+  if (plan === "FREE" && memberCount >= PLAN_LIMITS.FREE) {
     return "PAYWALL_BASIC_TRIGGERED: Adding a 2nd roommate requires a Basic subscription ($2.50 each per month).";
   }
-  if (apartment.plan === "BASIC" && memberCount >= PLAN_LIMITS.BASIC) {
+  if (plan === "BASIC" && memberCount >= PLAN_LIMITS.BASIC) {
     return "PAYWALL_PRO_TRIGGERED: Adding a 3rd roommate requires a Pro subscription ($4/roommate/month).";
   }
   return null;
@@ -646,11 +648,14 @@ export async function upgradeApartmentAction(apartmentId: string, plan: string) 
 
   if (plan !== "FREE") {
     throw new Error(
-      "Payments are not configured yet, so plan upgrades are unavailable. Add a payment provider (Razorpay/Stripe) to enable upgrades."
+      "Plan upgrades happen through PayPal checkout in the app — they cannot be applied directly."
     );
   }
 
-  await prisma.apartment.update({ where: { id: apartmentId }, data: { plan: "FREE" } });
+  await prisma.apartment.update({
+    where: { id: apartmentId },
+    data: { plan: "FREE", planExpiresAt: null, subscriptionStatus: null, currentPeriodEnd: null },
+  });
   revalidatePath("/roommates");
   revalidatePath("/dashboard");
 }

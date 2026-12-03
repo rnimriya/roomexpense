@@ -130,6 +130,9 @@ export function RoommatesClient({
                 ? `Basic Plan Active (${members.length}/2 Roommates limit)`
                 : `Free Plan (${members.length}/1 Roommate limit)`
               }
+              {apartment.plan !== "FREE" && apartment.planExpiresAt
+                ? ` • Active until ${new Date(apartment.planExpiresAt).toLocaleDateString()}`
+                : ""}
             </p>
           </div>
           <span className="text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider text-[#82d0ad] bg-[#82d0ad]/10 border border-[#82d0ad]/20">
@@ -316,7 +319,7 @@ export function RoommatesClient({
             <p className="text-[10px] text-zinc-400 leading-relaxed mb-4">
               Add a roommate immediately. They can track bills right away, and we can link their email profile once they sign up.
             </p>
-            <RoommateForm apartmentId={apartment.id} />
+            <RoommateForm apartmentId={apartment.id} memberCount={members.length} />
           </div>
         </DialogContent>
       </Dialog>

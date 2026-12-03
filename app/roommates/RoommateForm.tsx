@@ -19,7 +19,7 @@ const AVATARS = [
   "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=250&auto=format&fit=crop"
 ];
 
-export function RoommateForm({ apartmentId }: { apartmentId: string }) {
+export function RoommateForm({ apartmentId, memberCount = 1 }: { apartmentId: string; memberCount?: number }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -139,6 +139,7 @@ export function RoommateForm({ apartmentId }: { apartmentId: string }) {
           onOpenChange={setPaywallOpen}
           apartmentId={apartmentId}
           tier={paywallTier}
+          memberCount={memberCount}
           onSuccess={handlePaywallSuccess}
         />
       )}

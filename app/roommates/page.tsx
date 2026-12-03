@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { RoommatesClient } from "./RoommatesClient";
 import { ensureApartmentAdmin } from "@/lib/authz";
+import { effectivePlan } from "@/lib/plans";
 
 export default async function RoommatesPage() {
   const session = await getServerSession(authOptions);
@@ -41,7 +42,8 @@ export default async function RoommatesPage() {
   const serializedApartment = {
     id: apartment.id,
     name: apartment.name,
-    plan: apartment.plan,
+    plan: effectivePlan(apartment),
+    planExpiresAt: apartment.planExpiresAt ? apartment.planExpiresAt.toISOString() : null,
     inviteLinkToken: apartment.inviteLinkToken,
   };
 
