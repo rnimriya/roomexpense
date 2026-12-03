@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
@@ -18,9 +18,14 @@ export const metadata: Metadata = {
   description: "Split expenses easily",
   applicationName: "Rentify",
   manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Rentify",
+    statusBarStyle: "black-translucent",
+  },
   icons: {
-    icon: "/icon-192.png",
-    apple: "/icon-192.png",
+    icon: "/icons/icon-192.png",
+    apple: "/icons/apple-touch-icon.png",
   },
   openGraph: {
     siteName: "Rentify",
@@ -29,6 +34,12 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0c0e0e",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
