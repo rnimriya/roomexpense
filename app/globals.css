@@ -128,29 +128,3 @@
     @apply font-sans;
   }
 }
-
-/* Design B (Dark Premium) — dashboard scope only */
-.db-root {
-  position: relative;
-  background: #07090d;
-}
-.db-root::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(600px 400px at 85% -5%, rgba(167, 139, 250, 0.16), transparent 60%),
-    radial-gradient(700px 500px at -10% 30%, rgba(56, 189, 248, 0.12), transparent 60%),
-    radial-gradient(500px 400px at 60% 110%, rgba(94, 234, 212, 0.08), transparent 60%);
-}
-.db-grad-text {
-  background: linear-gradient(120deg, #5eead4 0%, #38bdf8 55%, #a78bfa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.db-grad-bg {
-  background: linear-gradient(120deg, #5eead4 0%, #38bdf8 55%, #a78bfa 100%);
-}

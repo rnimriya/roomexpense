@@ -1,5 +1,6 @@
 "use client";
 
+import { Receipt, Wallet, ChevronDown } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 
 type SummaryExpense = {
@@ -8,8 +9,6 @@ type SummaryExpense = {
   createdAt: string;
   participants: { userId: string; amountPaid: number; amountOwed: number }[];
 };
-
-const SEGMENT_COLORS = ["#5eead4", "#38bdf8", "#a78bfa", "#fb7185"];
 
 export function MonthlySummaryCard({
   expenses,
@@ -21,7 +20,7 @@ export function MonthlySummaryCard({
   currency?: string;
 }) {
   const now = new Date();
-  const monthName = now.toLocaleDateString("en-US", { month: "long" });
+  const monthName = now.toLocaleDateString("en-US", { month: "long", year: "numeric" });
   const startOfCurrentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 
   const currentMonth = expenses.filter((e) => new Date(e.createdAt) >= startOfCurrentMonth);
@@ -35,56 +34,63 @@ export function MonthlySummaryCard({
   for (const e of currentMonth) {
     byCategory.set(e.category || "General", (byCategory.get(e.category || "General") ?? 0) + e.totalAmount);
   }
-  const sortedCategories = Array.from(byCategory.entries()).sort((a, b) => b[1] - a[1]);
-  const topCategories = sortedCategories.slice(0, 3);
-  const otherTotal = sortedCategories.slice(3).reduce((sum, [, amount]) => sum + amount, 0);
-  const segments = otherTotal > 0 ? [...topCategories, ["Other", otherTotal] as [string, number]] : topCategories;
+  const topCategories = Array.from(byCategory.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4);
+  const maxCategory = topCategories[0]?.[1] ?? 0;
 
   return (
-    <section className="rounded-[22px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.045)] p-[26px] backdrop-blur-[10px]">
-      <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#8b96a3]">
-        {monthName} Summary
-      </div>
-      <div className="mt-3 mb-0.5 text-[33px] font-extrabold tracking-[-0.03em] text-[#f2f5f7]">
-        {formatCurrency(totalGroupSpend, currency)}
-      </div>
-      <div className="text-xs font-semibold text-[#8b96a3]">Total apartment spending this month</div>
-
-      <div className="mt-5 mb-2.5 flex h-[9px] overflow-hidden rounded-full bg-[rgba(255,255,255,0.08)]">
-        {totalGroupSpend > 0 &&
-          segments.map(([category, amount], i) => (
-            <i
-              key={category}
-              className="block h-full"
-              style={{
-                width: `${(amount / totalGroupSpend) * 100}%`,
-                background: SEGMENT_COLORS[i % SEGMENT_COLORS.length],
-              }}
-            />
-          ))}
-      </div>
-      <div className="flex flex-wrap gap-x-3.5 gap-y-1 text-[11px] font-bold text-[#8b96a3]">
-        {segments.map(([category, amount], i) => (
-          <span key={category}>
-            <i
-              className="mr-[5px] inline-block h-2 w-2 rounded-[3px]"
-              style={{ background: SEGMENT_COLORS[i % SEGMENT_COLORS.length] }}
-            />
-            {category} {formatCurrency(amount, currency)}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-5 grid grid-cols-2 gap-3">
-        <div className="rounded-[13px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.02)] px-3.5 py-3">
-          <small className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#8b96a3]">Your share</small>
-          <b className="mt-1 block text-base text-[#f2f5f7]">{formatCurrency(yourShare, currency)}</b>
-        </div>
-        <div className="rounded-[13px] border border-[rgba(255,255,255,0.09)] bg-[rgba(255,255,255,0.02)] px-3.5 py-3">
-          <small className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#8b96a3]">Expenses</small>
-          <b className="mt-1 block text-base text-[#f2f5f7]">{currentMonth.length} this month</b>
+    <div className="px-6 mb-6">
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-base font-bold text-zinc-100 tracking-tight">Monthly Summary</h2>
+        <div className="flex items-center gap-1 bg-[#1e2021] border border-zinc-900 rounded-lg px-2.5 py-1 text-[9px] font-black text-zinc-400 uppercase tracking-widest select-none">
+          {monthName} <ChevronDown className="h-3 w-3" />
         </div>
       </div>
-    </section>
+
+      <div className="grid grid-cols-2 gap-3.5">
+        <div className="bg-[#181a1b] border border-zinc-900 p-4.5 rounded-2xl flex flex-col justify-between h-32 text-left">
+          <div className="flex items-center gap-1.5 text-[#82d0ad] text-xs font-bold uppercase tracking-wider">
+            <Receipt className="h-4.5 w-4.5" /> Spending
+          </div>
+          <div>
+            <span className="text-[10px] text-zinc-500 font-bold block mb-0.5 uppercase tracking-widest">Total Spent</span>
+            <span className="text-lg font-black text-white">{formatCurrency(totalGroupSpend, currency)}</span>
+          </div>
+        </div>
+
+        <div className="bg-[#181a1b] border border-zinc-900 p-4.5 rounded-2xl flex flex-col justify-between h-32 text-left">
+          <div className="flex items-center gap-1.5 text-orange-400 text-xs font-bold uppercase tracking-wider">
+            <Wallet className="h-4.5 w-4.5" /> Your Share
+          </div>
+          <div>
+            <span className="text-[10px] text-zinc-550 font-bold block mb-0.5 uppercase tracking-widest">You Owe Share</span>
+            <span className="text-lg font-black text-white">{formatCurrency(yourShare, currency)}</span>
+          </div>
+        </div>
+      </div>
+
+      {topCategories.length > 0 && (
+        <div className="mt-3.5 bg-[#181a1b] border border-zinc-900 rounded-2xl p-4.5 text-left">
+          <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mb-3">Top categories</p>
+          <div className="space-y-2.5">
+            {topCategories.map(([category, amount]) => (
+              <div key={category}>
+                <div className="flex justify-between text-[11px] mb-1">
+                  <span className="text-zinc-300 font-semibold">{category}</span>
+                  <span className="text-zinc-400 font-bold">{formatCurrency(amount, currency)}</span>
+                </div>
+                <div className="h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-[#82d0ad] rounded-full"
+                    style={{ width: `${maxCategory > 0 ? Math.round((amount / maxCategory) * 100) : 0}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
