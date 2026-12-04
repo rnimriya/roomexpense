@@ -845,18 +845,20 @@ export async function getApartmentMembersAction() {
 // ---------- Registration ----------
 
 export async function registerAction(name: string, email: string, password: string) {
+  // Errors are returned, not thrown: Next.js masks thrown server-action
+  // error messages in production builds.
   const cleanName = (name || "").trim();
   const normalized = (email || "").trim().toLowerCase();
-  if (!cleanName) throw new Error("Please enter your full name.");
+  if (!cleanName) return { ok: false as const, error: "Please enter your full name." };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
-    throw new Error("Enter a valid email address.");
+    return { ok: false as const, error: "Enter a valid email address." };
   }
   if (!password || password.length < MIN_PASSWORD_LENGTH) {
-    throw new Error(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+    return { ok: false as const, error: `Password must be at least ${MIN_PASSWORD_LENGTH} characters.` };
   }
   // Throttle sign-up attempts per email (5 / 10 minutes).
   if (!checkRateLimit(`register:${normalized}`, 5, 10 * 60 * 1000)) {
-    throw new Error("Too many sign-up attempts. Please try again later.");
+    return { ok: false as const, error: "Too many sign-up attempts. Please try again later." };
   }
 
   const existing = await prisma.user.findUnique({ where: { email: normalized } });
@@ -864,7 +866,7 @@ export async function registerAction(name: string, email: string, password: stri
 
   if (existing) {
     if (!existing.isPhantom) {
-      throw new Error("An account with this email already exists. Please sign in.");
+      return { ok: false as const, error: "An account with this email already exists. Please sign in." };
     }
     // Claim an admin-added (phantom) roommate account: set their own
     // password and name, and mark the account as real.

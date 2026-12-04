@@ -40,10 +40,15 @@ export function RegisterForm() {
 
     setLoading(true);
     try {
-      await registerAction(name, email, password);
-    } catch (err) {
+      const reg = await registerAction(name, email, password);
+      if (!reg.ok) {
+        setLoading(false);
+        setError(reg.error);
+        return;
+      }
+    } catch {
       setLoading(false);
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setError("Something went wrong. Please try again.");
       return;
     }
 
