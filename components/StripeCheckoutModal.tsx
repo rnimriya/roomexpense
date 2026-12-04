@@ -23,7 +23,7 @@ export function StripeCheckoutModal({
       <DialogContent className="bg-zinc-900 border-zinc-800 text-zinc-50 max-w-[90%] rounded-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-zinc-100">
-            <CreditCard className="h-5 w-5 text-green-500" /> Pay by Card
+            <CreditCard className="h-5 w-5 text-[#82d0ad]" /> Pay by Card
           </DialogTitle>
           <DialogDescription className="text-zinc-400 text-xs">
             Card payments are not configured yet, so this payment of ${amount} cannot be processed in the app.

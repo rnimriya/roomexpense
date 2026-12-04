@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R6",
+    "name": "duplicate email inline error readable",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "id": "R8a",
+    "name": "alice added phantom roommate",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "id": "R8b",
+    "name": "phantom claim: no duplicate error, signed in",
+    "pass": true,
+    "detail": "url=https://roomexpense-seven.vercel.app/dashboard"
+  },
+  {
+    "id": "R8c",
+    "name": "claimed user on apartment dashboard",
+    "pass": true,
+    "detail": "url=https://roomexpense-seven.vercel.app/dashboard"
+  },
+  {
+    "id": "R8d",
+    "name": "PHANTOM badge gone after claim",
+    "pass": true,
+    "detail": "QA Phantom Two"
+  },
+  {
+    "id": "R11",
+    "name": "cleanup: claimed member removed",
+    "pass": false,
+    "detail": ""
+  },
+  {
+    "id": "R12",
+    "name": "demo login alice + dashboard",
+    "pass": true,
+    "detail": ""
+  }
+]

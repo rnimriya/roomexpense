@@ -126,7 +126,7 @@ export function PaywallUpgradeModal({
             </p>
           </DialogHeader>
 
-          <div className="my-5 p-4 bg-zinc-950 border border-zinc-850 rounded-2xl space-y-3.5 text-left">
+          <div className="my-5 p-4 bg-[#0c0e0e] border border-zinc-850 rounded-2xl space-y-3.5 text-left">
             <div className="flex justify-between items-center text-xs">
               <span className="text-zinc-450 font-medium">Pricing:</span>
               <span className="text-zinc-200 font-bold">${rateUSD.toFixed(2)} / roommate / month</span>

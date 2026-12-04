@@ -1,12 +1,11 @@
 import { prisma } from "@/lib/prisma";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ArrowUpRight, ArrowDownLeft, Receipt, Pizza, Utensils, Droplet, Landmark, ShoppingCart, User } from "lucide-react";
+import { ArrowUpRight, ArrowDownLeft, Receipt, Pizza, Utensils, Droplet, Landmark, ShoppingCart } from "lucide-react";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { ExportCSVButton } from "@/components/ExportCSVButton";
 import Link from "next/link";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { NotificationsBell } from "@/components/NotificationsBell";
 import { getUserMembership } from "@/lib/authz";
 
@@ -188,11 +187,6 @@ export default async function ActivityPage() {
       {/* Brand Navigation Bar - Structured Top Header */}
       <div className="pt-8 pb-4 px-6 flex justify-between items-center border-b border-zinc-900 bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="flex items-center gap-2">
-          <Avatar className="h-8 w-8 border border-[#82d0ad]/20">
-            <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-              <User className="h-4 w-4" />
-            </AvatarFallback>
-          </Avatar>
           <h1 className="text-base font-black tracking-wide text-white">
             <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
           </h1>

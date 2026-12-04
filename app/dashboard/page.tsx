@@ -52,7 +52,6 @@ export default async function DashboardPage() {
   ]);
 
   const users = members.map((m) => m.user);
-  const me = users.find((u) => u.id === currentUserId);
   const { netBalances, debts } = balancesResult;
   const netBalance = netBalances.get(currentUserId) ?? 0;
   const currency = apartment.currency;
@@ -90,16 +89,6 @@ export default async function DashboardPage() {
       {/* Header */}
       <div className="pt-8 pb-4 px-6 flex justify-between items-center border-b border-zinc-900 bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="flex items-center gap-2">
-          <Avatar className="h-8 w-8 border border-[#82d0ad]/20 overflow-hidden relative">
-            {me?.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={me.image} alt={session.user.name || "User"} width={32} height={32} loading="lazy" className="h-full w-full object-cover rounded-full" />
-            ) : (
-              <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-                <User className="h-4 w-4" />
-              </AvatarFallback>
-            )}
-          </Avatar>
           <h1 className="text-base font-black tracking-wide text-white">
             <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
           </h1>

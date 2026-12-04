@@ -85,7 +85,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-zinc-950 text-zinc-50 relative pb-24">
+    <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative pb-24">
       {/* Header */}
       <div className="flex items-center justify-between p-6 border-b border-zinc-900">
         <button onClick={() => router.push("/dashboard")} className="p-2 -ml-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer">
@@ -108,7 +108,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
                   <Input 
                     value={editDescription}
                     onChange={e => setEditDescription(e.target.value)}
-                    className="bg-zinc-950 border-zinc-850 focus-visible:ring-green-500/50"
+                    className="bg-[#0c0e0e] border-zinc-850 focus-visible:ring-[#82d0ad]/50"
                   />
                 </div>
                 <div>
@@ -118,13 +118,13 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
                     step="0.01"
                     value={editAmountStr}
                     onChange={e => setEditAmountStr(e.target.value)}
-                    className="bg-zinc-950 border-zinc-850 focus-visible:ring-green-500/50"
+                    className="bg-[#0c0e0e] border-zinc-850 focus-visible:ring-[#82d0ad]/50"
                   />
                 </div>
                 <Button 
                   onClick={handleEdit}
                   disabled={editLoading}
-                  className="w-full h-12 bg-green-500 text-zinc-950 hover:bg-green-400 font-bold"
+                  className="w-full h-12 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-bold"
                 >
                   {editLoading ? "Saving..." : "Save Changes"}
                 </Button>
@@ -152,7 +152,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
                   <Button 
                     variant="outline"
                     onClick={() => setDeleteOpen(false)}
-                    className="flex-1 bg-zinc-950 border-zinc-800 hover:bg-zinc-900 text-zinc-100"
+                    className="flex-1 bg-[#0c0e0e] border-zinc-800 hover:bg-zinc-900 text-zinc-100"
                   >
                     Cancel
                   </Button>
@@ -171,7 +171,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
       </div>
 
       {/* Main Info */}
-      <div className="p-6 text-center bg-zinc-900/20 border-b border-zinc-900">
+      <div className="p-6 text-center bg-[#181a1b]/40 border-b border-zinc-900">
         <h1 className="text-4xl font-black tracking-tight text-zinc-100 mb-1">
           {formatCurrency(expense.totalAmount)}
         </h1>
@@ -186,7 +186,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
         <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">How it's split</h3>
         <div className="space-y-3">
           {expense.participants.map((p: any) => (
-            <div key={p.id} className="flex justify-between items-center bg-zinc-900/40 p-3.5 rounded-xl border border-zinc-900">
+            <div key={p.id} className="flex justify-between items-center bg-[#181a1b] p-3.5 rounded-xl border border-zinc-900">
               <span className="font-semibold text-zinc-200">{p.user.name}</span>
               <div className="text-right">
                 <p className="text-sm text-zinc-400">Owed: {formatCurrency(p.amountOwed)}</p>
@@ -203,7 +203,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
           <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-3 flex items-center gap-1.5">
             <Paperclip className="h-4 w-4" /> Attached Receipt
           </h3>
-          <div className="mt-2 relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900">
+          <div className="mt-2 relative rounded-2xl overflow-hidden border border-zinc-800 bg-[#181a1b]">
             {/* Display receipt as embedded image */}
             <img loading="lazy" 
               src={expense.receiptUrl} 
@@ -228,11 +228,11 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
               <div key={c.id} className={`flex gap-3 max-w-[85%] ${c.userId === currentUserId ? 'ml-auto flex-row-reverse' : ''}`}>
                 <div className={`p-3.5 rounded-2xl text-sm ${
                   c.userId === currentUserId 
-                    ? 'bg-green-500 text-zinc-950 rounded-tr-none font-medium' 
-                    : 'bg-zinc-900 border border-zinc-850 rounded-tl-none'
+                    ? 'bg-[#82d0ad] text-zinc-950 rounded-tr-none font-medium' 
+                    : 'bg-[#181a1b] border border-zinc-850 rounded-tl-none'
                 }`}>
                   <p className={`text-[10px] font-bold mb-1 ${
-                    c.userId === currentUserId ? 'text-green-950/70' : 'text-zinc-550'
+                    c.userId === currentUserId ? 'text-zinc-950/60' : 'text-zinc-550'
                   }`}>{c.user.name}</p>
                   <p className="leading-relaxed">{c.content}</p>
                 </div>
@@ -246,12 +246,12 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
             placeholder="Type your dispute or message..."
             value={commentText}
             onChange={e => setCommentText(e.target.value)}
-            className="flex-1 bg-zinc-900/50 border-zinc-850 focus-visible:ring-green-500/50 rounded-xl"
+            className="flex-1 bg-[#181a1b] border-zinc-850 focus-visible:ring-[#82d0ad]/50 rounded-xl"
           />
           <Button 
             type="submit" 
             disabled={commentLoading || !commentText.trim()}
-            className="bg-green-500 hover:bg-green-400 text-zinc-950 font-bold px-4 rounded-xl cursor-pointer"
+            className="bg-[#82d0ad] hover:bg-[#71bda0] text-zinc-950 font-bold px-4 rounded-xl cursor-pointer"
           >
             Send
           </Button>
@@ -271,10 +271,10 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
             {expense.editHistories.map((h: any) => (
               <div key={h.id} className="relative text-xs">
                 {/* Timeline dot */}
-                <div className="absolute h-3.5 w-3.5 bg-zinc-800 border-2 border-zinc-950 rounded-full -left-[23px] top-0.5" />
+                <div className="absolute h-3.5 w-3.5 bg-zinc-800 border-2 border-[#0c0e0e] rounded-full -left-[23px] top-0.5" />
                 <p className="font-semibold text-zinc-300">Edited by {h.editor.name}</p>
                 <p className="text-zinc-500 text-[10px]">{new Date(h.createdAt).toLocaleString()}</p>
-                <div className="mt-1.5 bg-zinc-900/30 p-2.5 rounded-lg border border-zinc-900 space-y-0.5 text-zinc-400 text-left">
+                <div className="mt-1.5 bg-[#181a1b]/60 p-2.5 rounded-lg border border-zinc-900 space-y-0.5 text-zinc-400 text-left">
                   <p>Previous desc: <span className="text-zinc-200">"{h.previousDescription}"</span></p>
                   <p>Previous amount: <span className="text-zinc-200">{formatCurrency(h.previousAmount)}</span></p>
                 </div>

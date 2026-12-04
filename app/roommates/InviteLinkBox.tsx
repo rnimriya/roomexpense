@@ -27,7 +27,7 @@ export function InviteLinkBox({ token }: { token: string }) {
         onClick={handleCopy}
         className="px-4 bg-zinc-900 border border-zinc-850 rounded-xl hover:bg-zinc-850 flex items-center justify-center transition-colors active:scale-95"
       >
-        {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4 text-zinc-400" />}
+        {copied ? <Check className="h-4 w-4 text-[#82d0ad]" /> : <Copy className="h-4 w-4 text-zinc-400" />}
       </button>
     </div>
   );

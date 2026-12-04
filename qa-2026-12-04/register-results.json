@@ -1,0 +1,74 @@
+[
+  {
+    "id": "T1",
+    "name": "/register 200 + form + no BottomNav",
+    "pass": true,
+    "detail": "status=200 form=1 nav=0"
+  },
+  {
+    "id": "T2",
+    "name": "password mismatch inline error",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "id": "T3",
+    "name": "short password inline error",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "id": "T4",
+    "name": "register success -> signed in (dashboard/apartment-new)",
+    "pass": true,
+    "detail": "url=https://roomexpense-seven.vercel.app/apartment/new"
+  },
+  {
+    "id": "T5",
+    "name": "logged-in /register redirects away",
+    "pass": true,
+    "detail": "url=https://roomexpense-seven.vercel.app/apartment/new"
+  },
+  {
+    "id": "T6",
+    "name": "duplicate email error",
+    "pass": false,
+    "detail": ""
+  },
+  {
+    "id": "T7",
+    "name": "login with registered account",
+    "pass": true,
+    "detail": "url=https://roomexpense-seven.vercel.app/apartment/new"
+  },
+  {
+    "id": "T8a",
+    "name": "alice added phantom roommate",
+    "pass": false,
+    "detail": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"Add\")').first()\n"
+  },
+  {
+    "id": "T8b",
+    "name": "phantom claim via register (no duplicate error, lands on dashboard)",
+    "pass": false,
+    "detail": "url=https://roomexpense-seven.vercel.app/apartment/new"
+  },
+  {
+    "id": "T9",
+    "name": "login Sign Up link -> /register",
+    "pass": true,
+    "detail": "links=1 url=https://roomexpense-seven.vercel.app/register"
+  },
+  {
+    "id": "T10",
+    "name": "demo login alice + dashboard",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "id": "T11",
+    "name": "cleanup: phantom member removed",
+    "pass": true,
+    "detail": ""
+  }
+]

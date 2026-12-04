@@ -45,13 +45,13 @@ export function CreateApartmentForm({ creatorId }: { creatorId: string }) {
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. Baker Street Apt 2B"
           required
-          className="h-14 bg-zinc-900/50 border-zinc-850 text-lg rounded-xl focus-visible:ring-green-500/50 text-center"
+          className="h-14 bg-zinc-900/50 border-zinc-850 text-lg rounded-xl focus-visible:ring-[#82d0ad]/50 text-center"
         />
       </div>
       <Button
         type="submit"
         disabled={loading || !name.trim()}
-        className="w-full h-14 bg-green-500 text-zinc-950 hover:bg-green-400 text-lg font-bold rounded-xl mt-4 active:scale-95 transition-transform"
+        className="w-full h-14 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-lg font-bold rounded-xl mt-4 active:scale-95 transition-transform"
       >
         {loading ? "Creating..." : "Create"}
       </Button>

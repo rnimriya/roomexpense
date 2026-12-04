@@ -2,10 +2,11 @@
 // Strategy: network-first for page navigations (never serve stale HTML —
 // cached HTML referencing dead chunks has burned this project before),
 // cache-first only for /_next/static assets. API/auth never cached.
-const CACHE = "rentify-v2";
+const CACHE = "rentify-v3";
 const STATIC_ASSETS = [
   "/offline.html",
   "/manifest.webmanifest",
+  "/logo.webp",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/maskable-512.png",

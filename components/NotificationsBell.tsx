@@ -63,7 +63,7 @@ export function NotificationsBell() {
       <DialogContent className="bg-zinc-900 border-zinc-800 text-zinc-50 max-w-[90%] rounded-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-zinc-100">
-            <Bell className="h-5 w-5 text-green-500" /> Notifications
+            <Bell className="h-5 w-5 text-[#82d0ad]" /> Notifications
           </DialogTitle>
         </DialogHeader>
         <ScrollArea className="max-h-[320px] mt-4 pr-2">
@@ -72,7 +72,7 @@ export function NotificationsBell() {
           ) : (
             <div className="space-y-3">
               {items.map((n) => (
-                <div key={n.id} className="p-3.5 bg-zinc-950 border border-zinc-850 rounded-xl space-y-1">
+                <div key={n.id} className="p-3.5 bg-[#181a1b] border border-zinc-850 rounded-xl space-y-1">
                   <p className="text-xs font-bold text-zinc-100">{n.title}</p>
                   <p className="text-xs text-zinc-300 leading-normal">{n.body}</p>
                   <p className="text-[10px] text-zinc-500">{new Date(n.createdAt).toLocaleString()}</p>
