@@ -161,7 +161,7 @@ export function DepositTracker({
                       type="button"
                       onClick={() => handleDelete(d.id)}
                       aria-label="Delete deposit"
-                      className="h-8 w-8 bg-zinc-900 border border-zinc-850 hover:border-red-500/50 text-zinc-400 hover:text-red-400 rounded-lg flex items-center justify-center cursor-pointer"
+                      className="h-8 w-8 bg-zinc-900 border border-zinc-850 hover:border-zinc-700 text-zinc-400 hover:text-zinc-200 rounded-lg flex items-center justify-center cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

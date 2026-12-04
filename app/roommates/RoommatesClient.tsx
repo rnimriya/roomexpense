@@ -134,11 +134,7 @@ export function RoommatesClient({
           >
             <Bell className="h-4 w-4" />
           </button>
-          <Avatar className="h-8 w-8 border border-[#82d0ad]/20">
-            <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-              <User className="h-4 w-4" />
-            </AvatarFallback>
-          </Avatar>
+
         </div>
       </div>
 

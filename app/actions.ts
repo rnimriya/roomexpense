@@ -785,7 +785,7 @@ export async function updateRoommateProfileAction(
       name: data.name?.trim() || undefined,
       email: email || undefined,
       phone: data.phone || null,
-      image: data.imageUrl || undefined,
+      image: data.imageUrl === undefined ? undefined : data.imageUrl || null,
     },
   });
 
@@ -820,7 +820,7 @@ export async function updateProfileAction(data: {
     data: {
       name: data.name?.trim() || undefined,
       phone: data.phone || null,
-      image: data.imageUrl || undefined,
+      image: data.imageUrl === undefined ? undefined : data.imageUrl || null,
       venmoHandle: cleanHandle(data.venmoHandle),
       cashAppHandle: cleanHandle(data.cashAppHandle),
       zelleHandle: data.zelleHandle === undefined ? undefined : data.zelleHandle.trim().slice(0, 80) || null,
@@ -1181,7 +1181,15 @@ export async function importExpensesAction(rows: {
   });
   const byName = new Map<string, string>();
   for (const m of members) {
-    if (m.user.name) byName.set(m.user.name.trim().toLowerCase(), m.userId);
+    if (m.user.name) {
+      const full = m.user.name.trim().toLowerCase();
+      byName.set(full, m.userId);
+      // Splitwise exports often use first names only — match those too
+      // (only when unambiguous within this apartment).
+      const first = full.split(/\s+/)[0];
+      if (first && first !== full && !byName.has(first)) byName.set(first, m.userId);
+      else if (first && byName.get(first) !== m.userId) byName.delete(first);
+    }
     if (m.user.email) byName.set(m.user.email.trim().toLowerCase(), m.userId);
   }
   const allIds = members.map((m) => m.userId);

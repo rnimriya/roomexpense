@@ -96,7 +96,7 @@ export default async function ActivityPage() {
     }
     const desc = description.toLowerCase();
     if (desc.includes("pizza") || desc.includes("night")) {
-      return { icon: Pizza, label: "local_pizza", color: "text-red-400" };
+      return { icon: Pizza, label: "local_pizza", color: "text-zinc-400" };
     }
     if (desc.includes("dinner") || desc.includes("food") || desc.includes("party")) {
       return { icon: Utensils, label: "restaurant", color: "text-orange-400" };

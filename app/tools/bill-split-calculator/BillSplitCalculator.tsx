@@ -119,7 +119,7 @@ export function BillSplitCalculator() {
                 type="button"
                 onClick={() => setPeople((prev) => prev.filter((x) => x.id !== p.id))}
                 aria-label="Remove person"
-                className="h-11 w-11 rounded-xl flex items-center justify-center text-zinc-500 hover:text-red-400 cursor-pointer shrink-0"
+                className="h-11 w-11 rounded-xl flex items-center justify-center text-zinc-500 hover:text-zinc-200 cursor-pointer shrink-0"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

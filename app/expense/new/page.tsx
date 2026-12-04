@@ -34,25 +34,27 @@ export default function AddExpensePage() {
   const [storageNote, setStorageNote] = useState<string>("");
   const [expenseDate, setExpenseDate] = useState<string>(""); // yyyy-mm-dd
 
-  // Client-side OCR (Tesseract.js from CDN, loaded on demand). Auto-fills
-  // amount + title + date + category from the bill photo — user just
-  // verifies and saves. Never fakes a result.
+  // Client-side OCR (self-hosted Tesseract.js in /public/tesseract —
+  // no CDN, CSP-clean). Auto-fills amount + title + date + category
+  // from the bill photo — user just verifies and saves.
   const runScan = async (file: File) => {
     setScanning(true);
     try {
-      const w = window as unknown as { Tesseract?: { recognize: (img: File, lang: string) => Promise<{ data: { text: string } }> } };
-      if (!w.Tesseract) {
-        await new Promise<void>((resolve, reject) => {
-          const script = document.createElement("script");
-          script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-          script.onload = () => resolve();
-          script.onerror = () => reject(new Error("Could not load the scanner."));
-          document.head.appendChild(script);
-        });
+      const { createWorker } = await import("tesseract.js");
+      const worker = await createWorker("eng", 1, {
+        workerPath: "/tesseract/worker.min.js",
+        corePath: "/tesseract",
+        langPath: "/tesseract",
+        gzip: true,
+      });
+      let text = "";
+      try {
+        const { data } = await worker.recognize(file);
+        text = data.text || "";
+      } finally {
+        await worker.terminate();
       }
-      if (!w.Tesseract) throw new Error("Scanner unavailable.");
-      const { data } = await w.Tesseract.recognize(file, "eng");
-      const parsed = parseReceiptText(data.text || "");
+      const parsed = parseReceiptText(text);
       const filled: string[] = [];
       if (parsed.amountCents && parsed.amountCents > 0) {
         setAmountString(String(parsed.amountCents));
@@ -223,9 +225,7 @@ export default function AddExpensePage() {
         <span className="font-extrabold text-white text-base tracking-wide">
           {step === 1 ? "Add Expense" : `Step ${step} of 3`}
         </span>
-        <Avatar className="h-8 w-8 border border-[#82d0ad]/20">
-          <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs"><User className="h-4 w-4" /></AvatarFallback>
-        </Avatar>
+        <span className="w-9" />
       </div>
 
       {step === 1 && (

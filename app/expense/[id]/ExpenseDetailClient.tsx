@@ -177,7 +177,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
           {/* Delete Modal Button */}
           <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
             <DialogTrigger className="p-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer outline-none">
-              <Trash2 className="h-5 w-5 text-red-500" />
+              <Trash2 className="h-5 w-5 text-zinc-400" />
             </DialogTrigger>
             <DialogContent className="bg-zinc-900 border-zinc-800 text-zinc-50 max-w-[90%] rounded-2xl">
               <DialogHeader className="items-center text-center">

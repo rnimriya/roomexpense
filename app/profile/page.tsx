@@ -38,9 +38,6 @@ export default async function ProfilePage() {
       {/* Header - Mock 3 style */}
       <div className="pt-8 pb-4 px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="flex items-center gap-2">
-          <Avatar className="h-8 w-8 border border-[#82d0ad]/20 overflow-hidden relative shrink-0">
-            <SafeAvatarImage src={user?.image} alt={session.user.name || "User"} />
-          </Avatar>
           <h1 className="text-base font-black tracking-wide text-white">
             <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
           </h1>
@@ -63,7 +60,7 @@ export default async function ProfilePage() {
                 <h2 className="text-lg font-black text-white leading-tight">
                   {session.user.name || "Roommate User"}
                 </h2>
-                <p className="text-[11px] text-zinc-550 mt-1 font-medium">
+                <p className="text-[11px] text-zinc-500 mt-1 font-medium">
                   {session.user.email}
                 </p>
                 <div className="flex items-center gap-2 mt-2">
@@ -93,7 +90,7 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Theme</h4>
-                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">Dark or light appearance</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Dark or light appearance</p>
                   </div>
                 </div>
                 <ThemeToggle />
@@ -107,10 +104,10 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Account Information</h4>
-                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">Manage your personal email and name</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Manage your personal email and name</p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-zinc-550" />
+                <ChevronRight className="h-4 w-4 text-zinc-500" />
               </Link>
 
               {/* Security */}
@@ -121,10 +118,10 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Privacy & Security</h4>
-                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">Password updates and session logs</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Password updates and session logs</p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-zinc-550" />
+                <ChevronRight className="h-4 w-4 text-zinc-500" />
               </Link>
 
               {/* Notifications */}
@@ -135,10 +132,10 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Push Notifications</h4>
-                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">Receive nudge and activity alerts</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Receive nudge and activity alerts</p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-zinc-550" />
+                <ChevronRight className="h-4 w-4 text-zinc-500" />
               </Link>
 
               {/* Rent Split */}
@@ -149,10 +146,10 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Rent Split Calculator</h4>
-                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">By room size, income, or move-in date</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">By room size, income, or move-in date</p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-zinc-550" />
+                <ChevronRight className="h-4 w-4 text-zinc-500" />
               </Link>
 
               {/* Grocery */}
@@ -163,10 +160,10 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Shared Grocery List</h4>
-                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">One list for the whole apartment</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">One list for the whole apartment</p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-zinc-550" />
+                <ChevronRight className="h-4 w-4 text-zinc-500" />
               </Link>
 
               {/* Reports */}
@@ -177,10 +174,10 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Monthly Report</h4>
-                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">Category totals, CSV and print</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Category totals, CSV and print</p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-zinc-550" />
+                <ChevronRight className="h-4 w-4 text-zinc-500" />
               </Link>
 
               {/* Import */}
@@ -191,10 +188,10 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Import Expenses (CSV)</h4>
-                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">Bring history from Splitwise or a spreadsheet</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Bring history from Splitwise or a spreadsheet</p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-zinc-550" />
+                <ChevronRight className="h-4 w-4 text-zinc-500" />
               </Link>
 
               {/* Help & Support */}
@@ -205,10 +202,10 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Help & Support</h4>
-                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">Frequently asked questions and guides</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Frequently asked questions and guides</p>
                   </div>
                 </div>
-                <ChevronRight className="h-4 w-4 text-zinc-550" />
+                <ChevronRight className="h-4 w-4 text-zinc-500" />
               </Link>
             </div>
           </div>
@@ -228,7 +225,7 @@ export default async function ProfilePage() {
           {/* Secure Trust Badge */}
           <div className="border border-dashed border-zinc-850 rounded-[24px] p-8 text-center bg-[#0c0e0e] my-4 select-none">
             <h4 className="text-zinc-700 font-extrabold text-lg tracking-[0.15em] uppercase">Security</h4>
-            <p className="text-[9px] text-zinc-555 mt-1 leading-relaxed">End-to-end encrypted room splits</p>
+            <p className="text-[9px] text-zinc-500 mt-1 leading-relaxed">End-to-end encrypted room splits</p>
           </div>
 
         </div>

@@ -29,7 +29,7 @@ export function RemoveRoommateButton({ apartmentId, userId, name }: { apartmentI
     <button
       onClick={handleRemove}
       disabled={loading}
-      className="p-2 rounded-lg text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer disabled:opacity-50"
+      className="p-2 rounded-lg text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200 transition-colors cursor-pointer disabled:opacity-50"
       title={`Remove ${name}`}
     >
       <Trash2 className="h-4 w-4" />

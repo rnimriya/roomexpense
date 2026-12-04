@@ -160,7 +160,7 @@ export default function GroceryPage() {
                   type="button"
                   onClick={() => handleDelete(item.id)}
                   aria-label="Delete item"
-                  className="h-8 w-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-red-400 cursor-pointer shrink-0"
+                  className="h-8 w-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-zinc-200 cursor-pointer shrink-0"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

@@ -58,7 +58,7 @@ export function BottomNav() {
           onClick={() => signOut({ callbackUrl: "/login" })}
           className="flex flex-col items-center justify-center w-20 text-center transition-all group cursor-pointer"
         >
-          <div className="h-7 w-14 rounded-full flex items-center justify-center text-zinc-500 group-hover:text-red-400 transition-all duration-250">
+          <div className="h-7 w-14 rounded-full flex items-center justify-center text-zinc-500 group-hover:text-zinc-200 transition-all duration-250">
             <LogOut className="h-4.5 w-4.5" />
           </div>
           <span className="text-[9px] font-bold uppercase tracking-wider mt-1.5 text-zinc-550">

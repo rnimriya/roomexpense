@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AccountForm } from "./AccountForm";
+import { SecurityForm } from "../security/SecurityForm";
 
 export default async function AccountSettingsPage() {
   const session = await getServerSession(authOptions);
@@ -19,6 +20,8 @@ export default async function AccountSettingsPage() {
       name: true,
       email: true,
       phone: true,
+      image: true,
+      password: true,
       venmoHandle: true,
       cashAppHandle: true,
       zelleHandle: true,
@@ -56,11 +59,20 @@ export default async function AccountSettingsPage() {
             apartmentId={apartment?.id ?? null}
             initialCurrency={apartment?.currency || "USD"}
             isAdmin={membership?.isAdmin ?? false}
+            initialImage={user?.image || ""}
             initialVenmo={user?.venmoHandle || ""}
             initialCashApp={user?.cashAppHandle || ""}
             initialZelle={user?.zelleHandle || ""}
             initialUpi={user?.upiId || ""}
           />
+        </div>
+
+        <div className="space-y-4 pt-4">
+          <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">change password</p>
+          <SecurityForm hasPassword={Boolean(user?.password)} />
+          <p className="text-[8px] text-zinc-600">
+            Sessions are signed tokens that expire after 7 days. Changing your password does not sign out other devices.
+          </p>
         </div>
 
         {apartment && (

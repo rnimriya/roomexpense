@@ -126,7 +126,7 @@ export function parseExpenseCsv(text: string): ImportParseResult {
     const participantNames =
       partCol >= 0
         ? (cells[partCol] || "")
-            .split(/[;|]/)
+            .split(/[;|,&]|\s+and\s+/i)
             .map((s) => s.trim())
             .filter(Boolean)
         : [];
