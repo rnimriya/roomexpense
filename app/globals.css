@@ -149,8 +149,9 @@ html[data-theme="light"] .bg-\[\#181a1b\] { background-color: #ffffff !important
 html[data-theme="light"] .bg-\[\#181a1b\]\/60 { background-color: rgba(255, 255, 255, 0.7) !important; }
 html[data-theme="light"] .bg-\[\#181a1b\]\/40 { background-color: rgba(255, 255, 255, 0.55) !important; }
 html[data-theme="light"] .bg-\[\#1e2021\],
-html[data-theme="light"] .bg-\[\#1f2122\],
-html[data-theme="light"] .bg-\[\#1c1e1f\] { background-color: #eef1ee !important; }
+html[data-theme="light"] .bg-\[\#1f2122\] { background-color: #eef1ee !important; }
+/* CustomSelect dropdown panel: white in light (FinFlow) */
+html[data-theme="light"] .bg-\[\#1c1e1f\] { background-color: #ffffff !important; }
 html[data-theme="light"] .bg-\[\#242627\],
 html[data-theme="light"] .bg-\[\#26292a\],
 html[data-theme="light"] .bg-\[\#2c2f30\] { background-color: #e3e8e3 !important; }
@@ -231,3 +232,68 @@ html[data-theme="light"] input,
 html[data-theme="light"] textarea { color: #16211b; }
 html[data-theme="light"] input::placeholder,
 html[data-theme="light"] textarea::placeholder { color: #8a9a8f; }
+
+/* ============================================================
+   FINFLOW LIGHT PATTERN (owner-passed mockup 2026-12-04)
+   Light theme only: forest green #0E3B1F primary, lime #D7E94A
+   accent, white cards, soft shadows, pastel chips, pill CTAs.
+   Dark theme untouched.
+   ============================================================ */
+
+/* Primary mint buttons -> forest green with white text */
+html[data-theme="light"] .bg-\[\#82d0ad\] { background-color: #0E3B1F !important; }
+html[data-theme="light"] .bg-\[\#71bda0\] { background-color: #17522f !important; }
+html[data-theme="light"] .hover\:bg-\[\#71bda0\]:hover { background-color: #17522f !important; }
+html[data-theme="light"] .hover\:bg-\[\#82d0ad\]:hover { background-color: #17522f !important; }
+html[data-theme="light"] .text-zinc-950 { color: #ffffff !important; }
+/* Pill shape for main CTAs (button heights) */
+html[data-theme="light"] .bg-\[\#82d0ad\].h-11,
+html[data-theme="light"] .bg-\[\#82d0ad\].h-12,
+html[data-theme="light"] .bg-\[\#82d0ad\].h-13,
+html[data-theme="light"] .bg-\[\#82d0ad\].h-14 { border-radius: 9999px !important; }
+
+/* Mint tints -> soft green pastels */
+html[data-theme="light"] .bg-\[\#82d0ad\]\/5 { background-color: rgba(46, 125, 91, 0.06) !important; }
+html[data-theme="light"] .bg-\[\#82d0ad\]\/10 { background-color: rgba(46, 125, 91, 0.10) !important; }
+html[data-theme="light"] .border-\[\#82d0ad\] { border-color: #2e7d5b !important; }
+html[data-theme="light"] .border-\[\#82d0ad\]\/20 { border-color: rgba(46, 125, 91, 0.25) !important; }
+html[data-theme="light"] .border-\[\#82d0ad\]\/30 { border-color: rgba(46, 125, 91, 0.35) !important; }
+html[data-theme="light"] .border-\[\#82d0ad\]\/40 { border-color: rgba(46, 125, 91, 0.45) !important; }
+html[data-theme="light"] .hover\:border-\[\#82d0ad\]\/50:hover { border-color: rgba(46, 125, 91, 0.55) !important; }
+html[data-theme="light"] .focus\:border-\[\#82d0ad\]\/50:focus { border-color: rgba(46, 125, 91, 0.55) !important; }
+html[data-theme="light"] .focus-visible\:ring-\[\#82d0ad\]\/50:focus-visible { --tw-ring-color: rgba(46, 125, 91, 0.45) !important; }
+html[data-theme="light"] .focus\:ring-\[\#82d0ad\]\/20:focus { --tw-ring-color: rgba(46, 125, 91, 0.30) !important; }
+
+/* Semantic colors readable on light */
+html[data-theme="light"] .text-red-400,
+html[data-theme="light"] .text-red-500 { color: #c62828 !important; }
+html[data-theme="light"] .text-green-400 { color: #2e7d5b !important; }
+html[data-theme="light"] .text-blue-400 { color: #1d4ed8 !important; }
+
+/* Soft FinFlow shadows instead of dark-mode black shadows */
+html[data-theme="light"] .shadow-xl { box-shadow: 0 10px 30px rgba(16, 40, 26, 0.08) !important; }
+html[data-theme="light"] .shadow-2xl { box-shadow: 0 16px 40px rgba(16, 40, 26, 0.10) !important; }
+html[data-theme="light"] .shadow-lg { box-shadow: 0 8px 24px rgba(16, 40, 26, 0.07) !important; }
+html[data-theme="light"] .shadow-md { box-shadow: 0 4px 16px rgba(16, 40, 26, 0.06) !important; }
+html[data-theme="light"] .shadow-sm { box-shadow: 0 2px 8px rgba(16, 40, 26, 0.05) !important; }
+
+/* Category icon chips -> pastel mint (FinFlow) */
+html[data-theme="light"] .cat-icon-chip { background-color: #DFF5E3 !important; border-color: transparent !important; }
+html[data-theme="light"] .cat-icon-chip svg { color: #2e7d5b !important; }
+
+/* Bottom nav: white bar in light (FinFlow) */
+html[data-theme="light"] .app-bottom-nav { background-color: #ffffff !important; border-top-color: #E5E7EB !important; }
+
+/* Dashboard balance hero: forest card + lime Settle (FinFlow mockup) */
+html[data-theme="light"] .balance-hero-card { background-color: #0E3B1F !important; border-color: transparent !important; }
+html[data-theme="light"] .balance-hero-card .text-zinc-500 { color: rgba(255, 255, 255, 0.65) !important; }
+html[data-theme="light"] .balance-hero-card h2 { color: #ffffff !important; }
+html[data-theme="light"] .balance-hero-card .bg-\[\#82d0ad\]\/10 { background-color: rgba(215, 233, 74, 0.20) !important; }
+html[data-theme="light"] .balance-hero-card .bg-\[\#82d0ad\]\/10.text-\[\#82d0ad\],
+html[data-theme="light"] .balance-hero-card .bg-\[\#82d0ad\]\/10 .text-\[\#82d0ad\] { color: #D7E94A !important; }
+html[data-theme="light"] .balance-hero-card .bg-zinc-900 { background-color: rgba(255, 255, 255, 0.10) !important; }
+html[data-theme="light"] .balance-hero-card .hover\:bg-zinc-850:hover { background-color: rgba(255, 255, 255, 0.18) !important; }
+html[data-theme="light"] .balance-hero-card .text-zinc-200 { color: #ffffff !important; }
+html[data-theme="light"] .balance-hero-card .border-zinc-850 { border-color: rgba(255, 255, 255, 0.25) !important; }
+html[data-theme="light"] .balance-hero-settle { background-color: #D7E94A !important; color: #0E3B1F !important; }
+html[data-theme="light"] .balance-hero-settle:hover { background-color: #cde86b !important; }

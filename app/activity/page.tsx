@@ -127,7 +127,7 @@ export default async function ActivityPage() {
           className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between gap-3 hover:bg-[#1f2122] transition-colors text-left"
         >
           <div className="flex items-center gap-3.5 min-w-0 flex-1">
-            <div className="relative h-11 w-11 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center shrink-0">
+            <div className="cat-icon-chip relative h-11 w-11 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center shrink-0">
               <IconComp className="h-5 w-5 text-zinc-400" />
             </div>
             <div className="min-w-0">
@@ -159,7 +159,7 @@ export default async function ActivityPage() {
           className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between gap-3 hover:bg-[#1f2122] transition-colors text-left"
         >
           <div className="flex items-center gap-3.5 min-w-0 flex-1">
-            <div className="relative h-11 w-11 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center shrink-0">
+            <div className="cat-icon-chip relative h-11 w-11 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center shrink-0">
               <IconComp className="h-5 w-5 text-zinc-400" />
             </div>
             <div className="min-w-0">

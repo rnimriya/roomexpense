@@ -102,7 +102,7 @@ export default async function DashboardPage() {
       <ScrollArea className="flex-1">
         <div className="px-6 py-6 space-y-6 text-left">
           {/* Dashboard Balance Container */}
-          <div className="bg-[#181a1b] border border-zinc-900 rounded-[28px] p-6 relative overflow-hidden shadow-xl">
+          <div className="balance-hero-card bg-[#181a1b] border border-zinc-900 rounded-[28px] p-6 relative overflow-hidden shadow-xl">
             <div className="flex flex-col space-y-5 relative z-10">
               <div className="flex justify-between items-start">
                 <div>
@@ -123,7 +123,7 @@ export default async function DashboardPage() {
               <div className="flex gap-3 pt-2">
                 <Link
                   href="/settle"
-                  className="flex-1 h-11 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] rounded-xl flex items-center justify-center gap-1.5 text-xs font-bold transition-all"
+                  className="balance-hero-settle flex-1 h-11 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] rounded-xl flex items-center justify-center gap-1.5 text-xs font-bold transition-all"
                 >
                   <ArrowDownLeft className="h-4 w-4" /> Settle
                 </Link>
@@ -222,7 +222,7 @@ export default async function DashboardPage() {
                   className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex justify-between items-center hover:bg-[#1f2122] transition-colors block"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center shrink-0">
+                    <div className="cat-icon-chip h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center shrink-0">
                       <Receipt className="h-4.5 w-4.5 text-zinc-400" />
                     </div>
                     <div>

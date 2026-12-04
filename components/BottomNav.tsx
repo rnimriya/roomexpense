@@ -24,7 +24,7 @@ export function BottomNav() {
   ];
 
   return (
-    <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-[#0c0e0e] border-t border-zinc-900/60 shadow-2xl px-2 py-2.5 z-50 select-none pb-safe">
+    <div className="app-bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-[#0c0e0e] border-t border-zinc-900/60 shadow-2xl px-2 py-2.5 z-50 select-none pb-safe">
       <div className="flex justify-around items-end h-14">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
