@@ -102,7 +102,7 @@ export function DepositTracker({
   if (!loaded) return null;
 
   return (
-    <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 space-y-4">
+    <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 space-y-4">
       <div className="flex items-center gap-2">
         <Landmark className="h-4 w-4 text-[#82d0ad]" />
         <h3 className="font-black text-white text-sm">Security Deposits</h3>
@@ -189,13 +189,13 @@ export function DepositTracker({
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="Amount"
-                className="h-11 bg-zinc-900 border-zinc-850 rounded-xl text-zinc-100 flex-1"
+                className="h-11 bg-zinc-900 border-zinc-850 rounded-xl text-sm text-zinc-100 flex-1"
               />
               <Input
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Note (optional)"
-                className="h-11 bg-zinc-900 border-zinc-850 rounded-xl text-zinc-100 flex-1"
+                className="h-11 bg-zinc-900 border-zinc-850 rounded-xl text-sm text-zinc-100 flex-1"
               />
             </div>
             <button

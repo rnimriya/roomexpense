@@ -169,7 +169,7 @@ export function AccountForm({
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Profile Photo</label>
-        <div className="flex items-center gap-4 bg-[#181a1b] border border-zinc-900 rounded-xl p-4">
+        <div className="flex items-center gap-4 bg-[#181a1b] border border-zinc-900 rounded-xl p-3">
           <span className="h-16 w-16 rounded-full border border-zinc-800 overflow-hidden shrink-0 block">
             {previewUrl ? (
               <img src={previewUrl} alt="Photo preview" className="h-full w-full object-cover" />

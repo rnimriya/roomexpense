@@ -78,7 +78,7 @@ export default async function AccountSettingsPage() {
         {apartment && (
           <div className="space-y-4 pt-4">
             <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">apartment group</p>
-            <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5">
+            <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4">
               <div className="flex justify-between items-center">
                 <div>
                   <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Group Name</h4>

@@ -409,7 +409,7 @@ export default function AddExpensePage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3 bg-[#181a1b] p-4.5 rounded-xl border border-zinc-900 w-full">
+            <div className="flex items-center gap-3 bg-[#181a1b] p-3.5 rounded-xl border border-zinc-900 w-full">
               <input
                 type="checkbox"
                 id="isRecurring"

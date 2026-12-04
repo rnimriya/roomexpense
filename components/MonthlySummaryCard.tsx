@@ -102,7 +102,7 @@ export function MonthlySummaryCard({
       </div>
 
       {barEntries.length > 0 && totalGroupSpend > 0 && (
-        <div className="mt-2.5 bg-[#181a1b] border border-zinc-900 rounded-[22px] p-4 text-left">
+        <div className="mt-2.5 bg-[#181a1b] border border-zinc-900 rounded-[22px] p-3 text-left">
           <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mb-3">Category breakdown</p>
           {/* Segmented bar */}
           <div className="flex h-2.5 rounded-full overflow-hidden gap-[3px]">

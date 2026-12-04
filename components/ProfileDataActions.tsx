@@ -54,7 +54,7 @@ export function ProfileDataActions() {
           <Trash2 className="h-4 w-4" /> Delete my account
         </button>
       ) : (
-        <div className="bg-red-500/5 border border-red-500/30 rounded-xl p-4 space-y-3">
+        <div className="bg-red-500/5 border border-red-500/30 rounded-xl p-3 space-y-3">
           <p className="text-[11px] text-zinc-300 leading-relaxed">
             This removes you from all apartments and wipes your name, email, password and payment
             handles. Shared expense history stays for your roommates under &quot;Former

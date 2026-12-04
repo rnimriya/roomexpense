@@ -86,7 +86,7 @@ export function ActivityClient({
         <Link
           key={item.id}
           href={`/expense/${item.id}`}
-          className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-4 flex items-center justify-between gap-3 hover:bg-[#1f2122] transition-colors text-left"
+          className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-3 flex items-center justify-between gap-3 hover:bg-[#1f2122] transition-colors text-left"
         >
           <div className="flex items-center gap-3.5 min-w-0 flex-1">
             <div className="relative h-[42px] w-[42px] bg-[#82d0ad]/10 rounded-[14px] flex items-center justify-center shrink-0">
@@ -113,7 +113,7 @@ export function ActivityClient({
       return (
         <div
           key={item.id}
-          className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-4 flex items-center justify-between gap-3 text-left"
+          className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-3 flex items-center justify-between gap-3 text-left"
         >
           <div className="flex items-center gap-3.5 min-w-0 flex-1">
             <div className="relative h-[42px] w-[42px] bg-[#82d0ad]/10 rounded-[14px] flex items-center justify-center shrink-0">
@@ -142,7 +142,7 @@ export function ActivityClient({
       <Link
         key={item.id}
         href={`/expense/${item.expenseId}`}
-        className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-4 flex gap-3 hover:bg-[#1f2122] transition-colors text-left"
+        className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-3 flex gap-3 hover:bg-[#1f2122] transition-colors text-left"
       >
         <div className="relative shrink-0">
           <Avatar className="h-[38px] w-[38px] border border-zinc-800 overflow-hidden relative">

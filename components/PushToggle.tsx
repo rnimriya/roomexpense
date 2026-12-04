@@ -107,7 +107,7 @@ export function PushToggle() {
   };
 
   return (
-    <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 space-y-3">
+    <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-3.5 space-y-3">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3.5">
           <div className="h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center">

@@ -49,7 +49,7 @@ export default async function HelpSettingsPage() {
 
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
-              <div key={idx} className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 space-y-2">
+              <div key={idx} className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 space-y-2">
                 <h4 className="font-extrabold text-zinc-150 text-xs flex items-start gap-2">
                   <HelpCircle className="h-4.5 w-4.5 text-[#82d0ad] shrink-0 mt-0.5" />
                   <span>{faq.q}</span>

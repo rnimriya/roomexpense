@@ -127,7 +127,7 @@ export default async function DashboardPage() {
           </div>
 
           {/* Net balance hero (v0 pattern — dark gradient in both themes) */}
-          <div className="v0-hero rounded-[26px] p-5 relative overflow-hidden shadow-xl">
+          <div className="v0-hero rounded-[26px] p-4 relative overflow-hidden shadow-xl">
             <div className="flex flex-col gap-4 relative z-10">
               <div className="flex justify-between items-start gap-3">
                 <div className="min-w-0">
@@ -215,7 +215,7 @@ export default async function DashboardPage() {
               {roomiesToOwe.map(({ user: rUser, share }) => (
                 <div
                   key={rUser.id}
-                  className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-4 flex justify-between items-center gap-3"
+                  className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-3 flex justify-between items-center gap-3"
                 >
                   <div className="flex items-center gap-3.5 min-w-0 flex-1">
                     <Avatar className="h-10 w-10 border border-zinc-800 overflow-hidden relative shrink-0">

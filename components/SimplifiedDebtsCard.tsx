@@ -19,7 +19,7 @@ export function SimplifiedDebtsCard({
 
   return (
     <Card className="bg-[#181a1b] border-zinc-900 rounded-2xl overflow-hidden mt-6">
-      <CardContent className="p-5">
+      <CardContent className="p-4">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-1.5">
             <Sparkles className="h-3.5 w-3.5 text-[#82d0ad]" /> Simplified Group Debts

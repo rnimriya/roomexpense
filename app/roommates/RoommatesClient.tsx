@@ -148,7 +148,7 @@ export function RoommatesClient({
 
       <div className="px-3 py-6 sm:p-6 space-y-6 flex-1 text-left">
         {/* Apartment house card (v0 pattern) */}
-        <div className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-5 space-y-3.5">
+        <div className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-4 space-y-3.5">
           <div className="flex justify-between items-start gap-3">
             <div className="min-w-0">
               <h3 className="font-extrabold text-white text-[15px] tracking-tight truncate">{apartment.name}</h3>
@@ -249,7 +249,7 @@ export function RoommatesClient({
             {filteredMembers.map((member) => {
               const isPhantom = !!member.user.isPhantom;
               return (
-                <div key={member.userId} className="flex flex-col gap-3 bg-[#181a1b] p-4.5 rounded-[20px] border border-zinc-900">
+                <div key={member.userId} className="flex flex-col gap-3 bg-[#181a1b] p-3.5 rounded-[20px] border border-zinc-900">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3.5 min-w-0">
                       <Avatar className="h-10 w-10 border border-zinc-800 shrink-0 overflow-hidden relative">
@@ -381,7 +381,7 @@ export function RoommatesClient({
         )}
 
         {/* Invite/Add Roommates Box Card - Mock 5 */}
-        <Card className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 overflow-hidden">
+        <Card className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 overflow-hidden">
           <CardContent className="p-0 text-left space-y-4">
             <div className="flex gap-3">
               <div className="h-9 w-9 bg-[#82d0ad]/10 border border-[#82d0ad]/20 rounded-xl flex items-center justify-center shrink-0">

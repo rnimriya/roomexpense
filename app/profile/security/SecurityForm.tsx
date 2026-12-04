@@ -54,7 +54,7 @@ export function SecurityForm({ hasPassword = true }: { hasPassword?: boolean }) 
 
   if (!hasPassword) {
     return (
-      <div className="bg-[#181a1b] border border-zinc-900 rounded-xl p-4">
+      <div className="bg-[#181a1b] border border-zinc-900 rounded-xl p-3">
         <p className="text-xs text-zinc-400 leading-relaxed">
           This account signs in with Google, so there is no password to change.
         </p>

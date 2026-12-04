@@ -92,7 +92,7 @@ export default async function ProfilePage() {
           </div>
 
           {/* Stats row (v0 pattern) */}
-          <div className="bg-[#181a1b] border border-zinc-900 rounded-[22px] grid grid-cols-3 py-4">
+          <div className="bg-[#181a1b] border border-zinc-900 rounded-[22px] grid grid-cols-3 py-3">
             <div className="text-center px-2">
               <b className="text-base font-extrabold text-white block">{trackedLabel}</b>
               <small className="text-[10px] text-zinc-500 font-bold">Tracked</small>

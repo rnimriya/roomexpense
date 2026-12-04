@@ -146,7 +146,7 @@ export default function RentSplitPage() {
         )}
 
         {shares.length > 0 && (
-          <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 space-y-3">
+          <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 space-y-3">
             <div className="flex items-center gap-2">
               <Home className="h-4 w-4 text-[#82d0ad]" />
               <h3 className="font-black text-white text-sm">Each roommate pays</h3>

@@ -23,7 +23,7 @@ function ReceiptImage({ url }: { url: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
     return (
-      <div className="rounded-2xl border border-zinc-900 bg-[#181a1b] p-5 text-center">
+      <div className="rounded-2xl border border-zinc-900 bg-[#181a1b] p-4 text-center">
         <p className="text-xs text-zinc-400">Receipt image could not be loaded.</p>
         <a
           href={url}

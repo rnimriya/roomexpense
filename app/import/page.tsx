@@ -68,7 +68,7 @@ export default function ImportPage() {
       </div>
 
       <div className="px-3 py-6 sm:px-6 space-y-5 text-left overflow-y-auto">
-        <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 space-y-3">
+        <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 space-y-3">
           <p className="text-[11px] text-zinc-400 leading-relaxed">
             Upload a CSV export from Splitwise or a spreadsheet with <b className="text-zinc-200">Date, Description,
             Amount</b> columns (optional: <b className="text-zinc-200">Paid by</b>, <b className="text-zinc-200">Participants</b>).
@@ -96,7 +96,7 @@ export default function ImportPage() {
         </div>
 
         {skipped.length > 0 && (
-          <div className="bg-orange-500/5 border border-orange-500/30 rounded-[20px] p-4 space-y-1.5">
+          <div className="bg-orange-500/5 border border-orange-500/30 rounded-[20px] p-3 space-y-1.5">
             <p className="text-xs font-black text-orange-300">{skipped.length} row(s) could not be read</p>
             {skipped.slice(0, 8).map((s) => (
               <p key={s.line} className="text-[10px] text-zinc-400">
@@ -138,7 +138,7 @@ export default function ImportPage() {
         )}
 
         {result && (
-          <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 space-y-2">
+          <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 space-y-2">
             <p className="text-sm font-black text-white">Imported {result.imported} expenses</p>
             {result.failed.length > 0 && (
               <>

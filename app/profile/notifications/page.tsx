@@ -28,7 +28,7 @@ export default async function NotificationsSettingsPage() {
           <div className="space-y-3.5">
             <PushToggle />
             {/* Toggle Row 1 */}
-            <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between">
+            <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-3.5 flex items-center justify-between">
               <div className="flex items-center gap-3.5">
                 <div className="h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center">
                   <AlertCircle className="h-4.5 w-4.5 text-zinc-400" />
@@ -44,7 +44,7 @@ export default async function NotificationsSettingsPage() {
             </div>
 
             {/* Toggle Row 2 */}
-            <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between">
+            <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-3.5 flex items-center justify-between">
               <div className="flex items-center gap-3.5">
                 <div className="h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center">
                   <MessageSquare className="h-4.5 w-4.5 text-zinc-400" />
@@ -60,7 +60,7 @@ export default async function NotificationsSettingsPage() {
             </div>
 
             {/* Toggle Row 3 */}
-            <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between">
+            <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-3.5 flex items-center justify-between">
               <div className="flex items-center gap-3.5">
                 <div className="h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center">
                   <Bell className="h-4.5 w-4.5 text-zinc-400" />

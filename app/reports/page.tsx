@@ -93,21 +93,21 @@ export default async function ReportsPage({
         </h1>
 
         <div className="grid grid-cols-3 gap-2">
-          <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 print:border-zinc-300">
+          <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-3 print:border-zinc-300">
             <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Total spent</p>
             <p className="text-base font-black text-white mt-1 print:text-black">{formatCurrency(total, currency)}</p>
           </div>
-          <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 print:border-zinc-300">
+          <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-3 print:border-zinc-300">
             <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Expenses</p>
             <p className="text-base font-black text-white mt-1 print:text-black">{expenses.length}</p>
           </div>
-          <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 print:border-zinc-300">
+          <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-3 print:border-zinc-300">
             <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Settled</p>
             <p className="text-base font-black text-[#82d0ad] mt-1">{formatCurrency(settledTotal, currency)}</p>
           </div>
         </div>
 
-        <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 space-y-3 print:border-zinc-300">
+        <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 space-y-3 print:border-zinc-300">
           <h3 className="font-black text-white text-sm print:text-black">By category</h3>
           {categories.length === 0 ? (
             <p className="text-[11px] text-zinc-500">No expenses this month.</p>
@@ -143,7 +143,7 @@ export default async function ReportsPage({
           }))}
         />
 
-        <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 space-y-2 print:border-zinc-300">
+        <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4 space-y-2 print:border-zinc-300">
           <h3 className="font-black text-white text-sm print:text-black">All expenses</h3>
           {expenses.length === 0 ? (
             <p className="text-[11px] text-zinc-500">Nothing recorded this month.</p>
