@@ -47,11 +47,21 @@ export function PaywallUpgradeModal({
 }) {
   const [period, setPeriod] = useState<Period>("MONTHLY");
   const [sdkReady, setSdkReady] = useState(false);
+  const [sdkError, setSdkError] = useState(false);
+  const [sdkAttempt, setSdkAttempt] = useState(0);
   const [processing, setProcessing] = useState(false);
   const buttonsRef = useRef<HTMLDivElement>(null);
   const renderedRef = useRef(false);
   const periodRef = useRef<Period>(period);
   periodRef.current = period;
+
+  // If the PayPal SDK script fails (blocked, offline, CDN error) the dialog
+  // must not sit on "Loading PayPal…" forever — surface an error + Retry.
+  useEffect(() => {
+    if (!open || !PAYPAL_CLIENT_ID || sdkReady) return;
+    const timer = window.setTimeout(() => setSdkError(true), 10000);
+    return () => window.clearTimeout(timer);
+  }, [open, sdkReady, sdkAttempt]);
 
   useEffect(() => {
     if (!open) {
@@ -133,9 +143,14 @@ export function PaywallUpgradeModal({
     <>
       {PAYPAL_CLIENT_ID && open && (
         <Script
+          key={sdkAttempt}
           src={`https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL_CLIENT_ID)}&currency=USD&intent=capture`}
           strategy="afterInteractive"
-          onLoad={() => setSdkReady(true)}
+          onLoad={() => {
+            setSdkError(false);
+            setSdkReady(true);
+          }}
+          onError={() => setSdkError(true)}
         />
       )}
       <Dialog open={open} onOpenChange={onOpenChange}>
@@ -210,7 +225,26 @@ export function PaywallUpgradeModal({
               {PAYPAL_CLIENT_ID && (
                 <div>
                   <div ref={buttonsRef} className="min-h-[45px]" />
-                  {!sdkReady && <p className="text-[10px] text-zinc-500 text-center mt-2">Loading PayPal…</p>}
+                  {!sdkReady && !sdkError && (
+                    <p className="text-[10px] text-zinc-500 text-center mt-2">Loading PayPal…</p>
+                  )}
+                  {!sdkReady && sdkError && (
+                    <div className="text-center mt-2">
+                      <p className="text-[10px] text-zinc-400">
+                        PayPal could not load — check connection and retry.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSdkError(false);
+                          setSdkAttempt((n) => n + 1);
+                        }}
+                        className="mt-2 px-4 h-9 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black rounded-lg text-xs cursor-pointer"
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
               {processing && <p className="text-[10px] text-zinc-500 text-center">Processing…</p>}
