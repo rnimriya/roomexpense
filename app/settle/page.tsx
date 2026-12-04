@@ -128,7 +128,7 @@ export default function SettleUpPage() {
         <div className="w-10"></div>
       </div>
 
-      <div className="flex-1 px-6 pt-4 pb-48 overflow-y-auto text-left">
+      <div className="flex-1 px-6 pt-4 pb-6 overflow-y-auto text-left">
         {fetching ? (
           <div className="flex flex-col items-center justify-center h-full text-center">
             <p className="text-zinc-550 font-medium text-xs">Loading your debts...</p>
@@ -149,7 +149,7 @@ export default function SettleUpPage() {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col h-full space-y-6">
+          <form onSubmit={handleSubmit} className="flex flex-col h-full space-y-6 pb-48">
             <div className="space-y-6 flex-1">
               <div>
                 <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-3">WHO DID YOU PAY?</label>
