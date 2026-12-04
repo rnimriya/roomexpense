@@ -1,0 +1,16 @@
+{
+  "results": [
+    {
+      "id": "P1",
+      "name": "Phantom QA Invite added + PHANTOM badge",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "P2",
+      "name": "QA Invite removed",
+      "pass": false,
+      "detail": "remove btn not found"
+    }
+  ]
+}

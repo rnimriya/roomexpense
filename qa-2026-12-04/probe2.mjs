@@ -1,0 +1,32 @@
+import { chromium } from 'playwright-core';
+const exe = process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell';
+const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, proxy: { server: 'http://127.0.0.1:18080' } });
+const page = await ctx.newPage();
+const B = 'https://roomexpense-seven.vercel.app';
+await page.goto(B + '/login', { waitUntil: 'networkidle' });
+await page.fill('input[type="email"]', 'alice@example.com');
+await page.fill('input[type="password"]', 'password');
+await page.click('button[type="submit"]');
+await page.waitForURL('**/dashboard', { timeout: 20000 });
+async function probe(path, label) {
+  await page.goto(B + path, { waitUntil: 'networkidle' }).catch(()=>{});
+  await page.waitForTimeout(800);
+  const inputs = await page.$$eval('input,select,textarea', els => els.map(e => ({ tag: e.tagName, type: e.type, name: e.name, placeholder: e.placeholder, id: e.id, aria: e.getAttribute('aria-label') })));
+  const buttons = await page.$$eval('button', els => els.map(e => e.innerText.trim().slice(0,50)).filter(Boolean));
+  const text = (await page.innerText('body')).replace(/\n+/g, ' | ').slice(0, 1500);
+  console.log(`\n=== ${label} ${path} ===`);
+  console.log('INPUTS', JSON.stringify(inputs));
+  console.log('BUTTONS', JSON.stringify(buttons));
+  console.log('TEXT', text);
+}
+await probe('/expense/new', 'EXPENSE NEW');
+await probe('/settle', 'SETTLE');
+await probe('/expense/cmx7wo05n000007jkgduv8uen', 'EXPENSE DETAIL');
+await probe('/roommates', 'ROOMMATES');
+await probe('/profile', 'PROFILE');
+await probe('/profile/account', 'ACCOUNT');
+await probe('/profile/security', 'SECURITY');
+await probe('/apartment/new', 'APT NEW');
+await probe('/activity', 'ACTIVITY');
+await browser.close();

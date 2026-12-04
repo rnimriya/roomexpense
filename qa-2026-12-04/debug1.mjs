@@ -1,0 +1,43 @@
+import { chromium } from 'playwright-core';
+const exe = process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell';
+const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] });
+const B = 'https://roomexpense-seven.vercel.app';
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, proxy: { server: 'http://127.0.0.1:18080' } });
+const page = await ctx.newPage();
+page.on('console', m => { if (m.type() === 'error') console.log('CONSOLE ERR:', m.text().slice(0,200)); });
+await page.goto(B + '/login', { waitUntil: 'networkidle' });
+await page.fill('input[type="email"]', 'bob@example.com');
+await page.fill('input[type="password"]', 'password');
+await page.click('button[type="submit"]');
+await page.waitForURL('**/dashboard', { timeout: 20000 });
+// ACCOUNT PAGE DEBUG
+await page.goto(B + '/profile/account', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1000);
+console.log('ACCOUNT URL', page.url());
+console.log('ACCOUNT INPUTS', JSON.stringify(await page.$$eval('input,select', els => els.map(e => ({ tag: e.tagName, type: e.type, value: e.value, visible: !!(e.offsetWidth || e.offsetHeight) })))));
+console.log('ACCOUNT TEXT', (await page.innerText('body')).replace(/\n+/g,' | ').slice(0,600));
+// EXACT DEBUG
+await page.goto(B + '/expense/new', { waitUntil: 'networkidle' });
+for (const k of '10.00'.split('')) await page.click(`button:text-is("${k}")`);
+await page.click('button:text-is("Continue")');
+await page.waitForTimeout(800);
+await page.getByPlaceholder('e.g. Internet Bill').pressSequentially('QA-DBG Exact', { delay: 15 });
+await page.waitForTimeout(300);
+await page.click('button:text-is("Continue")');
+await page.waitForTimeout(900);
+await page.locator('button:has-text("Exact Amounts")').first().click();
+await page.waitForTimeout(700);
+const inputs = page.locator('input[type="number"]');
+console.log('num inputs', await inputs.count());
+const fills = [0, 4, 6, 0];
+for (let i = 0; i < 4; i++) { await inputs.nth(i).fill(''); await inputs.nth(i).pressSequentially(String(fills[i]), { delay: 20 }); }
+await page.waitForTimeout(600);
+console.log('values after fill', JSON.stringify(await page.$$eval('input[type="number"]', els => els.map(e => e.value))));
+console.log('entered text', (await page.innerText('body')).match(/Entered:[^\n]*/)?.[0]);
+await page.screenshot({ path: 'qa-2026-12-04/shots/debug-exact.png' });
+await page.click('button:text-is("Add Expense")');
+await page.waitForTimeout(3000);
+console.log('after add URL', page.url());
+console.log('after add TEXT', (await page.innerText('body')).replace(/\n+/g,' | ').slice(0,800));
+await page.screenshot({ path: 'qa-2026-12-04/shots/debug-exact-after.png' });
+await browser.close();

@@ -1,0 +1,10 @@
+{
+  "results": [
+    {
+      "id": "R14",
+      "name": "Paywall modal on FREE limit (QA apt)",
+      "pass": true,
+      "detail": "Roommates | QA-TEST Apt | Downtown Loft | QA-TEST Apt | Free Plan (1/1 Roommate limit) | FREE | GROUP CURRENT ROOMMATES | Bob | ADMIN | bob@example.com | INVITE ROOMMATES | Share this link with your roommates. When "
+    }
+  ]
+}

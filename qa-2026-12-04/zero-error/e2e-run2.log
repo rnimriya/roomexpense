@@ -1,0 +1,93 @@
+login-alice => PASS
+header-flat-no-border => PASS
+add-expense-x-icon-and-bold-amount => PASS
+receipt-scan-autofill => PASS
+comment-post-option-b => PASS
+expense-equal-balance => FAIL: expense not on dashboard
+cleanup-walmart-expense => PASS
+expense-exact-split => PASS
+expense-percentage-split => PASS
+custom-select-category => PASS
+receipt-detail-themed => PASS
+grocery-crud => PASS
+csv-import-with-dates => FAIL: import result not 2: Import Expenses
+PREMIUM
+
+Upload a CSV export from Splitwise or a spreadsheet with Date, Description, Amount columns (optional: Paid by, Par
+monthly-report-csv-button => PASS
+push-honest-unconfigured => PASS
+deposit-custom-select-add-delete => PASS
+currency-custom-select-save => PASS
+bob-set-venmo-handle => PASS
+settle-expense-created => PASS
+reminder-nudge => PASS
+settle-record-payment => FAIL: bob still owes after settle
+venmo-link-format => FAIL: page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('button[aria-label="Who did you pay"]')
+
+bob-clear-venmo-handle => PASS
+free-plan-premium-gates => PASS
+rent-calculator-ui => FAIL: equal split 2400/3 != 800 shown: Rent Split Calculator
+TOTAL MONTHLY RENT
+$
+SPLIT METHOD
+
+Equal
+
+Everyone pays the same.
+
+By room size
+
+Bigger room pays more (s
+register-and-delete-account => PASS
+light-theme-toggle-persist-screenshots => PASS
+header-no-user-icon => FAIL: /roommates header still has avatar
+grey-delete-icon-roommates => PASS
+profile-secondary-text-color => PASS
+profile-photo-upload-remove => PASS
+change-password-roundtrip => PASS
+desktop-screenshots => PASS
+
+=== RESULTS ===
+{
+  "login-alice": "PASS",
+  "header-flat-no-border": "PASS",
+  "add-expense-x-icon-and-bold-amount": "PASS",
+  "receipt-scan-autofill": "PASS",
+  "comment-post-option-b": "PASS",
+  "expense-equal-balance": "FAIL: expense not on dashboard",
+  "cleanup-walmart-expense": "PASS",
+  "expense-exact-split": "PASS",
+  "expense-percentage-split": "PASS",
+  "custom-select-category": "PASS",
+  "receipt-detail-themed": "PASS",
+  "grocery-crud": "PASS",
+  "csv-import-with-dates": "FAIL: import result not 2: Import Expenses\nPREMIUM\n\nUpload a CSV export from Splitwise or a spreadsheet with Date, Description, Amount columns (optional: Paid by, Par",
+  "monthly-report-csv-button": "PASS",
+  "push-honest-unconfigured": "PASS",
+  "deposit-custom-select-add-delete": "PASS",
+  "currency-custom-select-save": "PASS",
+  "bob-set-venmo-handle": "PASS",
+  "settle-expense-created": "PASS",
+  "reminder-nudge": "PASS",
+  "settle-record-payment": "FAIL: bob still owes after settle",
+  "venmo-link-format": "FAIL: page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('button[aria-label=\"Who did you pay\"]')\n",
+  "bob-clear-venmo-handle": "PASS",
+  "free-plan-premium-gates": "PASS",
+  "rent-calculator-ui": "FAIL: equal split 2400/3 != 800 shown: Rent Split Calculator\nTOTAL MONTHLY RENT\n$\nSPLIT METHOD\n\nEqual\n\nEveryone pays the same.\n\nBy room size\n\nBigger room pays more (s",
+  "register-and-delete-account": "PASS",
+  "light-theme-toggle-persist-screenshots": "PASS",
+  "header-no-user-icon": "FAIL: /roommates header still has avatar",
+  "grey-delete-icon-roommates": "PASS",
+  "profile-secondary-text-color": "PASS",
+  "profile-photo-upload-remove": "PASS",
+  "change-password-roundtrip": "PASS",
+  "desktop-screenshots": "PASS"
+}
+NOTES: [
+  'grocery QA item may remain (check manually)',
+  'qa-zeroerr account delete attempted',
+  'light page bg computed: rgb(246, 249, 249)',
+  'remove icon color: lab(65.6464 1.53497 -5.42429)'
+]

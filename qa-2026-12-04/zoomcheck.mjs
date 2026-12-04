@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core';
+const exe = process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell';
+const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] });
+const B = 'https://roomexpense-seven.vercel.app';
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, proxy: { server: 'http://127.0.0.1:18080' } });
+const page = await ctx.newPage();
+await page.goto(B + '/login', { waitUntil: 'networkidle' });
+await page.fill('input[type="email"]', 'bob@example.com');
+await page.fill('input[type="password"]', 'password');
+await page.click('button[type="submit"]');
+await page.waitForURL('**/dashboard', { timeout: 20000 }).catch(()=>{});
+await page.goto(B + '/apartment/new', { waitUntil: 'networkidle' });
+await page.waitForTimeout(2000);
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({ path: 'qa-2026-12-04/shots/apt-zoom.png', clip: { x: 40, y: 240, width: 310, height: 200 } });
+await browser.close();
+console.log('done');

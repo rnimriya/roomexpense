@@ -1,0 +1,50 @@
+{
+  "results": [
+    {
+      "id": "R1",
+      "name": "EXACT expense creation",
+      "pass": false,
+      "detail": "id=null delta=0.00 (expect +10.00) url=https://roomexpense-seven.vercel.app/expense/new"
+    },
+    {
+      "id": "R2",
+      "name": "PERCENTAGE expense creation",
+      "pass": false,
+      "detail": "id=cmx7xvg4m000008jvpjvgy9hu delta=0.10 (expect +10.00) url=https://roomexpense-seven.vercel.app/dashboard"
+    },
+    {
+      "id": "R4",
+      "name": "Profile name edit + restore",
+      "pass": true,
+      "detail": "orig=Alice now=Alice QA"
+    },
+    {
+      "id": "R5",
+      "name": "FAB tracks app column on desktop",
+      "pass": false,
+      "detail": "null"
+    },
+    {
+      "id": "R6",
+      "name": "Pritam not PHANTOM + name visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "R7",
+      "name": "Profile header logo (no RoomiePay)",
+      "pass": true,
+      "detail": "logoImgs=1"
+    },
+    {
+      "id": "R8",
+      "name": "No BottomNav on forgot-password",
+      "pass": true,
+      "detail": "navEls=0"
+    }
+  ],
+  "created": {
+    "exact": null,
+    "pct": "cmx7xvg4m000008jvpjvgy9hu"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "results": [
+    {
+      "id": "T11",
+      "name": "edit EQUAL 30->60: alice +22.50, splits $15.00",
+      "pass": true,
+      "detail": "delta=22.5 has15=true"
+    },
+    {
+      "id": "T17",
+      "name": "profile edit",
+      "pass": false,
+      "detail": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('input[type=\"text\"]').first()\n"
+    },
+    {
+      "id": "T14",
+      "name": "settle bob->alice $5: bob total +5",
+      "pass": false,
+      "detail": "delta=0"
+    },
+    {
+      "id": "T14b",
+      "name": "overpayment $999999 blocked",
+      "pass": true,
+      "detail": "delta=0"
+    },
+    {
+      "id": "T16a",
+      "name": "create apartment + roommates shows it (context switch)",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "id": "T16b",
+      "name": "invite link available",
+      "pass": true,
+      "detail": "https://roomexpense-seven.vercel.app/invite/invite-token-123"
+    },
+    {
+      "id": "T16c",
+      "name": "charlie joins via invite confirmation",
+      "pass": false,
+      "detail": "Roommates | Downtown Loft | Pro Plan Active (Unlimited roommates) | PRO | GROUP CURRENT ROOMMATES | Bob | bob@example.com | Charlie | charlie@example.com | Alice | ADMIN | alice@example.com | +918826587900 | Pritam Kumar | r.nimriya@gmail.com | PHANTOM | INVITE ROOMMATES | Share this link with your "
+    },
+    {
+      "id": "T16e",
+      "name": "IDOR blocked",
+      "pass": false,
+      "detail": "no QA apt expense id (skipped)"
+    }
+  ],
+  "qaAptExpenseId": null
+}

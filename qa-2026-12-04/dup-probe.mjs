@@ -1,0 +1,18 @@
+import { chromium } from 'playwright-core';
+const exe = process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell';
+const B = 'https://roomexpense-seven.vercel.app';
+const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, proxy: { server: 'http://127.0.0.1:18080' } });
+const page = await ctx.newPage();
+page.on('console', m => console.log('CONSOLE:', m.type(), m.text().slice(0, 300)));
+await page.goto(B + '/register', { waitUntil: 'networkidle' });
+await page.fill('input[placeholder="Full Name"]', 'QA Register');
+await page.fill('input[type="email"]', 'qa-register-2@example.com');
+const pws = page.locator('input[type="password"]');
+await pws.nth(0).fill('qa-test-pass-1');
+await pws.nth(1).fill('qa-test-pass-1');
+await page.click('button[type="submit"]');
+await page.waitForTimeout(3500);
+console.log('URL:', page.url());
+console.log('BODY:', (await page.innerText('body')).replace(/\n+/g, ' | ').slice(0, 600));
+await browser.close();

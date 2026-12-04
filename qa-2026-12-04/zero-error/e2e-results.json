@@ -1,0 +1,42 @@
+{
+  "results": {
+    "login-alice": "PASS",
+    "header-flat-no-border": "PASS",
+    "add-expense-x-icon-and-bold-amount": "PASS",
+    "receipt-scan-autofill": "PASS",
+    "comment-post-option-b": "PASS",
+    "expense-equal-balance": "PASS",
+    "cleanup-walmart-expense": "PASS",
+    "expense-exact-split": "FAIL: total missing",
+    "expense-percentage-split": "FAIL: total missing",
+    "custom-select-category": "PASS",
+    "receipt-detail-themed": "FAIL: receipt img missing",
+    "grocery-crud": "PASS",
+    "csv-import-with-dates": "PASS",
+    "monthly-report-csv-button": "PASS",
+    "push-honest-unconfigured": "PASS",
+    "deposit-custom-select-add-delete": "PASS",
+    "currency-custom-select-save": "PASS",
+    "bob-set-venmo-handle": "PASS",
+    "settle-expense-created": "PASS",
+    "reminder-nudge": "PASS",
+    "settle-record-payment": "PASS",
+    "venmo-link-format": "FAIL: page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('button[aria-label=\"Who did you pay\"]')\n",
+    "bob-clear-venmo-handle": "PASS",
+    "free-plan-premium-gates": "PASS",
+    "rent-calculator-ui": "PASS",
+    "register-and-delete-account": "PASS",
+    "light-theme-toggle-persist-screenshots": "PASS",
+    "header-no-user-icon": "PASS",
+    "grey-delete-icon-roommates": "PASS",
+    "profile-secondary-text-color": "PASS",
+    "profile-photo-upload-remove": "PASS",
+    "change-password-roundtrip": "PASS",
+    "desktop-screenshots": "PASS"
+  },
+  "notes": [
+    "qa-zeroerr account delete attempted",
+    "light page bg computed: rgb(246, 249, 249)",
+    "remove icon color: lab(65.6464 1.53497 -5.42429)"
+  ]
+}

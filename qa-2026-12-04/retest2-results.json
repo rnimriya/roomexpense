@@ -1,0 +1,75 @@
+{
+  "results": [
+    {
+      "id": "R1b",
+      "name": "EXACT $10 creation + delta",
+      "pass": true,
+      "detail": "id=cmx7xxqnx000008jsdhit1ro4 delta=10.00"
+    },
+    {
+      "id": "R3b",
+      "name": "EXACT detail splits $6/$4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "R2b",
+      "name": "PERCENTAGE $20 creation + delta",
+      "pass": true,
+      "detail": "id=cmx7xy4w7000808jv8lz4cloy delta=10.00"
+    },
+    {
+      "id": "R9",
+      "name": "Settle select shows name not raw id",
+      "pass": true,
+      "detail": "trigger=\"Alice (You owe $3148.87)\""
+    },
+    {
+      "id": "R10",
+      "name": "Settle $0.01 recorded (bob delta +0.01)",
+      "pass": true,
+      "detail": "delta=0.01 url=https://roomexpense-seven.vercel.app/dashboard"
+    },
+    {
+      "id": "R11",
+      "name": "Overpayment blocked",
+      "pass": true,
+      "detail": "delta=0.00"
+    },
+    {
+      "id": "R12",
+      "name": "Apartment switcher visible (bob has 2)",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "R13",
+      "name": "Switched to QA-TEST Apt context",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "R15",
+      "name": "Expense created in QA apt",
+      "pass": true,
+      "detail": "id=cmx7xz883000008l5mfflxsn7"
+    },
+    {
+      "id": "R16",
+      "name": "IDOR blocked for non-member",
+      "pass": true,
+      "detail": "url=https://roomexpense-seven.vercel.app/dashboard"
+    },
+    {
+      "id": "R17",
+      "name": "Bob back in Downtown Loft (balance restored)",
+      "pass": true,
+      "detail": "bobHome=-3148.86 expect=-3148.86"
+    }
+  ],
+  "created": {
+    "exact2": "cmx7xxqnx000008jsdhit1ro4",
+    "pct2": "cmx7xy4w7000808jv8lz4cloy",
+    "idor": "cmx7xz883000008l5mfflxsn7"
+  }
+}

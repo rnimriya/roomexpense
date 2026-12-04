@@ -1,0 +1,141 @@
+{
+  "results": [
+    {
+      "id": "T1",
+      "name": "invalid login rejected",
+      "pass": true,
+      "detail": "url=https://roomexpense-seven.vercel.app/login"
+    },
+    {
+      "id": "T6",
+      "name": "password eye toggle",
+      "pass": true,
+      "detail": "after1=email,text after2=email,password"
+    },
+    {
+      "id": "T5",
+      "name": "Google button without keys: honest error, no crash",
+      "pass": true,
+      "detail": "url=https://roomexpense-seven.vercel.app/login?callbackUrl=https%3A%2F%2Froomexpense-seven.vercel.app%2Fdashboard text=Let's Get Started! Split bills, track room expenses, and settle debts with roommates with confidence. EMAIL ADDRESS PASSWORD Forgot? Sign In OR Continue with Google Don't have an a"
+    },
+    {
+      "id": "T2",
+      "name": "valid login + dashboard loads",
+      "pass": true,
+      "detail": "total=4858.37 people={\"Bob\":{\"dir\":\"owes you money\",\"amt\":3122.82},\"Charlie\":{\"dir\":\"owes you money\",\"amt\":1658.33},\"Pritam Kumar\":{\"dir\":\"owes you money\",\"amt\":77.22}}"
+    },
+    {
+      "id": "T3",
+      "name": "session persists on reload",
+      "pass": true,
+      "detail": "https://roomexpense-seven.vercel.app/dashboard"
+    },
+    {
+      "id": "T4",
+      "name": "logged-out /dashboard redirects to login",
+      "pass": true,
+      "detail": "https://roomexpense-seven.vercel.app/login?callbackUrl=%2Fdashboard"
+    },
+    {
+      "id": "T7",
+      "name": "forgot password degrades honestly (no crash)",
+      "pass": true,
+      "detail": "RENTIFY Forgot Password Enter your account email and we will send you a link to reset your password. If an account exists for that email, a reset link is on its way. The link expires in 1 hour. Back to sign in © 2026 REN"
+    },
+    {
+      "id": "T7b",
+      "name": "reset-password page loads without crash",
+      "pass": true,
+      "detail": "RENTIFY Set a New Password Choose a password of at least 8 characters for your account. NEW PASSWORD CONFIRM PASSWORD Reset Password Back to sign in ©"
+    },
+    {
+      "id": "T8",
+      "name": "add EQUAL $30: alice +22.50, bob owes +7.50",
+      "pass": true,
+      "detail": "id=cmx7x4xzx000008l5guo2oam4 dTotal=22.5 dBob=7.5"
+    },
+    {
+      "id": "T9",
+      "name": "add EXACT $10 (bob6/charlie4): alice +10, bob +6, charlie +4",
+      "pass": false,
+      "detail": "id=null dTotal=0 dBob=0 dChar=0"
+    },
+    {
+      "id": "T10",
+      "name": "add PCT $20 (50/30/20/0): alice +10, bob +6, charlie +4",
+      "pass": false,
+      "detail": "id=null dTotal=0 dBob=0 dChar=0"
+    },
+    {
+      "id": "T11",
+      "name": "edit EQUAL 30->60: alice +22.50 more, detail shows $15.00 splits",
+      "pass": false,
+      "detail": "dTotal=0 detailHas15=false"
+    },
+    {
+      "id": "T12",
+      "name": "comment posts and shows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T13",
+      "name": "non-creator non-admin (bob) cannot delete alice expense",
+      "pass": true,
+      "detail": "trashBtns=1"
+    },
+    {
+      "id": "T14",
+      "name": "settle flow",
+      "pass": false,
+      "detail": "TimeoutError: page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"Record Manual Cash Payment\")')\n    - locator resolved to <button type=\"submit\" class=\"w-full h-13 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] te"
+    },
+    {
+      "id": "T19",
+      "name": "notifications bell opens panel",
+      "pass": true,
+      "detail": "TOTAL BALANCE $4,880.87 UP 60% FROM LAST MONTH Settle Expense Monthly Summary DECEMBER 2026 SPENDING TOTAL SPENT $2,397.26 YOUR SHARE YOU OWE SHARE $860.89 TOP CATEGORIES General $2,088.38 Utilities $"
+    },
+    {
+      "id": "T17",
+      "name": "profile edit",
+      "pass": false,
+      "detail": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('input[type=\"text\"]').first()\n"
+    },
+    {
+      "id": "T18",
+      "name": "change password",
+      "pass": false,
+      "detail": "TimeoutError: page.waitForURL: Timeout 25000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n============================================================"
+    },
+    {
+      "id": "T21a",
+      "name": "no password hashes in dashboard payload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "T21b",
+      "name": "unauthenticated PayPal create-order rejected",
+      "pass": false,
+      "detail": "status=501"
+    },
+    {
+      "id": "T21c",
+      "name": "authenticated PayPal create-order honest unconfigured (no fake success)",
+      "pass": true,
+      "detail": "status=501 body={\"error\":\"Payments are not configured yet.\"}"
+    },
+    {
+      "id": "T22",
+      "name": "logout then /dashboard redirects to login",
+      "pass": true,
+      "detail": "https://roomexpense-seven.vercel.app/login?callbackUrl=%2Fdashboard"
+    }
+  ],
+  "ids": {
+    "qaEqualId": "cmx7x4xzx000008l5guo2oam4",
+    "qaExactId": null,
+    "qaPctId": null
+  }
+}

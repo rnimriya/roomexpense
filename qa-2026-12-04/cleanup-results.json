@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "id": "DEL",
+      "name": "QA-TEST Equal",
+      "pass": true,
+      "detail": "url=https://roomexpense-seven.vercel.app/activity"
+    },
+    {
+      "id": "DEL",
+      "name": "QA-TEST Percent",
+      "pass": false,
+      "detail": "url=https://roomexpense-seven.vercel.app/activity"
+    },
+    {
+      "id": "DEL",
+      "name": "QA-TEST Exact2",
+      "pass": true,
+      "detail": "url=https://roomexpense-seven.vercel.app/activity"
+    },
+    {
+      "id": "DEL",
+      "name": "QA-TEST Percent2",
+      "pass": true,
+      "detail": "url=https://roomexpense-seven.vercel.app/activity"
+    },
+    {
+      "id": "C1",
+      "name": "Alice total back to baseline-0.01",
+      "pass": false,
+      "detail": "final=4858.36 expect=4903.36"
+    },
+    {
+      "id": "DEL",
+      "name": "QA-TEST IDOR",
+      "pass": true,
+      "detail": "url=https://roomexpense-seven.vercel.app/activity"
+    },
+    {
+      "id": "C2",
+      "name": "Bob back home, total consistent",
+      "pass": false,
+      "detail": "final=-3122.81 expect=-3148.86"
+    }
+  ]
+}

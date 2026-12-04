@@ -1,0 +1,20 @@
+import { chromium } from 'playwright-core';
+const exe = process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell';
+const B = 'https://roomexpense-seven.vercel.app';
+const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, proxy: { server: 'http://127.0.0.1:18080' } });
+const page = await ctx.newPage();
+await page.goto(B + '/login', { waitUntil: 'networkidle' });
+await page.fill('input[type="email"]', 'alice@example.com');
+await page.fill('input[type="password"]', 'password');
+await page.click('button[type="submit"]');
+await page.waitForURL('**/dashboard', { timeout: 25000 });
+await page.goto(B + '/roommates', { waitUntil: 'networkidle' }); await page.waitForTimeout(1000);
+const rm = page.locator('button[title="Remove QA Invite"]');
+console.log('remove btn count:', await rm.count());
+if (await rm.count()) { await rm.click(); await page.waitForTimeout(2500); }
+await page.goto(B + '/roommates', { waitUntil: 'networkidle' }); await page.waitForTimeout(800);
+const t = await page.innerText('body');
+console.log(t.includes('QA Invite') ? 'FAIL still present' : 'PASS QA Invite removed');
+await page.screenshot({ path: 'shots/after-roommates-desktop.png' });
+await browser.close();

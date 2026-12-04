@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "id": "I1",
+      "name": "Invite link generated",
+      "pass": true,
+      "detail": "https://roomexpense-seven.vercel.app/invite/525c89c9-a59d-44cd-97d9-0f7dba60170b"
+    },
+    {
+      "id": "I2",
+      "name": "Charlie joined QA apt (active context)",
+      "pass": false,
+      "detail": "url=https://roomexpense-seven.vercel.app/roommates"
+    },
+    {
+      "id": "I3",
+      "name": "Bob sees Charlie in QA apt",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "id": "I4",
+      "name": "Charlie removed from QA apt",
+      "pass": false,
+      "detail": "remove button not found"
+    }
+  ]
+}
