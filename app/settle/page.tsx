@@ -149,7 +149,7 @@ export default function SettleUpPage() {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col h-full space-y-6 pb-48">
+          <form onSubmit={handleSubmit} className="flex flex-col h-full space-y-6">
             <div className="space-y-6 flex-1">
               <div>
                 <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-3">WHO DID YOU PAY?</label>
@@ -354,7 +354,7 @@ export default function SettleUpPage() {
             <button
               type="submit"
               disabled={!payeeId || !amountStr || parseFloat(amountStr) <= 0 || loading}
-              className="w-full h-12 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-[15px] mt-auto shrink-0 cursor-pointer active:scale-98 disabled:opacity-50"
+              className="w-full h-12 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-[15px] mt-auto mb-48 shrink-0 cursor-pointer active:scale-98 disabled:opacity-50"
             >
               {loading ? "Recording..." : "Record payment"}
             </button>
