@@ -13,8 +13,6 @@ export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const authError = searchParams.get("error");
-  const [isSignUp, setIsSignUp] = useState(false);
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -25,7 +23,6 @@ export function LoginForm() {
     setLoading(true);
 
     const res = await signIn("credentials", {
-      name: isSignUp ? name : undefined,
       email,
       password,
       redirect: false,
@@ -62,21 +59,6 @@ export function LoginForm() {
 
         {/* Email form */}
         <form onSubmit={handleSubmit} className="space-y-4">
-          {isSignUp && (
-            <div>
-              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Name</label>
-              <div className="relative flex items-center">
-                <Input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Full Name"
-                  required={isSignUp}
-                  className="h-13 bg-[#1e2021] border-zinc-900 rounded-xl focus-visible:ring-zinc-700 text-sm pl-11"
-                />
-              </div>
-            </div>
-          )}
-
           <div>
             <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Email Address</label>
             <div className="relative flex items-center">
@@ -125,10 +107,10 @@ export function LoginForm() {
 
           <button
             type="submit"
-            disabled={loading || (!email || !password || (isSignUp && !name))}
+            disabled={loading || (!email || !password)}
             className="w-full h-13 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-bold rounded-xl mt-6 cursor-pointer flex items-center justify-center transition-all active:scale-98 disabled:opacity-50"
           >
-            {loading ? "Verifying..." : (isSignUp ? "Sign Up" : "Sign In")}
+            {loading ? "Verifying..." : "Sign In"}
           </button>
         </form>
 
@@ -159,13 +141,12 @@ export function LoginForm() {
         )}
 
         <div className="mt-5 text-center">
-          <button 
-            type="button"
-            onClick={() => setIsSignUp(!isSignUp)}
+          <Link
+            href="/register"
             className="text-[11px] text-zinc-400 hover:text-zinc-200 transition-colors font-bold"
           >
-            {isSignUp ? "Already have an account? Sign in" : "Don't have an account? Sign up for free"}
-          </button>
+            Don&apos;t have an account? Sign up for free
+          </Link>
         </div>
       </div>
 

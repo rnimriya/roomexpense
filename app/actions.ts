@@ -842,6 +842,45 @@ export async function getApartmentMembersAction() {
   };
 }
 
+// ---------- Registration ----------
+
+export async function registerAction(name: string, email: string, password: string) {
+  const cleanName = (name || "").trim();
+  const normalized = (email || "").trim().toLowerCase();
+  if (!cleanName) throw new Error("Please enter your full name.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
+    throw new Error("Enter a valid email address.");
+  }
+  if (!password || password.length < MIN_PASSWORD_LENGTH) {
+    throw new Error(`Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+  }
+  // Throttle sign-up attempts per email (5 / 10 minutes).
+  if (!checkRateLimit(`register:${normalized}`, 5, 10 * 60 * 1000)) {
+    throw new Error("Too many sign-up attempts. Please try again later.");
+  }
+
+  const existing = await prisma.user.findUnique({ where: { email: normalized } });
+  const hashed = await bcrypt.hash(password, 10);
+
+  if (existing) {
+    if (!existing.isPhantom) {
+      throw new Error("An account with this email already exists. Please sign in.");
+    }
+    // Claim an admin-added (phantom) roommate account: set their own
+    // password and name, and mark the account as real.
+    await prisma.user.update({
+      where: { id: existing.id },
+      data: { name: cleanName, password: hashed, isPhantom: false },
+    });
+    return { ok: true as const, claimed: true };
+  }
+
+  await prisma.user.create({
+    data: { name: cleanName, email: normalized, password: hashed },
+  });
+  return { ok: true as const, claimed: false };
+}
+
 // ---------- Password reset & change ----------
 
 const RESET_TOKEN_TTL_MS = 60 * 60 * 1000;
