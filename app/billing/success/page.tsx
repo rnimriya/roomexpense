@@ -37,7 +37,7 @@ function BillingSuccessInner() {
   }, [params]);
 
   return (
-    <div className="flex flex-col h-screen bg-[#0c0e0e] text-zinc-50 items-center justify-center px-3 sm:px-3 sm:px-6 text-center">
+    <div className="flex flex-col h-screen bg-[#0c0e0e] text-zinc-50 items-center justify-center px-3 sm:px-6 text-center">
       {state === "checking" && (
         <>
           <Loader2 className="h-10 w-10 text-[#82d0ad] animate-spin mb-4" />

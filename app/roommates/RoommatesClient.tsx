@@ -131,7 +131,7 @@ export function RoommatesClient({
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24 select-none">
       {/* Header - Mock 5 */}
       <div className="flex items-center justify-between px-3 py-6 sm:p-6 bg-[#0c0e0e]/80 backdrop-blur-md shrink-0">
-        <Link href="/dashboard" className="p-2 -ml-2 rounded-full hover:bg-zinc-900 transition-colors">
+        <Link href="/dashboard" className="p-2 rounded-full hover:bg-zinc-900 transition-colors">
           <ArrowLeft className="h-5 w-5 text-zinc-400" />
         </Link>
         <span className="font-extrabold text-white text-base tracking-wide">Roommates</span>

@@ -131,7 +131,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
     <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative pb-24">
       {/* Header */}
       <div className="flex items-center justify-between px-3 py-6 sm:p-6">
-        <button onClick={() => router.push("/dashboard")} className="p-2 -ml-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer">
+        <button onClick={() => router.push("/dashboard")} className="p-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer">
           <ArrowLeft className="h-6 w-6 text-zinc-400" />
         </button>
         <span className="font-bold text-zinc-100 tracking-wider">Expense Details</span>

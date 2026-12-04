@@ -119,7 +119,7 @@ export default function SettleUpPage() {
     <div className="flex flex-col h-screen bg-[#0c0e0e] text-zinc-50 relative overflow-hidden select-none">
       {/* Header */}
       <div className="flex items-center justify-between px-3 py-6 sm:p-6">
-        <button onClick={() => router.push("/dashboard")} className="p-2 -ml-2 rounded-full hover:bg-zinc-900 transition-colors">
+        <button onClick={() => router.push("/dashboard")} className="p-2 rounded-full hover:bg-zinc-900 transition-colors">
           <ArrowLeft className="h-5 w-5 text-zinc-400" />
         </button>
         <span className="font-extrabold text-white text-base tracking-wide">
