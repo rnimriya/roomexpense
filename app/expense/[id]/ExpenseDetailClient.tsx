@@ -219,6 +219,9 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
           {formatCurrency(expense.totalAmount)}
         </h1>
         <p className="text-xl font-bold text-zinc-300">{expense.description}</p>
+        {expense.category && (
+          <span data-category={expense.category} className="exp-cat-pill">{expense.category}</span>
+        )}
         <p className="text-xs text-zinc-500 mt-2 font-medium">
           Paid by <span className="text-zinc-300 font-bold">{expense.creator.name}</span> on {new Date(expense.expenseDate ?? expense.createdAt).toLocaleDateString()}
         </p>

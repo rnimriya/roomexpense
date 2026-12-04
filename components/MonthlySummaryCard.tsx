@@ -29,6 +29,10 @@ export function MonthlySummaryCard({
     (sum, e) => sum + (e.participants.find((p) => p.userId === currentUserId)?.amountOwed ?? 0),
     0
   );
+  const youPaid = currentMonth.reduce(
+    (sum, e) => sum + (e.participants.find((p) => p.userId === currentUserId)?.amountPaid ?? 0),
+    0
+  );
 
   const byCategory = new Map<string, number>();
   for (const e of currentMonth) {
@@ -48,8 +52,8 @@ export function MonthlySummaryCard({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3.5">
-        <div className="bg-[#181a1b] border border-zinc-900 p-4.5 rounded-2xl flex flex-col justify-between h-32 text-left">
+      <div className="sum-grid grid grid-cols-2 gap-3.5">
+        <div className="sum-tile bg-[#181a1b] border border-zinc-900 p-4.5 rounded-2xl flex flex-col justify-between h-32 text-left">
           <div className="flex items-center gap-1.5 text-[#82d0ad] text-xs font-bold uppercase tracking-wider">
             <Receipt className="h-4.5 w-4.5" /> Spending
           </div>
@@ -59,13 +63,35 @@ export function MonthlySummaryCard({
           </div>
         </div>
 
-        <div className="bg-[#181a1b] border border-zinc-900 p-4.5 rounded-2xl flex flex-col justify-between h-32 text-left">
+        {/* Light-theme-only tile (FinFlow mockup): hidden in dark */}
+        <div className="sum-tile sum-tile-light bg-[#181a1b] border border-zinc-900 p-4.5 rounded-2xl flex-col justify-between h-32 text-left">
+          <div className="flex items-center gap-1.5 text-[#82d0ad] text-xs font-bold uppercase tracking-wider">
+            <Wallet className="h-4.5 w-4.5" /> You Paid
+          </div>
+          <div>
+            <span className="text-[10px] text-zinc-500 font-bold block mb-0.5 uppercase tracking-widest">Paid by you</span>
+            <span className="text-lg font-black text-white">{formatCurrency(youPaid, currency)}</span>
+          </div>
+        </div>
+
+        <div className="sum-tile bg-[#181a1b] border border-zinc-900 p-4.5 rounded-2xl flex flex-col justify-between h-32 text-left">
           <div className="flex items-center gap-1.5 text-orange-400 text-xs font-bold uppercase tracking-wider">
             <Wallet className="h-4.5 w-4.5" /> Your Share
           </div>
           <div>
             <span className="text-[10px] text-zinc-550 font-bold block mb-0.5 uppercase tracking-widest">You Owe Share</span>
             <span className="text-lg font-black text-white">{formatCurrency(yourShare, currency)}</span>
+          </div>
+        </div>
+
+        {/* Light-theme-only tile (FinFlow mockup): hidden in dark */}
+        <div className="sum-tile sum-tile-light bg-[#181a1b] border border-zinc-900 p-4.5 rounded-2xl flex-col justify-between h-32 text-left">
+          <div className="flex items-center gap-1.5 text-[#82d0ad] text-xs font-bold uppercase tracking-wider">
+            <Receipt className="h-4.5 w-4.5" /> Expenses
+          </div>
+          <div>
+            <span className="text-[10px] text-zinc-500 font-bold block mb-0.5 uppercase tracking-widest">This month</span>
+            <span className="text-lg font-black text-white">{currentMonth.length}</span>
           </div>
         </div>
       </div>
