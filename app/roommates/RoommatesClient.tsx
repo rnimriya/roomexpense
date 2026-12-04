@@ -15,6 +15,8 @@ import { InviteLinkBox } from "./InviteLinkBox";
 import { updateRoommateProfileAction, toggleAdminAction, setActiveApartmentAction } from "@/app/actions";
 import { PaywallUpgradeModal } from "@/components/PaywallUpgradeModal";
 import { DepositTracker } from "@/components/DepositTracker";
+import { SafeAvatarImage } from "@/components/SafeAvatarImage";
+import { CustomSelect } from "@/components/CustomSelect";
 import { currencySymbol } from "@/lib/format";
 
 const AVATARS = [
@@ -120,7 +122,7 @@ export function RoommatesClient({
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24 select-none">
       {/* Header - Mock 5 */}
-      <div className="flex items-center justify-between p-6 border-b border-zinc-900 bg-[#0c0e0e]/80 backdrop-blur-md shrink-0">
+      <div className="flex items-center justify-between p-6 bg-[#0c0e0e]/80 backdrop-blur-md shrink-0">
         <Link href="/dashboard" className="p-2 -ml-2 rounded-full hover:bg-zinc-900 transition-colors">
           <ArrowLeft className="h-5 w-5 text-zinc-400" />
         </Link>
@@ -146,17 +148,16 @@ export function RoommatesClient({
           <div>
             <h3 className="font-black text-white text-sm">{apartment.name}</h3>
             {myApartments.length > 1 && (
-              <select
-                value={apartment.id}
-                disabled={switching}
-                onChange={(e) => handleSwitchApartment(e.target.value)}
-                className="mt-2 bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] font-bold text-zinc-200 outline-none cursor-pointer disabled:opacity-60"
-                aria-label="Switch apartment"
-              >
-                {myApartments.map((a) => (
-                  <option key={a.id} value={a.id}>{a.name}</option>
-                ))}
-              </select>
+              <div className="mt-2 max-w-[220px]">
+                <CustomSelect
+                  value={apartment.id}
+                  disabled={switching}
+                  onChange={handleSwitchApartment}
+                  ariaLabel="Switch apartment"
+                  options={myApartments.map((a) => ({ value: a.id, label: a.name }))}
+                  triggerClassName="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] font-bold text-zinc-200"
+                />
+              </div>
             )}
             <p className="text-[10px] text-zinc-455 mt-1 leading-relaxed">
               {apartment.plan === "PREMIUM"
@@ -221,17 +222,7 @@ export function RoommatesClient({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3.5 min-w-0">
                       <Avatar className="h-10 w-10 border border-zinc-800 shrink-0 overflow-hidden relative">
-                        {member.user.image ? (
-                          <img loading="lazy" width={40} height={40}
-                            src={member.user.image}
-                            alt={member.user.name || "Roommate"}
-                            className="h-full w-full object-cover rounded-full"
-                          />
-                        ) : (
-                          <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-                            <User className="h-4 w-4" />
-                          </AvatarFallback>
-                        )}
+                        <SafeAvatarImage src={member.user.image} alt={member.user.name || "Roommate"} />
                       </Avatar>
                       <div className="min-w-0 flex-1 flex items-center gap-2">
                       <div className="min-w-0">

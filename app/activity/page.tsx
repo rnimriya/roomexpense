@@ -48,7 +48,7 @@ export default async function ActivityPage() {
 
   // Combine and sort by date descending
   const allActivity = [
-    ...expenses.map(e => ({ type: 'expense' as const, date: e.createdAt, data: e })),
+    ...expenses.map(e => ({ type: 'expense' as const, date: e.expenseDate ?? e.createdAt, data: e })),
     ...settlements.map(s => ({ type: 'settlement' as const, date: s.createdAt, data: s }))
   ].sort((a, b) => b.date.getTime() - a.date.getTime());
 
@@ -185,7 +185,7 @@ export default async function ActivityPage() {
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24">
       {/* Brand Navigation Bar - Structured Top Header */}
-      <div className="pt-8 pb-4 px-6 flex justify-between items-center border-b border-zinc-900 bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
+      <div className="pt-8 pb-4 px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="flex items-center gap-2">
           <h1 className="text-base font-black tracking-wide text-white">
             <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />

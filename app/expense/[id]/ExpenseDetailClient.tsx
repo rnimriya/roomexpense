@@ -17,6 +17,47 @@ const formatCurrency = (cents: number) => {
   }).format(Math.abs(cents) / 100);
 };
 
+function ReceiptImage({ url }: { url: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <div className="rounded-2xl border border-zinc-900 bg-[#181a1b] p-5 text-center">
+        <p className="text-xs text-zinc-400">Receipt image could not be loaded.</p>
+        <a
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-block mt-2 text-xs font-bold text-[#82d0ad] hover:text-[#71bda0]"
+        >
+          Open receipt link
+        </a>
+      </div>
+    );
+  }
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className="block rounded-2xl border border-zinc-900 bg-[#181a1b] p-3"
+      title="Tap to view full receipt"
+    >
+      <span className="block rounded-xl overflow-hidden bg-[#0c0e0e]">
+        <img
+          loading="lazy"
+          src={url}
+          alt="Receipt"
+          onError={() => setFailed(true)}
+          className="w-full max-h-[480px] object-contain mx-auto"
+        />
+      </span>
+      <span className="block text-center text-[10px] font-bold text-[#82d0ad] mt-2.5 uppercase tracking-widest">
+        Tap to view full receipt
+      </span>
+    </a>
+  );
+}
+
 export default function ExpenseDetailClient({ expense, currentUserId, users }: { expense: any; currentUserId: string; users: any[] }) {
   const router = useRouter();
   const [commentText, setCommentText] = useState("");
@@ -87,7 +128,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
   return (
     <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative pb-24">
       {/* Header */}
-      <div className="flex items-center justify-between p-6 border-b border-zinc-900">
+      <div className="flex items-center justify-between p-6">
         <button onClick={() => router.push("/dashboard")} className="p-2 -ml-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer">
           <ArrowLeft className="h-6 w-6 text-zinc-400" />
         </button>
@@ -177,7 +218,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
         </h1>
         <p className="text-xl font-bold text-zinc-300">{expense.description}</p>
         <p className="text-xs text-zinc-500 mt-2 font-medium">
-          Paid by <span className="text-zinc-300 font-bold">{expense.creator.name}</span> on {new Date(expense.createdAt).toLocaleDateString()}
+          Paid by <span className="text-zinc-300 font-bold">{expense.creator.name}</span> on {new Date(expense.expenseDate ?? expense.createdAt).toLocaleDateString()}
         </p>
       </div>
 
@@ -197,20 +238,13 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
         </div>
       </div>
 
-      {/* Receipt Image Rendering */}
+      {/* Receipt Image Rendering — themed card, full receipt visible (no crop) */}
       {expense.receiptUrl && (
         <div className="p-6 border-b border-zinc-900">
           <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-3 flex items-center gap-1.5">
-            <Paperclip className="h-4 w-4" /> Attached Receipt
+            <Paperclip className="h-4 w-4 text-[#82d0ad]" /> Attached Receipt
           </h3>
-          <div className="mt-2 relative rounded-2xl overflow-hidden border border-zinc-800 bg-[#181a1b]">
-            {/* Display receipt as embedded image */}
-            <img loading="lazy" 
-              src={expense.receiptUrl} 
-              alt="Receipt" 
-              className="w-full max-h-[300px] object-cover hover:scale-105 transition-transform duration-300"
-            />
-          </div>
+          <ReceiptImage url={expense.receiptUrl} />
         </div>
       )}
 

@@ -199,6 +199,7 @@ model Expense {
   isRecurring        Boolean   @default(false)
   nextRecurringDate  DateTime?
   recurringInterval  String?   // "MONTHLY"
+  expenseDate        DateTime? // Actual bill date (receipt scan / CSV import); null = createdAt
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
 

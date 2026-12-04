@@ -6,6 +6,7 @@ import { User, Mail, Phone, DollarSign } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { updateProfileAction, updateApartmentSettingsAction } from "@/app/actions";
+import { CustomSelect } from "@/components/CustomSelect";
 
 const CURRENCIES = ["USD", "INR", "EUR", "GBP", "AED", "AUD", "CAD", "SGD"];
 
@@ -110,16 +111,16 @@ export function AccountForm({
         <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Apartment Currency</label>
         <div className="relative flex items-center">
           <DollarSign className="absolute left-4 h-4.5 w-4.5 text-zinc-550" />
-          <select
-            value={currency}
-            onChange={(e) => setCurrency(e.target.value)}
-            disabled={!isAdmin}
-            className="w-full h-13 bg-[#181a1b] border border-zinc-900 rounded-xl text-zinc-200 pl-11 pr-3 cursor-pointer disabled:opacity-60"
-          >
-            {CURRENCIES.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
+          <div className="w-full">
+            <CustomSelect
+              value={currency}
+              onChange={setCurrency}
+              disabled={!isAdmin}
+              ariaLabel="Apartment currency"
+              options={CURRENCIES.map((c) => ({ value: c, label: c }))}
+              triggerClassName="w-full h-13 bg-[#181a1b] border border-zinc-900 rounded-xl text-zinc-200 pl-11 pr-3 text-sm"
+            />
+          </div>
         </div>
         {!isAdmin && <p className="text-[8px] text-zinc-600 mt-1">Only apartment admins can change the currency.</p>}
       </div>

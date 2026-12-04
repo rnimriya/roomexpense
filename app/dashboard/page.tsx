@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { MonthlySummaryCard } from "@/components/MonthlySummaryCard";
+import { SafeAvatarImage } from "@/components/SafeAvatarImage";
 import { NotificationsBell } from "@/components/NotificationsBell";
 import { NudgeButton } from "@/components/NudgeButton";
 import { Plus, ArrowUpRight, ArrowDownLeft, Receipt, TrendingUp, User } from "lucide-react";
@@ -74,11 +75,12 @@ export default async function DashboardPage() {
   const now = new Date();
   const startCurrent = new Date(now.getFullYear(), now.getMonth(), 1);
   const startPrev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const effDate = (e: (typeof expenses)[number]) => e.expenseDate ?? e.createdAt;
   const currentMonthSpend = expenses
-    .filter((e) => e.createdAt >= startCurrent)
+    .filter((e) => effDate(e) >= startCurrent)
     .reduce((sum, e) => sum + e.totalAmount, 0);
   const prevMonthSpend = expenses
-    .filter((e) => e.createdAt >= startPrev && e.createdAt < startCurrent)
+    .filter((e) => effDate(e) >= startPrev && effDate(e) < startCurrent)
     .reduce((sum, e) => sum + e.totalAmount, 0);
   const trendText =
     prevMonthSpend > 0
@@ -88,7 +90,7 @@ export default async function DashboardPage() {
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24">
       {/* Header */}
-      <div className="pt-8 pb-4 px-6 flex justify-between items-center border-b border-zinc-900 bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
+      <div className="pt-8 pb-4 px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="flex items-center gap-2">
           <h1 className="text-base font-black tracking-wide text-white">
             <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
@@ -140,7 +142,7 @@ export default async function DashboardPage() {
             expenses={expenses.map((e) => ({
               totalAmount: e.totalAmount,
               category: e.category,
-              createdAt: e.createdAt.toISOString(),
+              createdAt: (e.expenseDate ?? e.createdAt).toISOString(),
               participants: e.participants,
             }))}
             currentUserId={currentUserId}
@@ -161,14 +163,7 @@ export default async function DashboardPage() {
                 >
                   <div className="flex items-center gap-3.5">
                     <Avatar className="h-10 w-10 border border-zinc-800 overflow-hidden relative shrink-0">
-                      {rUser.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={rUser.image} alt={rUser.name || "Roommate"} width={40} height={40} loading="lazy" className="h-full w-full object-cover rounded-full" />
-                      ) : (
-                        <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-                          <User className="h-4 w-4" />
-                        </AvatarFallback>
-                      )}
+                      <SafeAvatarImage src={rUser.image} alt={rUser.name || "Roommate"} />
                     </Avatar>
                     <div>
                       <h4 className="font-extrabold text-zinc-150 text-sm leading-tight">{rUser.name}</h4>
@@ -233,7 +228,7 @@ export default async function DashboardPage() {
                     <div>
                       <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">{exp.description}</h4>
                       <p className="text-[9px] text-zinc-500 mt-1 font-medium">
-                        Paid by {exp.creator.name} • {new Date(exp.createdAt).toLocaleDateString()}
+                        Paid by {exp.creator.name} • {new Date(exp.expenseDate ?? exp.createdAt).toLocaleDateString()}
                       </p>
                     </div>
                   </div>

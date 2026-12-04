@@ -19,6 +19,7 @@ import { notifyApartmentMembers, notifyUser } from "@/lib/notify";
 import { sendMail, isMailConfigured } from "@/lib/mail";
 import { formatCurrency } from "@/lib/format";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth";
+import { parseDateToISO } from "@/lib/receipt-ocr";
 
 // FREE plan = unlimited members + unlimited expenses (US-market fix).
 // Premium gates extras only (CSV import, deposit tracking) — never core splitting.
@@ -48,6 +49,7 @@ export async function createExpenseAction(data: {
   splitType: "EQUAL" | "EXACT" | "PERCENTAGE";
   category?: string;
   receiptUrl?: string;
+  expenseDate?: string; // yyyy-mm-dd (receipt scan / manual)
   isRecurring?: boolean;
   recurringInterval?: string;
   customSplits?: { userId: string; percent?: number; amount?: number }[];
@@ -61,6 +63,12 @@ export async function createExpenseAction(data: {
   const description = assertValidDescription(data.description);
   if (data.receiptUrl && !/^https?:\/\//i.test(data.receiptUrl)) {
     throw new Error("Receipt URL must be an http(s) link.");
+  }
+  let expenseDate: Date | null = null;
+  if (data.expenseDate) {
+    const iso = parseDateToISO(data.expenseDate);
+    if (!iso) throw new Error("Expense date is not a valid date.");
+    expenseDate = new Date(`${iso}T12:00:00.000Z`);
   }
 
   const members = await prisma.apartmentMember.findMany({
@@ -133,6 +141,7 @@ export async function createExpenseAction(data: {
         totalAmount: data.totalAmount,
         splitType: data.splitType,
         receiptUrl: data.receiptUrl || null,
+        expenseDate,
         isRecurring: data.isRecurring || false,
         recurringInterval: data.recurringInterval || null,
         nextRecurringDate,
@@ -1157,6 +1166,7 @@ export async function importExpensesAction(rows: {
   amountCents: number;
   payerName?: string | null;
   participantNames?: string[];
+  date?: string | null;
 }[]) {
   const userId = await requireUserId();
   const membership = await requireUserApartment(userId);
@@ -1198,6 +1208,7 @@ export async function importExpensesAction(rows: {
         participantIds = Array.from(new Set(mapped as string[]));
       }
       const owed = splitEqual(row.amountCents, participantIds.length);
+      const rowISO = row.date ? parseDateToISO(row.date) : null;
       await prisma.$transaction(async (tx) => {
         const created = await tx.expense.create({
           data: {
@@ -1207,6 +1218,7 @@ export async function importExpensesAction(rows: {
             category: "Imported",
             totalAmount: row.amountCents,
             splitType: "EQUAL",
+            expenseDate: rowISO ? new Date(`${rowISO}T12:00:00.000Z`) : null,
           },
         });
         await tx.expenseParticipant.createMany({

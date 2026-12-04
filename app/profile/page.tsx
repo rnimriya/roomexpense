@@ -8,6 +8,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Shield, Bell, HelpCircle, ChevronRight, User, Home, ShoppingCart, BarChart3, Upload } from "lucide-react";
 import Link from "next/link";
 import { ProfileDataActions } from "@/components/ProfileDataActions";
+import { SafeAvatarImage } from "@/components/SafeAvatarImage";
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions);
@@ -34,16 +35,10 @@ export default async function ProfilePage() {
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24 select-none">
       {/* Header - Mock 3 style */}
-      <div className="pt-8 pb-4 px-6 flex justify-between items-center border-b border-zinc-900 bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
+      <div className="pt-8 pb-4 px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="flex items-center gap-2">
           <Avatar className="h-8 w-8 border border-[#82d0ad]/20 overflow-hidden relative shrink-0">
-            {user?.image ? (
-              <img src={user.image} alt={session.user.name || "User"} width={40} height={40} loading="lazy" className="h-full w-full object-cover rounded-full" />
-            ) : (
-              <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-bold text-xs">
-                <User className="h-4 w-4" />
-              </AvatarFallback>
-            )}
+            <SafeAvatarImage src={user?.image} alt={session.user.name || "User"} />
           </Avatar>
           <h1 className="text-base font-black tracking-wide text-white">
             <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
@@ -61,13 +56,7 @@ export default async function ProfilePage() {
           <div className="bg-[#181a1b] border border-zinc-900 rounded-[28px] p-6 relative overflow-hidden shadow-xl">
             <div className="flex items-center gap-4 relative z-10">
               <Avatar className="h-16 w-16 border-2 border-[#82d0ad]/30 overflow-hidden relative shrink-0">
-                {user?.image ? (
-                  <img src={user.image} alt={session.user.name || "User"} width={40} height={40} loading="lazy" className="h-full w-full object-cover rounded-full" />
-                ) : (
-                  <AvatarFallback className="bg-zinc-900 text-[#82d0ad] font-extrabold text-lg">
-                    <User className="h-7 w-7" />
-                  </AvatarFallback>
-                )}
+                <SafeAvatarImage src={user?.image} alt={session.user.name || "User"} iconClassName="h-7 w-7 text-[#82d0ad]" />
               </Avatar>
               <div>
                 <h2 className="text-lg font-black text-white leading-tight">

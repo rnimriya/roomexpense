@@ -8,6 +8,8 @@ import { toast } from "sonner";
 import { createExpenseAction, getSplitTemplatesAction, getApartmentMembersAction } from "@/app/actions";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { currencySymbol } from "@/lib/format";
+import { CustomSelect } from "@/components/CustomSelect";
+import { parseReceiptText } from "@/lib/receipt-ocr";
 
 const CATEGORIES = ["General", "Rent", "Groceries", "Utilities", "Internet", "Cleaning", "Food", "Transport", "Entertainment", "Other"];
 
@@ -30,11 +32,62 @@ export default function AddExpensePage() {
   const [uploading, setUploading] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [storageNote, setStorageNote] = useState<string>("");
+  const [expenseDate, setExpenseDate] = useState<string>(""); // yyyy-mm-dd
+
+  // Client-side OCR (Tesseract.js from CDN, loaded on demand). Auto-fills
+  // amount + title + date + category from the bill photo — user just
+  // verifies and saves. Never fakes a result.
+  const runScan = async (file: File) => {
+    setScanning(true);
+    try {
+      const w = window as unknown as { Tesseract?: { recognize: (img: File, lang: string) => Promise<{ data: { text: string } }> } };
+      if (!w.Tesseract) {
+        await new Promise<void>((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error("Could not load the scanner."));
+          document.head.appendChild(script);
+        });
+      }
+      if (!w.Tesseract) throw new Error("Scanner unavailable.");
+      const { data } = await w.Tesseract.recognize(file, "eng");
+      const parsed = parseReceiptText(data.text || "");
+      const filled: string[] = [];
+      if (parsed.amountCents && parsed.amountCents > 0) {
+        setAmountString(String(parsed.amountCents));
+        filled.push(`amount ${(parsed.amountCents / 100).toFixed(2)}`);
+      }
+      if (parsed.title) {
+        setDescription((prev) => (prev.trim() === "" ? parsed.title! : prev));
+        filled.push(`title "${parsed.title}"`);
+      }
+      if (parsed.dateISO) {
+        setExpenseDate(parsed.dateISO);
+        filled.push(`date ${parsed.dateISO}`);
+      }
+      if (parsed.category && CATEGORIES.includes(parsed.category)) {
+        setCategory((prev) => (prev === "General" ? parsed.category! : prev));
+        filled.push(`category ${parsed.category}`);
+      }
+      if (filled.length) {
+        toast.success(`Bill scanned — filled ${filled.join(", ")}. Please verify before saving.`);
+      } else {
+        toast.error("Could not read details from that photo. Please enter them manually.");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Scan failed. Please enter the details manually.");
+    } finally {
+      setScanning(false);
+    }
+  };
 
   const handleReceiptFile = async (file: File) => {
     setReceiptFile(file);
     setUploading(true);
     setStorageNote("");
+    // Scan immediately so the entry fills itself — upload runs in parallel.
+    void runScan(file);
     try {
       const form = new FormData();
       form.append("file", file);
@@ -54,52 +107,12 @@ export default function AddExpensePage() {
     }
   };
 
-  // Client-side OCR (Tesseract.js from CDN, loaded on demand). Prefills the
-  // amount only when a confident total is found — never fakes a result.
-  const handleScan = async () => {
+  const handleScan = () => {
     if (!receiptFile) {
       toast.error("Choose a receipt photo first.");
       return;
     }
-    setScanning(true);
-    try {
-      const w = window as unknown as { Tesseract?: { recognize: (img: File, lang: string) => Promise<{ data: { text: string } }> } };
-      if (!w.Tesseract) {
-        await new Promise<void>((resolve, reject) => {
-          const script = document.createElement("script");
-          script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-          script.onload = () => resolve();
-          script.onerror = () => reject(new Error("Could not load the scanner."));
-          document.head.appendChild(script);
-        });
-      }
-      if (!w.Tesseract) throw new Error("Scanner unavailable.");
-      const { data } = await w.Tesseract.recognize(receiptFile, "eng");
-      const text = data.text || "";
-      // Prefer a number on a "total" line; otherwise the largest money-like number.
-      const money = /(\d{1,3}(?:,\d{3})*\.\d{2})/g;
-      const totalLine = text.split("\n").find((l) => /total/i.test(l) && money.test(l));
-      money.lastIndex = 0;
-      let cents: number | null = null;
-      if (totalLine) {
-        const m = totalLine.match(money);
-        if (m) cents = Math.round(parseFloat(m[m.length - 1].replace(/,/g, "")) * 100);
-      }
-      if (cents === null) {
-        const all = Array.from(text.matchAll(money)).map((m) => Math.round(parseFloat(m[1].replace(/,/g, "")) * 100));
-        if (all.length) cents = Math.max(...all);
-      }
-      if (cents && cents > 0) {
-        setAmountString(String(cents));
-        toast.success(`Scanned amount: ${(cents / 100).toFixed(2)} — please verify before saving.`);
-      } else {
-        toast.error("Could not read an amount from that photo. Please enter it manually.");
-      }
-    } catch (err: any) {
-      toast.error(err.message || "Scan failed. Please enter the amount manually.");
-    } finally {
-      setScanning(false);
-    }
+    void runScan(receiptFile);
   };
 
   const [members, setMembers] = useState<Member[]>([]);
@@ -178,6 +191,7 @@ export default function AddExpensePage() {
         splitType: activeSplitType,
         category,
         receiptUrl: receiptUrl.trim() || undefined,
+        expenseDate: expenseDate || undefined,
         isRecurring,
         recurringInterval: isRecurring ? "MONTHLY" : undefined,
         customSplits,
@@ -286,20 +300,27 @@ export default function AddExpensePage() {
 
             <div className="w-full">
               <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Category</label>
-              <select
+              <CustomSelect
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full h-12 bg-[#1e2021] border border-zinc-900 rounded-xl text-sm text-zinc-200 px-3 cursor-pointer"
-              >
-                {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
+                onChange={setCategory}
+                ariaLabel="Expense category"
+                options={CATEGORIES.map((c) => ({ value: c, label: c }))}
+              />
+            </div>
+
+            <div className="w-full">
+              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Bill date (optional)</label>
+              <input
+                type="date"
+                value={expenseDate}
+                onChange={(e) => setExpenseDate(e.target.value)}
+                className="w-full h-12 bg-[#1e2021] border border-zinc-900 rounded-xl text-sm text-zinc-200 px-3 outline-none focus:border-[#82d0ad]/50 [color-scheme:dark]"
+              />
             </div>
 
             <div className="w-full space-y-2">
               <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block">
-                Receipt photo (optional)
+                Receipt photo (optional) — auto-fills the entry
               </label>
               <div className="flex gap-2">
                 <label className="flex-1 h-12 bg-[#1e2021] border border-zinc-900 rounded-xl text-sm text-zinc-300 flex items-center justify-center gap-2 cursor-pointer hover:border-zinc-700">
@@ -322,7 +343,7 @@ export default function AddExpensePage() {
                   className="h-12 px-4 bg-zinc-900 border border-zinc-850 hover:border-[#82d0ad]/50 text-zinc-200 font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {scanning ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanLine className="h-4 w-4 text-[#82d0ad]" />}
-                  {scanning ? "Scanning…" : "Scan amount"}
+                  {scanning ? "Scanning…" : "Scan bill"}
                 </button>
               </div>
               {storageNote && <p className="text-[9px] text-orange-400">{storageNote}</p>}
@@ -336,7 +357,7 @@ export default function AddExpensePage() {
                 />
               </div>
               <p className="text-[9px] text-zinc-550">
-                Scan reads the total from the photo on your device — always verify the amount before saving.
+                Scanning reads the amount, shop name and date from the photo on your device — always verify before saving.
               </p>
             </div>
 

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Landmark, Plus, RotateCcw, Trash2, Sparkles } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { CustomSelect } from "@/components/CustomSelect";
 import {
   getDepositsAction,
   addDepositAction,
@@ -171,19 +172,14 @@ export function DepositTracker({
           )}
 
           <div className="space-y-2 pt-1">
-            <select
+            <CustomSelect
               value={userId}
-              onChange={(e) => setUserId(e.target.value)}
-              className="w-full h-11 bg-zinc-900 border border-zinc-850 rounded-xl px-3 text-xs font-bold text-zinc-200 outline-none cursor-pointer"
-              aria-label="Roommate who paid the deposit"
-            >
-              <option value="">Who paid?</option>
-              {members.map((m) => (
-                <option key={m.userId} value={m.userId}>
-                  {m.user.name || "Roommate"}
-                </option>
-              ))}
-            </select>
+              onChange={setUserId}
+              ariaLabel="Roommate who paid the deposit"
+              placeholder="Who paid?"
+              options={members.map((m) => ({ value: m.userId, label: m.user.name || "Roommate" }))}
+              triggerClassName="w-full h-11 bg-zinc-900 border border-zinc-850 rounded-xl px-3 text-xs font-bold text-zinc-200"
+            />
             <div className="flex gap-2">
               <Input
                 type="number"

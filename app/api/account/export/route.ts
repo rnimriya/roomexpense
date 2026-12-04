@@ -46,6 +46,7 @@ export async function GET(req: Request) {
           category: true,
           totalAmount: true,
           splitType: true,
+          expenseDate: true,
           createdAt: true,
           apartmentId: true,
           creatorId: true,
@@ -65,7 +66,7 @@ export async function GET(req: Request) {
       ["Date", "Description", "Category", "Total", "You paid", "You owed", "Split type"].join(","),
       ...participations.map((p) =>
         [
-          p.expense.createdAt.toISOString().slice(0, 10),
+          (p.expense.expenseDate ?? p.expense.createdAt).toISOString().slice(0, 10),
           esc(p.expense.description),
           esc(p.expense.category),
           (p.expense.totalAmount / 100).toFixed(2),
