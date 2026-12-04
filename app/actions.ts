@@ -20,6 +20,7 @@ import { sendMail, isMailConfigured } from "@/lib/mail";
 import { formatCurrency } from "@/lib/format";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth";
 import { parseDateToISO } from "@/lib/receipt-ocr";
+import { MAX_AMOUNT_CENTS } from "@/lib/action-error";
 
 // FREE plan = unlimited members + unlimited expenses (US-market fix).
 // Premium gates extras only (CSV import, deposit tracking) — never core splitting.
@@ -28,11 +29,6 @@ function assertPremium(apartment: { plan: string; planExpiresAt?: Date | null },
     throw new Error(`PREMIUM_REQUIRED: ${feature} is a Premium feature. Upgrade your household to unlock it.`);
   }
 }
-
-// Upper bound for any single money amount (cents). Keeps values far away
-// from the Postgres Int (int4) limit so a huge keypad/OCR amount can never
-// crash the insert with an overflow.
-export const MAX_AMOUNT_CENTS = 100_000_000; // $1,000,000
 
 function assertValidAmount(amount: number) {
   if (!Number.isFinite(amount) || !Number.isInteger(amount) || amount <= 0) {
