@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rentify — Add Expense</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;background:#0c0e0e;color:#fafafa;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.split>*,.splitr>*,.stack>*{min-width:0}
+.card{min-width:0}
+.inp{max-width:100%}
+a{color:inherit;text-decoration:none}
+.side{position:fixed;left:0;top:0;bottom:0;width:232px;background:#181a1b;border-right:1px solid #27272a;padding:26px 18px;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:22px;font-weight:800;margin-bottom:22px}.logo b{color:#82d0ad}
+.nav a{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;color:#a1a1aa;font-weight:600;font-size:14px}
+.nav a.on{background:#1f2122;color:#fff;border:1px solid #27272a}
+.side .sp{flex:1}
+.user{display:flex;gap:10px;align-items:center;border-top:1px solid #27272a;padding-top:16px}
+.av{width:36px;height:36px;border-radius:50%;background:#27272a;border:1px solid rgba(130,208,173,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.av.lg{width:64px;height:64px;border-width:2px}
+.main{margin-left:232px;padding:28px 32px 90px;max-width:1200px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px;flex-wrap:wrap}
+.head h1{font-size:22px;font-weight:800}
+.head p{color:#71717a;font-size:13px;margin-top:2px}
+.btns{display:flex;gap:10px}
+.btn{padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid #27272a;background:#181a1b;color:#fafafa;cursor:pointer}
+.btn.p{background:#82d0ad;color:#09090b;border-color:#82d0ad}
+.btn.w{width:100%;text-align:center}
+.card{background:#181a1b;border:1px solid #27272a;border-radius:16px;padding:20px}
+.lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#71717a;font-weight:700}
+.big{font-size:42px;font-weight:800;color:#82d0ad;line-height:1.1;margin:8px 0}
+.sub{color:#a1a1aa;font-size:13px}
+h3{font-size:15px;font-weight:800;margin-bottom:14px}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:16px;align-items:start}
+.splitr{display:grid;grid-template-columns:7fr 5fr;gap:16px;align-items:start}
+.stack{display:grid;gap:16px}
+.ppl{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #27272a}
+.ppl:last-child{border-bottom:0}
+.ppl .nm{flex:1;font-weight:700;font-size:14px;min-width:0}
+.ppl .nm small{display:block;color:#71717a;font-weight:500;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppl .amt{font-weight:800;color:#82d0ad;font-size:15px}
+.exp{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #27272a}
+.exp:last-child{border-bottom:0}
+.ic{width:40px;height:40px;border-radius:12px;background:#0c0e0e;border:1px solid #27272a;display:flex;align-items:center;justify-content:center;color:#82d0ad;flex-shrink:0;font-size:16px}
+.exp .nm{flex:1;font-weight:700;font-size:14px;min-width:0}
+.exp .nm small{display:block;color:#71717a;font-weight:500;font-size:12px;margin-top:1px}
+.exp .amt{font-weight:800;font-size:15px}
+.amt.neg{color:#f87171}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:rgba(130,208,173,.1);color:#82d0ad;border:1px solid rgba(130,208,173,.25);text-transform:uppercase}
+.tag.z{background:#27272a;color:#a1a1aa;border-color:#3f3f46}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#71717a;font-weight:700;margin-bottom:8px}
+.inp{width:100%;background:#0c0e0e;border:1px solid #27272a;border-radius:12px;padding:13px 14px;color:#fafafa;font-size:14px;font-weight:600;font-family:inherit}
+.inp::placeholder{color:#52525b;font-weight:500}
+.inp:focus{outline:none;border-color:rgba(130,208,173,.5)}
+.inpwrap{position:relative}
+.inpwrap .eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;display:flex}
+.csel{position:relative}
+.csel .trig{width:100%;background:#0c0e0e;border:1px solid #27272a;border-radius:12px;padding:13px 14px;color:#fafafa;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.csel .trig span{color:#fafafa}
+.csel .list{margin-top:8px;background:#1f2122;border:1px solid #27272a;border-radius:12px;overflow:hidden}
+.csel .opt{padding:11px 14px;font-size:14px;font-weight:600;color:#d4d4d8;display:flex;justify-content:space-between;align-items:center}
+.csel .opt.on{background:rgba(130,208,173,.1);color:#82d0ad}
+.csel .opt+.opt{border-top:1px solid #27272a}
+.amtin{display:flex;align-items:center;background:#0c0e0e;border:1px solid #27272a;border-radius:12px;padding:0 14px}
+.amtin b{color:#71717a;font-size:18px}
+.amtin input{flex:1;background:none;border:0;color:#fafafa;font-size:22px;font-weight:800;padding:14px 8px;font-family:inherit;min-width:0}
+.amtin input:focus{outline:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 14px;border-radius:99px;border:1px solid #27272a;background:#0c0e0e;font-size:13px;font-weight:700;color:#a1a1aa;cursor:pointer}
+.chip.on{background:#82d0ad;color:#09090b;border-color:#82d0ad}
+.steps{display:flex;gap:8px;margin-bottom:20px}
+.steps i{flex:1;height:5px;border-radius:99px;background:#27272a}
+.steps i.on{background:#82d0ad}
+.tgl{width:46px;height:26px;border-radius:99px;background:#27272a;position:relative;flex-shrink:0;cursor:pointer}
+.tgl::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#a1a1aa}
+.tgl.on{background:#82d0ad}.tgl.on::after{left:23px;background:#09090b}
+.setrow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #27272a}
+.setrow:last-child{border-bottom:0}
+.setrow .nm{flex:1;font-weight:700;font-size:14px}
+.setrow .nm small{display:block;color:#71717a;font-weight:500;font-size:12px;margin-top:1px}
+.bnav{display:none}
+.fab{display:none}
+.note{font-size:12px;color:#71717a;line-height:1.5}
+.bar{height:8px;background:#27272a;border-radius:99px;overflow:hidden;display:flex;margin:10px 0 4px}
+.bar i{display:block;height:100%}
+.cat{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;color:#d4d4d8}
+.cat b{color:#fafafa}
+.cmt{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #27272a}
+.cmt:last-child{border-bottom:0}
+.cmt .bd{flex:1;min-width:0}
+.cmt .bd b{font-size:13px}
+.cmt .bd p{font-size:13px;color:#d4d4d8;margin-top:2px;line-height:1.45}
+.cmt .bd small{color:#71717a;font-size:11px}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.authbox{width:100%;max-width:400px}
+.authbox .logo{text-align:center;font-size:30px;margin-bottom:8px}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:#71717a;font-size:11px;font-weight:800;letter-spacing:.15em}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#27272a}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#181a1b;border:1px solid #27272a;color:#fafafa;padding:13px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer}
+@media(max-width:768px){
+ .side{display:none}.main{margin-left:0;padding:20px 16px 110px}
+ .split,.splitr{grid-template-columns:1fr}
+ .big{font-size:34px}
+ .bnav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;background:#181a1b;border:1px solid #27272a;border-radius:16px;padding:10px;justify-content:space-around;z-index:9}
+ .bnav a{color:#a1a1aa;font-size:11px;font-weight:700;text-align:center}
+ .bnav a.on{color:#82d0ad}
+ .fab{display:block;position:fixed;right:18px;bottom:84px;background:#82d0ad;color:#09090b;font-weight:800;border-radius:99px;padding:13px 20px;border:0;font-size:14px;z-index:9}
+}
+</style></head><body>
+<aside class="side"><div class="logo"><b>Rent</b>ify</div>
+<nav class="nav"><a class="on" href="#">⌂ Home</a><a class="" href="#">◷ Activity</a><a class="" href="#">⚑ Roommates</a><a class="" href="#">◉ Profile</a></nav>
+<div class="sp"></div><div class="user"><div class="av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#82d0ad" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><div><div style="font-weight:700;font-size:14px">Alice</div><div style="color:#71717a;font-size:12px">alice@example.com</div></div></div></aside>
+<main class='main'><div class="head"><div><h1>Add Expense</h1><p>Step 1 of 3 · Details</p></div><div class="btns"></div></div><div class="steps"><i class="on"></i><i></i><i></i></div>
+ <div class="split"><div class="card"><h3>Expense Details</h3>
+ <div class="fld"><label>What is this for?</label><input class="inp" placeholder="e.g. Internet Bill" value="Internet Bill"></div>
+ <div class="fld"><label>Enter Amount</label><div class="amtin"><b>$</b><input value="60.00"></div></div>
+ <div class="fld"><label>Category</label><div class="csel"><div class="trig"><span>Utilities</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div><div class="list"><div class="opt">Rent</div><div class="opt">Groceries</div><div class="opt on">Utilities✓</div><div class="opt">Dining</div><div class="opt">Other</div></div></div></div>
+ <div class="fld"><label>Receipt Photo Link (optional)</label><input class="inp" placeholder="https://... (link to a photo of the receipt)"></div>
+ </div>
+ <div class="stack">
+ <div class="card"><h3>How to Split?</h3>
+ <div class="chips"><span class="chip on">Equal</span><span class="chip">Exact Amounts</span><span class="chip">Percentage</span></div>
+ <p class="note" style="margin-top:12px">Split equally between all 3 roommates — $20.00 each.</p>
+ <div style="margin-top:14px">
+ <div class="ppl"><div class="av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#82d0ad" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><div class="nm">Alice<small>paid</small></div><div class="amt">$20.00</div></div>
+ <div class="ppl"><div class="av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#82d0ad" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><div class="nm">Bob</div><div class="amt">$20.00</div></div>
+ <div class="ppl"><div class="av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#82d0ad" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><div class="nm">Charlie</div><div class="amt">$20.00</div></div></div></div>
+ <div class="card"><h3>Saved Split Templates</h3>
+ <div class="cat"><span>Rent 40/40/20</span><b>Use</b></div>
+ <p class="note">Saved percentage ratio for rent splitting.</p></div>
+ <button class="btn p w">Continue →</button>
+ </div></div></main>
+
+<nav class="bnav"><a class="on" href="#">⌂<br>Home</a><a class="" href="#">◷<br>Activity</a><a class="" href="#">⚑<br>Roommates</a><a class="" href="#">◉<br>Profile</a></nav></body></html>

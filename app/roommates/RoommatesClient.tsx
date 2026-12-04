@@ -17,7 +17,7 @@ import { PaywallUpgradeModal } from "@/components/PaywallUpgradeModal";
 import { DepositTracker } from "@/components/DepositTracker";
 import { SafeAvatarImage } from "@/components/SafeAvatarImage";
 import { CustomSelect } from "@/components/CustomSelect";
-import { currencySymbol } from "@/lib/format";
+import { currencySymbol, formatCurrency } from "@/lib/format";
 import { actionErrorMessage } from "@/lib/action-error";
 
 const AVATARS = [
@@ -36,11 +36,15 @@ export function RoommatesClient({
   members,
   currentUserId,
   myApartments = [],
+  peerBalances = {},
+  sharedBills = [],
 }: {
   apartment: any;
   members: any[];
   currentUserId: string;
   myApartments?: { id: string; name: string }[];
+  peerBalances?: Record<string, number>;
+  sharedBills?: { id: string; description: string; totalAmount: number; category: string }[];
 }) {
   const router = useRouter();
   const [switching, setSwitching] = useState(false);
@@ -74,11 +78,14 @@ export function RoommatesClient({
 
   const currentUserIsAdmin = members.find((m) => m.userId === currentUserId)?.isAdmin || false;
 
-  // Filter members by search input
-  const filteredMembers = members.filter((member) =>
-    member.user.name?.toLowerCase().includes(search.toLowerCase()) ||
-    member.user.email?.toLowerCase().includes(search.toLowerCase())
-  );
+  // Filter members by search input, sorted by balance (largest first, v0 pattern)
+  const filteredMembers = members
+    .filter((member) =>
+      member.user.name?.toLowerCase().includes(search.toLowerCase()) ||
+      member.user.email?.toLowerCase().includes(search.toLowerCase())
+    )
+    .sort((a, b) => Math.abs(peerBalances[b.userId] ?? 0) - Math.abs(peerBalances[a.userId] ?? 0));
+  const maxPeerBalance = Math.max(0, ...Object.values(peerBalances).map((v) => Math.abs(v)));
 
   const handleRandomAvatar = () => {
     const randomIndex = Math.floor(Math.random() * AVATARS.length);
@@ -140,43 +147,70 @@ export function RoommatesClient({
       </div>
 
       <div className="p-6 space-y-6 flex-1 text-left">
-        {/* Apartment Plan Info Card - Mock 5 */}
-        <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 flex justify-between items-center">
-          <div>
-            <h3 className="font-black text-white text-sm">{apartment.name}</h3>
-            {myApartments.length > 1 && (
-              <div className="mt-2 max-w-[220px]">
-                <CustomSelect
-                  value={apartment.id}
-                  disabled={switching}
-                  onChange={handleSwitchApartment}
-                  ariaLabel="Switch apartment"
-                  options={myApartments.map((a) => ({ value: a.id, label: a.name }))}
-                  triggerClassName="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] font-bold text-zinc-200"
-                />
+        {/* Apartment house card (v0 pattern) */}
+        <div className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-5 space-y-3.5">
+          <div className="flex justify-between items-start gap-3">
+            <div className="min-w-0">
+              <h3 className="font-extrabold text-white text-base tracking-tight truncate">{apartment.name}</h3>
+              <p className="text-[11px] text-zinc-500 font-medium mt-0.5">
+                {members.length} member{members.length === 1 ? "" : "s"} · {apartment.currency || "USD"}
+              </p>
+            </div>
+            <div className="flex items-center shrink-0">
+              <div className="flex">
+                {members.slice(0, 4).map((m, i) => (
+                  <Avatar key={m.userId} className={`h-8 w-8 border-2 border-[#181a1b] overflow-hidden relative ${i > 0 ? "-ml-2" : ""}`}>
+                    <SafeAvatarImage src={m.user.image} alt={m.user.name || "Roommate"} />
+                  </Avatar>
+                ))}
               </div>
-            )}
-            <p className="text-[10px] text-zinc-455 mt-1 leading-relaxed">
-              {apartment.plan === "PREMIUM"
-                ? "Premium active — whole household covered"
-                : "Free plan — unlimited roommates & expenses"}
-              {apartment.plan === "PREMIUM" && apartment.planExpiresAt
-                ? ` • Active until ${new Date(apartment.planExpiresAt).toLocaleDateString()}`
-                : ""}
-            </p>
-            {apartment.plan !== "PREMIUM" && (
-              <button
-                type="button"
-                onClick={() => setUpgradeOpen(true)}
-                className="mt-2.5 h-9 px-3.5 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black rounded-xl text-[11px] flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
-              >
-                <Sparkles className="h-3.5 w-3.5" /> Upgrade — $4.99/mo for the household
-              </button>
-            )}
+              <span className="ml-2.5 text-[9px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider text-[#82d0ad] bg-[#82d0ad]/10 border border-[#82d0ad]/20">
+                {apartment.plan}
+              </span>
+            </div>
           </div>
-          <span className="text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider text-[#82d0ad] bg-[#82d0ad]/10 border border-[#82d0ad]/20">
-            {apartment.plan}
-          </span>
+
+          {/* Invite code row */}
+          <button
+            type="button"
+            onClick={() => setInviteOpen(true)}
+            className="w-full flex items-center justify-between px-3 py-2.5 rounded-[14px] bg-[#1e2021] cursor-pointer"
+          >
+            <span className="text-[11px] font-semibold text-zinc-500">Invite code</span>
+            <span className="text-sm font-extrabold tracking-[0.18em] text-zinc-100 uppercase">
+              {String(apartment.inviteLinkToken || "").slice(0, 8)}
+            </span>
+          </button>
+
+          {myApartments.length > 1 && (
+            <div className="max-w-[240px]">
+              <CustomSelect
+                value={apartment.id}
+                disabled={switching}
+                onChange={handleSwitchApartment}
+                ariaLabel="Switch apartment"
+                options={myApartments.map((a) => ({ value: a.id, label: a.name }))}
+                triggerClassName="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-[11px] font-bold text-zinc-200"
+              />
+            </div>
+          )}
+          <p className="text-[10px] text-zinc-455 leading-relaxed">
+            {apartment.plan === "PREMIUM"
+              ? "Premium active — whole household covered"
+              : "Free plan — unlimited roommates & expenses"}
+            {apartment.plan === "PREMIUM" && apartment.planExpiresAt
+              ? ` • Active until ${new Date(apartment.planExpiresAt).toLocaleDateString()}`
+              : ""}
+          </p>
+          {apartment.plan !== "PREMIUM" && (
+            <button
+              type="button"
+              onClick={() => setUpgradeOpen(true)}
+              className="h-9 px-3.5 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black rounded-xl text-[11px] flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+            >
+              <Sparkles className="h-3.5 w-3.5" /> Upgrade — $4.99/mo for the household
+            </button>
+          )}
         </div>
 
         <DepositTracker
@@ -233,6 +267,27 @@ export function RoommatesClient({
                         </div>
                         <p className="text-[10px] text-zinc-500 font-medium mt-0.5 truncate">{member.user.email || "No email"}</p>
                         {member.user.phone && <p className="text-[10px] text-zinc-600 font-medium truncate">{member.user.phone}</p>}
+                        {member.userId !== currentUserId && (
+                          <>
+                            <p className="text-[10px] font-semibold mt-1">
+                              {(peerBalances[member.userId] ?? 0) > 0 ? (
+                                <span className="text-zinc-500">owes you <b className="text-[#82d0ad] font-extrabold">{formatCurrency(peerBalances[member.userId], apartment.currency || "USD")}</b></span>
+                              ) : (peerBalances[member.userId] ?? 0) < 0 ? (
+                                <span className="text-zinc-500">you owe <b className="text-orange-400 font-extrabold">{formatCurrency(peerBalances[member.userId], apartment.currency || "USD")}</b></span>
+                              ) : (
+                                <span className="text-zinc-500">settled up</span>
+                              )}
+                            </p>
+                            {(peerBalances[member.userId] ?? 0) !== 0 && (
+                              <div className="h-1.5 bg-zinc-900 rounded-full overflow-hidden mt-1.5 max-w-[150px]">
+                                <div
+                                  className={`h-full rounded-full ${(peerBalances[member.userId] ?? 0) > 0 ? "bg-[#82d0ad]" : "bg-orange-400"}`}
+                                  style={{ width: `${maxPeerBalance > 0 ? Math.max(6, Math.round((Math.abs(peerBalances[member.userId] ?? 0) / maxPeerBalance) * 100)) : 0}%` }}
+                                />
+                              </div>
+                            )}
+                          </>
+                        )}
                       </div>
                     </div>
                     </div>
@@ -302,6 +357,28 @@ export function RoommatesClient({
             )}
           </div>
         </div>
+
+        {/* Shared bills (recurring expenses, v0 pattern) */}
+        {sharedBills.length > 0 && (
+          <div className="space-y-3">
+            <h2 className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] mb-2">
+              shared bills
+            </h2>
+            <div className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-1.5">
+              {sharedBills.map((bill, idx) => (
+                <div key={bill.id} className={`flex items-center gap-3 px-3 py-2.5 ${idx > 0 ? "border-t border-zinc-900" : ""}`}>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-bold text-zinc-150 text-sm leading-tight truncate">{bill.description}</p>
+                    <p className="text-[10px] text-zinc-500 font-medium mt-0.5">{bill.category} · monthly</p>
+                  </div>
+                  <span className="text-sm font-extrabold text-zinc-100 shrink-0">
+                    {formatCurrency(bill.totalAmount, apartment.currency || "USD")}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Invite/Add Roommates Box Card - Mock 5 */}
         <Card className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-5 overflow-hidden">

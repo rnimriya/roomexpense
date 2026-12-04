@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentify — Dashboard Design A</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#14202e; --muted:#7a8794;
+    --accent:#0e9f6e; --accent-soft:#e6f6ef; --danger:#e0524d; --danger-soft:#fdeceb;
+    --line:#e8edf1; --radius:18px;
+    --shadow:0 2px 10px rgba(20,32,46,.05), 0 12px 32px rgba(20,32,46,.05);
+  }
+  body{ font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--ink); }
+  .layout{ display:flex; min-height:100vh; }
+
+  /* Sidebar (desktop) */
+  .sidebar{ width:248px; background:#fff; border-right:1px solid var(--line); padding:28px 20px; display:flex; flex-direction:column; gap:6px; position:sticky; top:0; height:100vh; }
+  .logo{ font-size:22px; font-weight:800; letter-spacing:-.02em; margin-bottom:6px; }
+  .logo span{ color:var(--accent); }
+  .apt-chip{ font-size:12px; color:var(--muted); font-weight:600; margin-bottom:26px; }
+  .nav-item{ display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:12px; font-size:14px; font-weight:600; color:#46545f; cursor:pointer; }
+  .nav-item svg{ width:19px; height:19px; flex:none; }
+  .nav-item.active{ background:var(--accent-soft); color:var(--accent); }
+  .sidebar .spacer{ flex:1; }
+  .side-user{ display:flex; align-items:center; gap:10px; padding:12px; border:1px solid var(--line); border-radius:14px; }
+  .side-user .avatar{ width:36px; height:36px; font-size:13px; }
+  .side-user b{ font-size:13px; display:block; }
+  .side-user small{ font-size:11px; color:var(--muted); }
+
+  .avatar{ border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; flex:none; }
+  .av-alice{ background:#0e9f6e; } .av-bob{ background:#3b82c4; } .av-charlie{ background:#e8913a; }
+
+  /* Main */
+  .main{ flex:1; padding:30px 34px 90px; max-width:1060px; margin:0 auto; width:100%; }
+  .topbar{ display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+  .topbar h1{ font-size:24px; font-weight:800; letter-spacing:-.02em; }
+  .topbar p{ font-size:13px; color:var(--muted); margin-top:3px; font-weight:500; }
+  .top-actions{ display:flex; gap:10px; align-items:center; }
+  .icon-btn{ width:42px; height:42px; border-radius:12px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative; }
+  .icon-btn svg{ width:19px; height:19px; color:#46545f; }
+  .dot{ position:absolute; top:9px; right:10px; width:7px; height:7px; border-radius:50%; background:var(--danger); }
+  .btn{ border:none; cursor:pointer; font-family:inherit; font-weight:700; border-radius:12px; font-size:14px; padding:12px 20px; display:inline-flex; align-items:center; gap:8px; }
+  .btn svg{ width:16px; height:16px; }
+  .btn-primary{ background:var(--accent); color:#fff; }
+  .btn-ghost{ background:#fff; border:1px solid var(--line); color:var(--ink); }
+
+  .grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:18px; }
+  .card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; }
+  .card-label{ font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .balance-amount{ font-size:44px; font-weight:800; letter-spacing:-.03em; margin:10px 0 4px; }
+  .balance-amount .cur{ color:var(--accent); }
+  .trend{ display:inline-flex; align-items:center; gap:5px; background:var(--accent-soft); color:var(--accent); font-size:11px; font-weight:800; padding:4px 10px; border-radius:99px; margin-top:8px; }
+  .trend svg{ width:13px; height:13px; }
+  .split-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+  .split{ border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .split small{ font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  .split b{ display:block; font-size:20px; margin-top:5px; letter-spacing:-.02em; }
+  .split.owe b{ color:var(--danger); } .split.owed b{ color:var(--accent); }
+  .balance-actions{ display:flex; gap:10px; margin-top:18px; }
+  .balance-actions .btn{ flex:1; justify-content:center; }
+
+  .monthly-num{ font-size:32px; font-weight:800; letter-spacing:-.03em; margin:10px 0 2px; }
+  .monthly-sub{ font-size:12px; color:var(--muted); font-weight:600; }
+  .bar{ height:8px; border-radius:99px; background:var(--line); margin:18px 0 8px; overflow:hidden; display:flex; }
+  .bar i{ display:block; height:100%; }
+  .bar .rent{ width:81%; background:var(--accent); } .bar .food{ width:9%; background:#3b82c4; } .bar .util{ width:10%; background:#e8913a; }
+  .legend{ display:flex; gap:14px; font-size:11px; color:var(--muted); font-weight:700; flex-wrap:wrap; }
+  .legend i{ width:8px; height:8px; border-radius:3px; display:inline-block; margin-right:5px; }
+  .monthly-stats{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+  .stat{ background:var(--bg); border-radius:12px; padding:12px 14px; }
+  .stat small{ font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  .stat b{ display:block; font-size:16px; margin-top:4px; }
+
+  .section-head{ display:flex; justify-content:space-between; align-items:center; margin:26px 0 12px; }
+  .section-head h2{ font-size:15px; font-weight:800; }
+  .section-head a{ font-size:12px; font-weight:700; color:var(--accent); text-decoration:none; }
+  .row{ display:flex; align-items:center; gap:14px; background:#fff; border-radius:16px; padding:15px 18px; box-shadow:var(--shadow); margin-bottom:10px; }
+  .row .avatar{ width:42px; height:42px; font-size:14px; }
+  .row .info{ flex:1; min-width:0; }
+  .row .info b{ font-size:14px; display:block; }
+  .row .info small{ font-size:12px; color:var(--muted); font-weight:500; }
+  .row .amt{ text-align:right; }
+  .row .amt b{ font-size:15px; letter-spacing:-.01em; }
+  .row .amt small{ display:block; font-size:11px; font-weight:700; margin-top:2px; }
+  .pos{ color:var(--accent); } .neg{ color:var(--danger); }
+  .exp-icon{ width:42px; height:42px; border-radius:12px; background:var(--bg); display:flex; align-items:center; justify-content:center; flex:none; }
+  .exp-icon svg{ width:19px; height:19px; color:#46545f; }
+  .pill{ font-size:10px; font-weight:800; padding:3px 8px; border-radius:99px; background:var(--bg); color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+
+  /* Bottom nav (mobile) */
+  .bottomnav{ display:none; }
+  .fab{ display:none; }
+
+  @media (max-width: 860px){
+    .sidebar{ display:none; }
+    .main{ padding:20px 18px 110px; }
+    .grid{ grid-template-columns:1fr; }
+    .topbar h1{ font-size:20px; }
+    .top-actions .btn{ display:none; }
+    .balance-amount{ font-size:36px; }
+    .bottomnav{ display:flex; position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); padding:8px 6px calc(8px + env(safe-area-inset-bottom)); justify-content:space-around; z-index:50; }
+    .bottomnav .nav-item{ flex-direction:column; gap:3px; font-size:10px; padding:6px 10px; border-radius:10px; }
+    .bottomnav .nav-item svg{ width:20px; height:20px; }
+    .fab{ display:flex; position:fixed; right:18px; bottom:92px; background:var(--accent); color:#fff; border:none; border-radius:99px; padding:13px 20px; font-weight:800; font-size:13px; font-family:inherit; align-items:center; gap:6px; box-shadow:0 10px 24px rgba(14,159,110,.35); z-index:51; cursor:pointer; }
+    .fab svg{ width:16px; height:16px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">Rent<span>ify</span></div>
+    <div class="apt-chip">Downtown Loft · 3 roommates</div>
+    <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Activity</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.3 4.6 1.9 5.3 4.8"/></svg>Roommates</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Profile</div>
+    <div class="spacer"></div>
+    <div class="side-user">
+      <div class="avatar av-alice">A</div>
+      <div><b>Alice</b><small>alice@example.com</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Downtown Loft</h1>
+        <p>Good evening, Alice — here's where things stand.</p>
+      </div>
+      <div class="top-actions">
+        <div class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="dot"></span></div>
+        <button class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Add Expense</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-label">Total Balance</div>
+        <div class="balance-amount"><span class="cur">+</span>$142.50</div>
+        <span class="trend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Up 12% vs last month</span>
+        <div class="split-row">
+          <div class="split owed"><small>You are owed</small><b>$177.50</b></div>
+          <div class="split owe"><small>You owe</small><b>$35.00</b></div>
+        </div>
+        <div class="balance-actions">
+          <button class="btn btn-primary">Settle Up</button>
+          <button class="btn btn-ghost">Add Expense</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-label">December Summary</div>
+        <div class="monthly-num">$1,845.50</div>
+        <div class="monthly-sub">Total apartment spending this month</div>
+        <div class="bar"><i class="rent"></i><i class="food"></i><i class="util"></i></div>
+        <div class="legend">
+          <span><i style="background:#0e9f6e"></i>Rent $1,500</span>
+          <span><i style="background:#3b82c4"></i>Food $165.50</span>
+          <span><i style="background:#e8913a"></i>Utilities $180</span>
+        </div>
+        <div class="monthly-stats">
+          <div class="stat"><small>Your share</small><b>$615.17</b></div>
+          <div class="stat"><small>Expenses</small><b>6 this month</b></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-head"><h2>People balances</h2><a href="#">View all</a></div>
+    <div class="row">
+      <div class="avatar av-bob">B</div>
+      <div class="info"><b>Bob</b><small>Last settled Dec 1</small></div>
+      <div class="amt"><b class="pos">+$95.00</b><small class="pos">owes you</small></div>
+    </div>
+    <div class="row">
+      <div class="avatar av-charlie">C</div>
+      <div class="info"><b>Charlie</b><small>Last settled Nov 28</small></div>
+      <div class="amt"><b class="pos">+$82.50</b><small class="pos">owes you</small></div>
+    </div>
+    <div class="row">
+      <div class="avatar av-bob">B</div>
+      <div class="info"><b>Bob</b><small>Pizza Night share</small></div>
+      <div class="amt"><b class="neg">−$35.00</b><small class="neg">you owe</small></div>
+    </div>
+
+    <div class="section-head"><h2>Recent expenses</h2><a href="#">View all</a></div>
+    <div class="row">
+      <div class="exp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></div>
+      <div class="info"><b>Monthly Rent</b><small>Alice paid · Dec 1</small></div>
+      <span class="pill">Rent</span>
+      <div class="amt"><b>$1,500.00</b></div>
+    </div>
+    <div class="row">
+      <div class="exp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg></div>
+      <div class="info"><b>Groceries</b><small>Bob paid · Dec 2</small></div>
+      <span class="pill">Food</span>
+      <div class="amt"><b>$120.50</b></div>
+    </div>
+    <div class="row">
+      <div class="exp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+      <div class="info"><b>Electricity</b><small>Alice paid · Dec 2</small></div>
+      <span class="pill">Utilities</span>
+      <div class="amt"><b>$90.00</b></div>
+    </div>
+    <div class="row">
+      <div class="exp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></div>
+      <div class="info"><b>Internet Bill</b><small>Charlie paid · Dec 3</small></div>
+      <span class="pill">Utilities</span>
+      <div class="amt"><b>$60.00</b></div>
+    </div>
+    <div class="row">
+      <div class="exp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v9l6.5 3.5"/></svg></div>
+      <div class="info"><b>Pizza Night</b><small>Alice paid · Dec 3</small></div>
+      <span class="pill">Food</span>
+      <div class="amt"><b>$45.00</b></div>
+    </div>
+  </main>
+</div>
+
+<button class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+
+<nav class="bottomnav">
+  <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</div>
+  <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Activity</div>
+  <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.3 4.6 1.9 5.3 4.8"/></svg>Roommates</div>
+  <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Profile</div>
+</nav>
+</body>
+</html>

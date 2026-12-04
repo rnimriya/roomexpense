@@ -235,6 +235,7 @@ async function createSettlementInternal(data: {
   payerId?: string;
   payeeId: string;
   amount: number;
+  note?: string;
 }) {
   await enforceRateLimit(15, 60000);
   const payerId = await requireUserId();
@@ -258,7 +259,7 @@ async function createSettlementInternal(data: {
   }
 
   await prisma.settlement.create({
-    data: { apartmentId, payerId, payeeId: data.payeeId, amount: data.amount },
+    data: { apartmentId, payerId, payeeId: data.payeeId, amount: data.amount, note: data.note?.trim().slice(0, 200) || null },
   });
 
   const payer = await prisma.user.findUnique({ where: { id: payerId }, select: { name: true } });
@@ -282,6 +283,7 @@ export async function createSettlementAction(data: {
   payerId?: string;
   payeeId: string;
   amount: number;
+  note?: string;
 }): Promise<{ ok: true } | { error: string }> {
   try {
     return await createSettlementInternal(data);

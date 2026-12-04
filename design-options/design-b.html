@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentify — Dashboard Design B</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#07090d; --ink:#f2f5f7; --muted:#8b96a3;
+    --glass:rgba(255,255,255,.045); --glass-line:rgba(255,255,255,.09);
+    --mint:#5eead4; --violet:#a78bfa; --rose:#fb7185;
+    --grad:linear-gradient(120deg,#5eead4 0%,#38bdf8 55%,#a78bfa 100%);
+    --radius:22px;
+  }
+  body{ font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--ink); position:relative; }
+  body::before{ content:""; position:fixed; inset:0; pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 85% -5%, rgba(167,139,250,.16), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(56,189,248,.12), transparent 60%),
+      radial-gradient(500px 400px at 60% 110%, rgba(94,234,212,.08), transparent 60%);
+  }
+  .layout{ display:flex; min-height:100vh; position:relative; }
+
+  .sidebar{ width:252px; padding:30px 20px; display:flex; flex-direction:column; gap:6px; position:sticky; top:0; height:100vh; border-right:1px solid rgba(255,255,255,.06); background:rgba(255,255,255,.015); backdrop-filter:blur(8px); }
+  .logo{ font-size:23px; font-weight:800; letter-spacing:-.02em; margin-bottom:4px; }
+  .logo span{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .apt-chip{ font-size:12px; color:var(--muted); font-weight:600; margin-bottom:28px; }
+  .nav-item{ display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:13px; font-size:14px; font-weight:600; color:#aeb9c4; cursor:pointer; }
+  .nav-item svg{ width:19px; height:19px; flex:none; }
+  .nav-item.active{ background:var(--glass); border:1px solid var(--glass-line); color:#fff; }
+  .sidebar .spacer{ flex:1; }
+  .side-user{ display:flex; align-items:center; gap:10px; padding:12px; border:1px solid var(--glass-line); border-radius:15px; background:var(--glass); }
+  .side-user .avatar{ width:36px; height:36px; font-size:13px; }
+  .side-user b{ font-size:13px; display:block; }
+  .side-user small{ font-size:11px; color:var(--muted); }
+
+  .avatar{ border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; color:#0a0f14; flex:none; }
+  .av-alice{ background:linear-gradient(135deg,#5eead4,#38bdf8); }
+  .av-bob{ background:linear-gradient(135deg,#fbbf24,#fb7185); }
+  .av-charlie{ background:linear-gradient(135deg,#a78bfa,#f472b6); }
+
+  .main{ flex:1; padding:32px 36px 90px; max-width:1060px; margin:0 auto; width:100%; }
+  .topbar{ display:flex; justify-content:space-between; align-items:center; margin-bottom:26px; }
+  .topbar h1{ font-size:25px; font-weight:800; letter-spacing:-.02em; }
+  .topbar p{ font-size:13px; color:var(--muted); margin-top:3px; font-weight:500; }
+  .top-actions{ display:flex; gap:10px; align-items:center; }
+  .icon-btn{ width:43px; height:43px; border-radius:13px; background:var(--glass); border:1px solid var(--glass-line); display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative; }
+  .icon-btn svg{ width:19px; height:19px; color:#dbe4ec; }
+  .dot{ position:absolute; top:9px; right:10px; width:7px; height:7px; border-radius:50%; background:var(--rose); box-shadow:0 0 8px var(--rose); }
+  .btn{ border:none; cursor:pointer; font-family:inherit; font-weight:700; border-radius:13px; font-size:14px; padding:12px 20px; display:inline-flex; align-items:center; gap:8px; }
+  .btn svg{ width:16px; height:16px; }
+  .btn-primary{ background:var(--grad); color:#08131a; }
+  .btn-glass{ background:var(--glass); border:1px solid var(--glass-line); color:var(--ink); }
+
+  .grid{ display:grid; grid-template-columns:1.5fr 1fr; gap:18px; }
+  .card{ background:var(--glass); border:1px solid var(--glass-line); border-radius:var(--radius); padding:26px; backdrop-filter:blur(10px); }
+  .card-label{ font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .balance-amount{ font-size:47px; font-weight:800; letter-spacing:-.03em; margin:12px 0 4px; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .trend{ display:inline-flex; align-items:center; gap:5px; background:rgba(94,234,212,.1); color:var(--mint); border:1px solid rgba(94,234,212,.25); font-size:11px; font-weight:800; padding:4px 11px; border-radius:99px; margin-top:10px; }
+  .trend svg{ width:13px; height:13px; }
+  .split-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+  .split{ border:1px solid var(--glass-line); border-radius:15px; padding:14px 16px; background:rgba(255,255,255,.02); }
+  .split small{ font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  .split b{ display:block; font-size:21px; margin-top:5px; letter-spacing:-.02em; }
+  .split.owe b{ color:var(--rose); } .split.owed b{ color:var(--mint); }
+  .balance-actions{ display:flex; gap:10px; margin-top:18px; }
+  .balance-actions .btn{ flex:1; justify-content:center; }
+
+  .monthly-num{ font-size:33px; font-weight:800; letter-spacing:-.03em; margin:12px 0 2px; }
+  .monthly-sub{ font-size:12px; color:var(--muted); font-weight:600; }
+  .bar{ height:9px; border-radius:99px; background:rgba(255,255,255,.08); margin:20px 0 10px; overflow:hidden; display:flex; }
+  .bar i{ display:block; height:100%; }
+  .bar .rent{ width:81%; background:var(--mint); } .bar .food{ width:9%; background:#38bdf8; } .bar .util{ width:10%; background:var(--violet); }
+  .legend{ display:flex; gap:14px; font-size:11px; color:var(--muted); font-weight:700; flex-wrap:wrap; }
+  .legend i{ width:8px; height:8px; border-radius:3px; display:inline-block; margin-right:5px; }
+  .monthly-stats{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+  .stat{ border:1px solid var(--glass-line); border-radius:13px; padding:12px 14px; background:rgba(255,255,255,.02); }
+  .stat small{ font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  .stat b{ display:block; font-size:16px; margin-top:4px; }
+
+  .section-head{ display:flex; justify-content:space-between; align-items:center; margin:28px 0 12px; }
+  .section-head h2{ font-size:15px; font-weight:800; }
+  .section-head a{ font-size:12px; font-weight:700; color:var(--mint); text-decoration:none; }
+  .row{ display:flex; align-items:center; gap:14px; background:var(--glass); border:1px solid var(--glass-line); border-radius:17px; padding:15px 18px; margin-bottom:10px; backdrop-filter:blur(8px); }
+  .row .avatar{ width:43px; height:43px; font-size:14px; }
+  .row .info{ flex:1; min-width:0; }
+  .row .info b{ font-size:14px; display:block; }
+  .row .info small{ font-size:12px; color:var(--muted); font-weight:500; }
+  .row .amt{ text-align:right; }
+  .row .amt b{ font-size:15px; letter-spacing:-.01em; }
+  .row .amt small{ display:block; font-size:11px; font-weight:700; margin-top:2px; }
+  .pos{ color:var(--mint); } .neg{ color:var(--rose); }
+  .exp-icon{ width:43px; height:43px; border-radius:13px; background:rgba(255,255,255,.05); border:1px solid var(--glass-line); display:flex; align-items:center; justify-content:center; flex:none; }
+  .exp-icon svg{ width:19px; height:19px; color:#c9d4de; }
+  .pill{ font-size:10px; font-weight:800; padding:3px 9px; border-radius:99px; background:rgba(255,255,255,.06); border:1px solid var(--glass-line); color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+
+  .bottomnav{ display:none; }
+  .fab{ display:none; }
+
+  @media (max-width: 860px){
+    .sidebar{ display:none; }
+    .main{ padding:22px 18px 110px; }
+    .grid{ grid-template-columns:1fr; }
+    .topbar h1{ font-size:21px; }
+    .top-actions .btn{ display:none; }
+    .balance-amount{ font-size:38px; }
+    .bottomnav{ display:flex; position:fixed; left:12px; right:12px; bottom:12px; background:rgba(13,17,23,.88); border:1px solid var(--glass-line); border-radius:20px; padding:8px 6px; justify-content:space-around; z-index:50; backdrop-filter:blur(14px); }
+    .bottomnav .nav-item{ flex-direction:column; gap:3px; font-size:10px; padding:6px 10px; border-radius:12px; }
+    .bottomnav .nav-item.active{ background:rgba(94,234,212,.1); color:var(--mint); border:none; }
+    .bottomnav .nav-item svg{ width:20px; height:20px; }
+    .fab{ display:flex; position:fixed; right:18px; bottom:96px; background:var(--grad); color:#08131a; border:none; border-radius:99px; padding:13px 20px; font-weight:800; font-size:13px; font-family:inherit; align-items:center; gap:6px; box-shadow:0 12px 28px rgba(56,189,248,.35); z-index:51; cursor:pointer; }
+    .fab svg{ width:16px; height:16px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">Rent<span>ify</span></div>
+    <div class="apt-chip">Downtown Loft · 3 roommates</div>
+    <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Activity</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.3 4.6 1.9 5.3 4.8"/></svg>Roommates</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Profile</div>
+    <div class="spacer"></div>
+    <div class="side-user">
+      <div class="avatar av-alice">A</div>
+      <div><b>Alice</b><small>alice@example.com</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Downtown Loft</h1>
+        <p>Good evening, Alice — here's where things stand.</p>
+      </div>
+      <div class="top-actions">
+        <div class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="dot"></span></div>
+        <button class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Add Expense</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-label">Total Balance</div>
+        <div class="balance-amount">+$142.50</div>
+        <span class="trend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Up 12% vs last month</span>
+        <div class="split-row">
+          <div class="split owed"><small>You are owed</small><b>$177.50</b></div>
+          <div class="split owe"><small>You owe</small><b>$35.00</b></div>
+        </div>
+        <div class="balance-actions">
+          <button class="btn btn-primary">Settle Up</button>
+          <button class="btn btn-glass">Add Expense</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-label">December Summary</div>
+        <div class="monthly-num">$1,845.50</div>
+        <div class="monthly-sub">Total apartment spending this month</div>
+        <div class="bar"><i class="rent"></i><i class="food"></i><i class="util"></i></div>
+        <div class="legend">
+          <span><i style="background:#5eead4"></i>Rent $1,500</span>
+          <span><i style="background:#38bdf8"></i>Food $165.50</span>
+          <span><i style="background:#a78bfa"></i>Utilities $180</span>
+        </div>
+        <div class="monthly-stats">
+          <div class="stat"><small>Your share</small><b>$615.17</b></div>
+          <div class="stat"><small>Expenses</small><b>6 this month</b></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-head"><h2>People balances</h2><a href="#">View all</a></div>
+    <div class="row">
+      <div class="avatar av-bob">B</div>
+      <div class="info"><b>Bob</b><small>Last settled Dec 1</small></div>
+      <div class="amt"><b class="pos">+$95.00</b><small class="pos">owes you</small></div>
+    </div>
+    <div class="row">
+      <div class="avatar av-charlie">C</div>
+      <div class="info"><b>Charlie</b><small>Last settled Nov 28</small></div>
+      <div class="amt"><b class="pos">+$82.50</b><small class="pos">owes you</small></div>
+    </div>
+    <div class="row">
+      <div class="avatar av-bob">B</div>
+      <div class="info"><b>Bob</b><small>Pizza Night share</small></div>
+      <div class="amt"><b class="neg">−$35.00</b><small class="neg">you owe</small></div>
+    </div>
+
+    <div class="section-head"><h2>Recent expenses</h2><a href="#">View all</a></div>
+    <div class="row">
+      <div class="exp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></div>
+      <div class="info"><b>Monthly Rent</b><small>Alice paid · Dec 1</small></div>
+      <span class="pill">Rent</span>
+      <div class="amt"><b>$1,500.00</b></div>
+    </div>
+    <div class="row">
+      <div class="exp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg></div>
+      <div class="info"><b>Groceries</b><small>Bob paid · Dec 2</small></div>
+      <span class="pill">Food</span>
+      <div class="amt"><b>$120.50</b></div>
+    </div>
+    <div class="row">
+      <div class="exp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+      <div class="info"><b>Electricity</b><small>Alice paid · Dec 2</small></div>
+      <span class="pill">Utilities</span>
+      <div class="amt"><b>$90.00</b></div>
+    </div>
+    <div class="row">
+      <div class="exp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></div>
+      <div class="info"><b>Internet Bill</b><small>Charlie paid · Dec 3</small></div>
+      <span class="pill">Utilities</span>
+      <div class="amt"><b>$60.00</b></div>
+    </div>
+    <div class="row">
+      <div class="exp-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v9l6.5 3.5"/></svg></div>
+      <div class="info"><b>Pizza Night</b><small>Alice paid · Dec 3</small></div>
+      <span class="pill">Food</span>
+      <div class="amt"><b>$45.00</b></div>
+    </div>
+  </main>
+</div>
+
+<button class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+
+<nav class="bottomnav">
+  <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</div>
+  <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Activity</div>
+  <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.6.3 4.6 1.9 5.3 4.8"/></svg>Roommates</div>
+  <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg>Profile</div>
+</nav>
+</body>
+</html>

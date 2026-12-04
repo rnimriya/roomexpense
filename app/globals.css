@@ -231,3 +231,21 @@ html[data-theme="light"] input,
 html[data-theme="light"] textarea { color: #16211b; }
 html[data-theme="light"] input::placeholder,
 html[data-theme="light"] textarea::placeholder { color: #8a9a8f; }
+
+/* ============================================================
+   v0 PATTERN (owner-passed 2026-12-04)
+   Balance hero stays a dark-green gradient card in BOTH themes
+   (as in the v0 mockup), so it uses its own class instead of
+   the remapped surface classes. Text inside uses arbitrary hex
+   classes that the light remap does not touch.
+   ============================================================ */
+.v0-hero {
+  background: linear-gradient(160deg, #1a2622 0%, #141817 70%);
+  border: 1px solid rgba(130, 208, 173, 0.18);
+  color: #eef3f1;
+}
+html[data-theme="light"] .v0-hero {
+  background: linear-gradient(160deg, #0f1716 0%, #1b2725 100%);
+  box-shadow: 0 8px 24px rgba(15, 23, 22, 0.12);
+}
+.v0-flow { background: rgba(255, 255, 255, 0.05); }

@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Rentify — Layout 3 Split</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;background:#0c0e0e;color:#fafafa;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.side{position:fixed;left:0;top:0;bottom:0;width:232px;background:#181a1b;border-right:1px solid #27272a;padding:26px 18px;display:flex;flex-direction:column;gap:6px}
+.logo{font-size:22px;font-weight:800;margin-bottom:22px}.logo b{color:#82d0ad}
+.nav a{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;color:#a1a1aa;font-weight:600;font-size:14px}
+.nav a.on{background:#1f2122;color:#fff;border:1px solid #27272a}
+.nav a:hover{color:#fff}
+.side .sp{flex:1}
+.user{display:flex;gap:10px;align-items:center;border-top:1px solid #27272a;padding-top:16px}
+.av{width:36px;height:36px;border-radius:50%;background:#27272a;border:1px solid rgba(130,208,173,.25);display:flex;align-items:center;justify-content:center;color:#82d0ad;font-weight:800;font-size:13px;flex-shrink:0}
+.main{margin-left:232px;padding:28px 32px 90px;max-width:1200px}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px;flex-wrap:wrap}
+.head h1{font-size:22px;font-weight:800}
+.head p{color:#71717a;font-size:13px;margin-top:2px}
+.btns{display:flex;gap:10px}
+.btn{padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid #27272a;background:#181a1b;color:#fafafa;cursor:pointer}
+.btn.p{background:#82d0ad;color:#09090b;border-color:#82d0ad}
+.btn.p:hover{background:#71bda0}
+.card{background:#181a1b;border:1px solid #27272a;border-radius:16px;padding:20px}
+.lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#71717a;font-weight:700}
+.big{font-size:42px;font-weight:800;color:#82d0ad;line-height:1.1;margin:8px 0}
+.sub{color:#a1a1aa;font-size:13px}
+.row2{display:flex;gap:18px;margin-top:14px}
+.mini{flex:1;background:#0c0e0e;border:1px solid #27272a;border-radius:12px;padding:12px}
+.mini .v{font-size:18px;font-weight:800;margin-top:4px}
+.grn{color:#82d0ad}.wht{color:#fafafa}
+h3{font-size:15px;font-weight:800;margin-bottom:14px}
+.cat{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;color:#d4d4d8}
+.cat b{color:#fafafa}
+.bar{height:8px;background:#27272a;border-radius:99px;overflow:hidden;display:flex;margin:10px 0 4px}
+.bar i{display:block;height:100%}
+.ppl{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #27272a}
+.ppl:last-child{border-bottom:0}
+.ppl .nm{flex:1;font-weight:700;font-size:14px}
+.ppl .nm small{display:block;color:#71717a;font-weight:500;font-size:12px}
+.ppl .amt{font-weight:800;color:#82d0ad;font-size:15px}
+.exp{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #27272a}
+.exp:last-child{border-bottom:0}
+.ic{width:40px;height:40px;border-radius:12px;background:#0c0e0e;border:1px solid #27272a;display:flex;align-items:center;justify-content:center;color:#82d0ad;flex-shrink:0}
+.exp .nm{flex:1;font-weight:700;font-size:14px}
+.exp .nm small{display:block;color:#71717a;font-weight:500;font-size:12px;margin-top:1px}
+.exp .amt{font-weight:800;font-size:15px}
+.bnav{display:none}
+.grid{display:grid;gap:16px}
+@media(max-width:768px){
+ .side{display:none}.main{margin-left:0;padding:20px 16px 110px}
+ .big{font-size:34px}
+ .bnav{display:flex;position:fixed;left:12px;right:12px;bottom:12px;background:#181a1b;border:1px solid #27272a;border-radius:16px;padding:10px;justify-content:space-around;z-index:9}
+ .bnav a{color:#a1a1aa;font-size:11px;font-weight:700;text-align:center}
+ .bnav a.on{color:#82d0ad}
+ .fab{position:fixed;right:18px;bottom:84px;background:#82d0ad;color:#09090b;font-weight:800;border-radius:99px;padding:13px 20px;border:0;font-size:14px;z-index:9}
+}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:16px;align-items:start}.stack{display:grid;gap:16px}
+@media(max-width:768px){.split{grid-template-columns:1fr}}</style></head><body>
+<aside class="side"><div class="logo"><b>Rent</b>ify</div>
+<nav class="nav"><a class="on" href="#">⌂ Home</a><a href="#">◷ Activity</a><a href="#">⚑ Roommates</a><a href="#">◉ Profile</a></nav>
+<div class="sp"></div><div class="user"><div class="av">A</div><div><div style="font-weight:700;font-size:14px">Alice</div><div style="color:#71717a;font-size:12px">alice@example.com</div></div></div></aside><main class='main'>
+<div class="head"><div><h1>Downtown Loft</h1><p>December 2026 · 3 roommates</p></div>
+<div class="btns"><button class="btn">Settle Up</button><button class="btn p">+ Add Expense</button></div></div><div class="split"><div class="stack">
+<div class="card"><div class="lbl">Total Balance</div><div class="big">+$142.50</div><div class="sub">You are owed overall</div>
+<div class="row2"><div class="mini"><div class="lbl">You are owed</div><div class="v grn">$142.50</div></div>
+<div class="mini"><div class="lbl">You owe</div><div class="v wht">$0.00</div></div></div></div>
+<div class="card"><h3>People</h3>
+<div class="ppl"><div class="av">B</div><div class="nm">Bob<small>owes you</small></div><div class="amt">$87.50</div></div>
+<div class="ppl"><div class="av">C</div><div class="nm">Charlie<small>owes you</small></div><div class="amt">$55.00</div></div></div>
+<div class="card"><h3>December Summary</h3><div class="big" style="font-size:28px;color:#fafafa">$1,845.50</div>
+<div class="bar"><i style="width:38%;background:#82d0ad"></i><i style="width:26%;background:#71bda0"></i><i style="width:20%;background:#3f3f46"></i><i style="width:16%;background:#27272a"></i></div>
+<div class="cat"><span>Rent</span><b>$700.00</b></div><div class="cat"><span>Groceries</span><b>$482.00</b></div>
+<div class="cat"><span>Utilities</span><b>$369.50</b></div><div class="cat"><span>Dining</span><b>$294.00</b></div></div></div>
+<div class="card"><h3>Recent Expenses</h3>
+<div class="exp"><div class="ic">▦</div><div class="nm">Internet Bill<small>Paid by Alice · Dec 1</small></div><div class="amt">$60.00</div></div>
+<div class="exp"><div class="ic">🛒</div><div class="nm">Groceries<small>Paid by Bob · Dec 2</small></div><div class="amt">$120.50</div></div>
+<div class="exp"><div class="ic">⚡</div><div class="nm">Electricity<small>Paid by Alice · Dec 3</small></div><div class="amt">$90.00</div></div>
+<div class="exp"><div class="ic">🍕</div><div class="nm">Pizza Night<small>Paid by Charlie · Dec 3</small></div><div class="amt">$45.00</div></div>
+<div class="exp"><div class="ic">✦</div><div class="nm">Cleaning Supplies<small>Paid by Alice · Dec 3</small></div><div class="amt">$30.00</div></div></div></div></main>
+<button class="fab">+ Add</button>
+<nav class="bnav"><a class="on" href="#">⌂<br>Home</a><a href="#">◷<br>Activity</a><a href="#">⚑<br>Roommates</a><a href="#">◉<br>Profile</a></nav></body></html>

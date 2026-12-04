@@ -3,8 +3,10 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { ArrowLeft, Check, DollarSign, CreditCard } from "lucide-react";
+import { ArrowLeft, Check, DollarSign, CreditCard, ArrowRight, Banknote, Smartphone, Copy, MessageSquare } from "lucide-react";
 import { CustomSelect } from "@/components/CustomSelect";
+import { Avatar } from "@/components/ui/avatar";
+import { SafeAvatarImage } from "@/components/SafeAvatarImage";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { getPeopleYouOweAction, createSettlementAction } from "@/app/actions";
@@ -19,6 +21,8 @@ export default function SettleUpPage() {
   const [peopleYouOwe, setPeopleYouOwe] = useState<any[]>([]);
   const [payeeId, setPayeeId] = useState<string>("");
   const [amountStr, setAmountStr] = useState<string>("");
+  const [note, setNote] = useState<string>("");
+  const [method, setMethod] = useState<string>("cash");
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [stripeOpen, setStripeOpen] = useState(false);
@@ -95,6 +99,7 @@ export default function SettleUpPage() {
         payerId: currentUserId,
         payeeId,
         amount: amountCents,
+        note: note.trim() || undefined,
       });
       if ("error" in res) {
         toast.error(res.error);
@@ -161,9 +166,30 @@ export default function SettleUpPage() {
                 />
               </div>
 
-              <div>
+              {/* Duo avatars (v0 pattern) */}
+              {selectedPayee && (
+                <div className="flex items-start justify-center gap-4 pt-1">
+                  <div className="flex flex-col items-center gap-2">
+                    <Avatar className="h-[58px] w-[58px] border-2 border-[#82d0ad]/40 overflow-hidden relative">
+                      <SafeAvatarImage src={session?.user?.image} alt="You" iconClassName="h-6 w-6 text-[#82d0ad]" />
+                    </Avatar>
+                    <span className="text-[11px] font-bold text-zinc-400">You</span>
+                  </div>
+                  <div className="h-11 w-11 mt-1.5 rounded-full bg-[#82d0ad]/10 flex items-center justify-center shrink-0">
+                    <ArrowRight className="h-5 w-5 text-[#82d0ad]" />
+                  </div>
+                  <div className="flex flex-col items-center gap-2">
+                    <Avatar className="h-[58px] w-[58px] border-2 border-zinc-800 overflow-hidden relative">
+                      <SafeAvatarImage src={selectedPayee.user?.image} alt={payeeName} iconClassName="h-6 w-6 text-[#82d0ad]" />
+                    </Avatar>
+                    <span className="text-[11px] font-bold text-zinc-400">{payeeName.split(" ")[0]}</span>
+                  </div>
+                </div>
+              )}
+
+              <div className="text-center">
                 <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-3">AMOUNT</label>
-                <div className="relative flex items-center">
+                <div className="relative flex items-center max-w-[260px] mx-auto">
                   <DollarSign className="absolute left-4 h-5 w-5 text-zinc-500" />
                   <Input
                     type="number"
@@ -172,66 +198,136 @@ export default function SettleUpPage() {
                     value={amountStr}
                     onChange={(e) => setAmountStr(e.target.value)}
                     placeholder="0.00"
-                    className="w-full h-14 bg-[#1e2021] border-zinc-900 text-lg font-bold rounded-xl pl-11 focus-visible:ring-[#82d0ad]/50 text-zinc-200"
+                    className="w-full h-14 bg-[#1e2021] border-zinc-900 text-lg font-bold rounded-xl pl-11 text-center focus-visible:ring-[#82d0ad]/50 text-zinc-200"
                   />
                 </div>
+                {selectedPayee && paymentCents > 0 && paymentCents === selectedPayee.amountOwed && (
+                  <span className="inline-flex items-center gap-1 mt-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#82d0ad]/15 text-[#82d0ad]">
+                    <Check className="h-3 w-3" /> Clears full balance
+                  </span>
+                )}
               </div>
 
-              {/* V2 Payment Integrations Launch UI */}
+              {/* Payment methods (v0 rows) */}
               {payeeId && paymentAmount > 0 && (
-                <div className="bg-[#181a1b] border border-zinc-900 p-5 rounded-[20px] space-y-4">
-                  <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Choose Payment Method</p>
-                  
-                  {/* Stripe Trigger */}
+                <div className="space-y-2.5">
+                  <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Payment method</p>
+
                   <button
                     type="button"
-                    onClick={() => setStripeOpen(true)}
-                    className="w-full h-12 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-transform text-xs cursor-pointer shadow-[0_0_20px_-5px_rgba(130,208,173,0.3)]"
+                    onClick={() => { setMethod("card"); setStripeOpen(true); }}
+                    className={`w-full flex items-center gap-3 p-3 rounded-[16px] border-[1.5px] text-left cursor-pointer transition-colors ${
+                      method === "card" ? "border-[#82d0ad] bg-[#82d0ad]/10" : "border-zinc-900 bg-[#181a1b] hover:border-zinc-700"
+                    }`}
                   >
-                    <CreditCard className="h-4.5 w-4.5" /> Pay by Card
+                    <span className="h-9 w-9 rounded-[12px] bg-[#82d0ad]/10 flex items-center justify-center shrink-0">
+                      <CreditCard className="h-4.5 w-4.5 text-[#82d0ad]" />
+                    </span>
+                    <span className="flex-1">
+                      <b className="block text-sm font-extrabold text-zinc-100">Pay by Card</b>
+                      <small className="text-[11px] text-zinc-500 font-semibold">Card payment via Stripe</small>
+                    </span>
+                    <span className={`h-5 w-5 rounded-full shrink-0 ${method === "card" ? "border-[6px] border-[#82d0ad]" : "border-2 border-zinc-700"}`} />
                   </button>
 
-                  {hasAnyHandle ? (
-                    <div className="flex flex-wrap gap-2">
-                      {venmo && (
-                        <a
-                          href={venmo}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex-1 min-w-[100px] h-11 bg-zinc-900 border border-zinc-850 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-transform text-xs text-center"
-                        >
-                          Venmo
-                        </a>
-                      )}
-                      {cashApp && (
-                        <a
-                          href={cashApp}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex-1 min-w-[100px] h-11 bg-zinc-900 border border-zinc-850 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-transform text-xs text-center"
-                        >
-                          Cash App
-                        </a>
-                      )}
-                      {upi && (
-                        <a
-                          href={upi}
-                          className="flex-1 min-w-[100px] h-11 bg-zinc-900 border border-zinc-850 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-transform text-xs text-center"
-                        >
-                          UPI
-                        </a>
-                      )}
-                      {zelle && (
-                        <button
-                          type="button"
-                          onClick={copyZelle}
-                          className="flex-1 min-w-[100px] h-11 bg-zinc-900 border border-zinc-850 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-transform text-xs text-center cursor-pointer"
-                        >
-                          Copy Zelle
-                        </button>
-                      )}
-                    </div>
-                  ) : (
+                  {venmo && (
+                    <a
+                      href={venmo}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => setMethod("venmo")}
+                      className={`w-full flex items-center gap-3 p-3 rounded-[16px] border-[1.5px] text-left transition-colors ${
+                        method === "venmo" ? "border-[#82d0ad] bg-[#82d0ad]/10" : "border-zinc-900 bg-[#181a1b] hover:border-zinc-700"
+                      }`}
+                    >
+                      <span className="h-9 w-9 rounded-[12px] bg-[#82d0ad]/10 flex items-center justify-center shrink-0">
+                        <Smartphone className="h-4.5 w-4.5 text-[#82d0ad]" />
+                      </span>
+                      <span className="flex-1">
+                        <b className="block text-sm font-extrabold text-zinc-100">Venmo</b>
+                        <small className="text-[11px] text-zinc-500 font-semibold">@{selectedPayee?.user?.venmoHandle} · instant</small>
+                      </span>
+                      <span className={`h-5 w-5 rounded-full shrink-0 ${method === "venmo" ? "border-[6px] border-[#82d0ad]" : "border-2 border-zinc-700"}`} />
+                    </a>
+                  )}
+
+                  {cashApp && (
+                    <a
+                      href={cashApp}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => setMethod("cashapp")}
+                      className={`w-full flex items-center gap-3 p-3 rounded-[16px] border-[1.5px] text-left transition-colors ${
+                        method === "cashapp" ? "border-[#82d0ad] bg-[#82d0ad]/10" : "border-zinc-900 bg-[#181a1b] hover:border-zinc-700"
+                      }`}
+                    >
+                      <span className="h-9 w-9 rounded-[12px] bg-[#82d0ad]/10 flex items-center justify-center shrink-0">
+                        <Smartphone className="h-4.5 w-4.5 text-[#82d0ad]" />
+                      </span>
+                      <span className="flex-1">
+                        <b className="block text-sm font-extrabold text-zinc-100">Cash App</b>
+                        <small className="text-[11px] text-zinc-500 font-semibold">${selectedPayee?.user?.cashAppHandle}</small>
+                      </span>
+                      <span className={`h-5 w-5 rounded-full shrink-0 ${method === "cashapp" ? "border-[6px] border-[#82d0ad]" : "border-2 border-zinc-700"}`} />
+                    </a>
+                  )}
+
+                  {upi && (
+                    <a
+                      href={upi}
+                      onClick={() => setMethod("upi")}
+                      className={`w-full flex items-center gap-3 p-3 rounded-[16px] border-[1.5px] text-left transition-colors ${
+                        method === "upi" ? "border-[#82d0ad] bg-[#82d0ad]/10" : "border-zinc-900 bg-[#181a1b] hover:border-zinc-700"
+                      }`}
+                    >
+                      <span className="h-9 w-9 rounded-[12px] bg-[#82d0ad]/10 flex items-center justify-center shrink-0">
+                        <Smartphone className="h-4.5 w-4.5 text-[#82d0ad]" />
+                      </span>
+                      <span className="flex-1">
+                        <b className="block text-sm font-extrabold text-zinc-100">UPI</b>
+                        <small className="text-[11px] text-zinc-500 font-semibold">{selectedPayee?.user?.upiId}</small>
+                      </span>
+                      <span className={`h-5 w-5 rounded-full shrink-0 ${method === "upi" ? "border-[6px] border-[#82d0ad]" : "border-2 border-zinc-700"}`} />
+                    </a>
+                  )}
+
+                  {zelle && (
+                    <button
+                      type="button"
+                      onClick={() => { setMethod("zelle"); copyZelle(); }}
+                      className={`w-full flex items-center gap-3 p-3 rounded-[16px] border-[1.5px] text-left cursor-pointer transition-colors ${
+                        method === "zelle" ? "border-[#82d0ad] bg-[#82d0ad]/10" : "border-zinc-900 bg-[#181a1b] hover:border-zinc-700"
+                      }`}
+                    >
+                      <span className="h-9 w-9 rounded-[12px] bg-[#82d0ad]/10 flex items-center justify-center shrink-0">
+                        <Copy className="h-4.5 w-4.5 text-[#82d0ad]" />
+                      </span>
+                      <span className="flex-1">
+                        <b className="block text-sm font-extrabold text-zinc-100">Zelle</b>
+                        <small className="text-[11px] text-zinc-500 font-semibold">Tap to copy details</small>
+                      </span>
+                      <span className={`h-5 w-5 rounded-full shrink-0 ${method === "zelle" ? "border-[6px] border-[#82d0ad]" : "border-2 border-zinc-700"}`} />
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setMethod("cash")}
+                    className={`w-full flex items-center gap-3 p-3 rounded-[16px] border-[1.5px] text-left cursor-pointer transition-colors ${
+                      method === "cash" ? "border-[#82d0ad] bg-[#82d0ad]/10" : "border-zinc-900 bg-[#181a1b] hover:border-zinc-700"
+                    }`}
+                  >
+                    <span className="h-9 w-9 rounded-[12px] bg-[#82d0ad]/10 flex items-center justify-center shrink-0">
+                      <Banknote className="h-4.5 w-4.5 text-[#82d0ad]" />
+                    </span>
+                    <span className="flex-1">
+                      <b className="block text-sm font-extrabold text-zinc-100">Cash</b>
+                      <small className="text-[11px] text-zinc-500 font-semibold">Record a cash payment</small>
+                    </span>
+                    <span className={`h-5 w-5 rounded-full shrink-0 ${method === "cash" ? "border-[6px] border-[#82d0ad]" : "border-2 border-zinc-700"}`} />
+                  </button>
+
+                  {!hasAnyHandle && (
                     <p className="text-[10px] text-zinc-550 text-center leading-relaxed">
                       {payeeName} has not saved a Venmo, Cash App, Zelle, or UPI handle yet — ask them to add one in Profile → Account Information.
                     </p>
@@ -241,14 +337,26 @@ export default function SettleUpPage() {
                   </p>
                 </div>
               )}
+
+              {/* Note */}
+              <div className="relative flex items-center">
+                <MessageSquare className="absolute left-4 h-4 w-4 text-zinc-500" />
+                <Input
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder="Add a note (optional)"
+                  maxLength={200}
+                  className="h-12 bg-[#181a1b] border-zinc-900 rounded-[16px] text-sm pl-11 text-zinc-200"
+                />
+              </div>
             </div>
 
-            <button 
+            <button
               type="submit"
               disabled={!payeeId || !amountStr || parseFloat(amountStr) <= 0 || loading}
-              className="w-full h-13 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-xl mt-auto shrink-0 cursor-pointer active:scale-98 disabled:opacity-50"
+              className="w-full h-12 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-[15px] mt-auto shrink-0 cursor-pointer active:scale-98 disabled:opacity-50"
             >
-              {loading ? "Recording..." : "Record Manual Cash Payment"}
+              {loading ? "Recording..." : "Record payment"}
             </button>
           </form>
         )}

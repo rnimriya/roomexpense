@@ -2,15 +2,29 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Paperclip, User, Camera, ScanLine, Loader2, X } from "lucide-react";
+import { useSession } from "next-auth/react";
+import { Check, Paperclip, Camera, ScanLine, Loader2, X, Delete, Home, ShoppingCart, Zap, Wifi, Sparkles, Utensils, Car, Clapperboard, Receipt, LayoutGrid } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { createExpenseAction, getSplitTemplatesAction, getApartmentMembersAction } from "@/app/actions";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar } from "@/components/ui/avatar";
+import { SafeAvatarImage } from "@/components/SafeAvatarImage";
 import { currencySymbol } from "@/lib/format";
-import { CustomSelect } from "@/components/CustomSelect";
 import { parseReceiptText } from "@/lib/receipt-ocr";
 import { actionErrorMessage } from "@/lib/action-error";
+
+const CATEGORY_ICONS: Record<string, typeof Receipt> = {
+  General: LayoutGrid,
+  Rent: Home,
+  Groceries: ShoppingCart,
+  Utilities: Zap,
+  Internet: Wifi,
+  Cleaning: Sparkles,
+  Food: Utensils,
+  Transport: Car,
+  Entertainment: Clapperboard,
+  Other: Receipt,
+};
 
 const CATEGORIES = ["General", "Rent", "Groceries", "Utilities", "Internet", "Cleaning", "Food", "Transport", "Entertainment", "Other"];
 
@@ -18,6 +32,8 @@ type Member = { userId: string; isAdmin: boolean; user: { id: string; name: stri
 
 export default function AddExpensePage() {
   const router = useRouter();
+  const { data: session } = useSession();
+  const currentUserId = (session?.user as { id?: string })?.id;
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [amountString, setAmountString] = useState("0");
   const [description, setDescription] = useState("");
@@ -214,6 +230,8 @@ export default function AddExpensePage() {
     }
   };
 
+  const equalShare = members.length > 0 ? amountCents / members.length : 0;
+
   return (
     <div className="flex flex-col h-screen bg-[#0c0e0e] text-zinc-550 relative overflow-hidden select-none">
       <div className="flex items-center justify-between p-6 bg-[#0c0e0e] z-40 shrink-0">
@@ -224,34 +242,41 @@ export default function AddExpensePage() {
             if (step > 1) setStep((s) => (s - 1) as 1 | 2 | 3);
             else router.push("/dashboard");
           }}
-          className="p-2 -m-1 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors cursor-pointer"
+          className="h-10 w-10 rounded-[14px] bg-[#181a1b] border border-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
         >
-          <X className="h-6 w-6" />
+          <X className="h-5 w-5" />
         </button>
         <span className="font-extrabold text-white text-base tracking-wide">
-          {step === 1 ? "Add Expense" : `Step ${step} of 3`}
+          {step === 1 ? "New expense" : `Step ${step} of 3`}
         </span>
-        <span className="w-9" />
+        <span className="w-10" />
       </div>
 
       {step === 1 && (
         <div className="flex flex-col flex-1 pb-safe px-6 justify-between">
-          <div className="flex-1 flex flex-col items-center justify-center space-y-6">
+          <div className="flex-1 flex flex-col items-center justify-center space-y-5">
             <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-[10px]">ENTER AMOUNT</p>
-            <div className="flex items-baseline justify-center text-[#82d0ad] relative">
-              <span className="text-3xl font-normal mr-1.5 select-none opacity-80">{symbol}</span>
-              <span className="text-5xl font-black tracking-tight leading-none">{formattedAmount}</span>
+            <div className="flex items-baseline justify-center relative">
+              <span className="text-3xl font-bold mr-1.5 select-none text-zinc-500">{symbol}</span>
+              <span className="text-5xl font-black tracking-tight leading-none text-zinc-50">{formattedAmount}</span>
             </div>
+            <button
+              type="button"
+              onClick={() => setStep(2)}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400 px-3.5 py-2 rounded-full bg-[#181a1b] border border-zinc-900 cursor-pointer"
+            >
+              {description.trim() ? `${category} · ${description.trim()}` : category}
+            </button>
           </div>
 
-          <div className="pb-8 space-y-6">
-            <div className="grid grid-cols-3 gap-y-4 gap-x-8 max-w-xs mx-auto">
+          <div className="pb-8 space-y-5">
+            <div className="grid grid-cols-3 gap-1.5 max-w-sm mx-auto">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                 <button
                   key={num}
                   type="button"
                   onClick={() => handleKeypadClick(num.toString())}
-                  className="h-14 hover:bg-zinc-900/40 text-2xl font-extrabold text-zinc-100 transition-colors active:scale-90 flex items-center justify-center rounded-full cursor-pointer"
+                  className="h-12 bg-[#1e2021] text-xl font-bold text-zinc-100 transition-all active:scale-95 flex items-center justify-center rounded-[14px] cursor-pointer"
                 >
                   {num}
                 </button>
@@ -259,23 +284,24 @@ export default function AddExpensePage() {
               <button
                 type="button"
                 onClick={() => handleKeypadClick(".")}
-                className="h-14 text-2xl font-extrabold text-zinc-450 flex items-center justify-center active:scale-90 rounded-full cursor-pointer"
+                className="h-12 bg-[#1e2021] text-xl font-bold text-zinc-450 flex items-center justify-center active:scale-95 rounded-[14px] cursor-pointer"
               >
                 .
               </button>
               <button
                 type="button"
                 onClick={() => handleKeypadClick("0")}
-                className="h-14 hover:bg-zinc-900/40 text-2xl font-extrabold text-zinc-100 transition-colors active:scale-90 flex items-center justify-center rounded-full cursor-pointer"
+                className="h-12 bg-[#1e2021] text-xl font-bold text-zinc-100 transition-all active:scale-95 flex items-center justify-center rounded-[14px] cursor-pointer"
               >
                 0
               </button>
               <button
                 type="button"
+                aria-label="Backspace"
                 onClick={() => handleKeypadClick("BACKSPACE")}
-                className="h-14 text-[11px] font-black text-zinc-400 uppercase tracking-widest flex items-center justify-center active:scale-90 rounded-full cursor-pointer"
+                className="h-12 bg-[#1e2021] text-zinc-400 flex items-center justify-center active:scale-95 rounded-[14px] cursor-pointer"
               >
-                backspace
+                <Delete className="h-5 w-5" />
               </button>
             </div>
 
@@ -283,7 +309,7 @@ export default function AddExpensePage() {
               type="button"
               onClick={() => setStep(2)}
               disabled={amountCents === 0}
-              className="w-full h-13 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-xl cursor-pointer active:scale-98 disabled:opacity-50"
+              className="w-full h-12 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-[15px] cursor-pointer active:scale-98 disabled:opacity-50"
             >
               Continue
             </button>
@@ -307,12 +333,28 @@ export default function AddExpensePage() {
 
             <div className="w-full">
               <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Category</label>
-              <CustomSelect
-                value={category}
-                onChange={setCategory}
-                ariaLabel="Expense category"
-                options={CATEGORIES.map((c) => ({ value: c, label: c }))}
-              />
+              <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="radiogroup" aria-label="Expense category">
+                {CATEGORIES.map((c) => {
+                  const CatIcon = CATEGORY_ICONS[c] ?? Receipt;
+                  const active = category === c;
+                  return (
+                    <button
+                      key={c}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => setCategory(c)}
+                      className={`flex-none inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
+                        active
+                          ? "bg-[#82d0ad] text-zinc-950 border-[#82d0ad]"
+                          : "bg-[#181a1b] text-zinc-200 border-zinc-900 hover:border-zinc-700"
+                      }`}
+                    >
+                      <CatIcon className="h-3.5 w-3.5" /> {c}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="w-full">
@@ -395,88 +437,110 @@ export default function AddExpensePage() {
 
       {step === 3 && (
         <div className="flex flex-col flex-1 px-6 pb-8 overflow-y-auto text-left justify-between">
-          <div className="flex-1 mt-6 space-y-6">
+          <div className="flex-1 mt-6 space-y-5">
             <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-[10px] text-center">HOW TO SPLIT?</p>
 
-            <div className="space-y-3">
-              {[
-                { id: "EQUAL", label: "Equally", desc: "Split the cost evenly among everyone." },
-                { id: "EXACT", label: "Exact Amounts", desc: "Specify exactly who owes what." },
-                { id: "PERCENTAGE", label: "Percentages", desc: "Split by percentage." },
-              ].map((type) => (
-                <button
-                  key={type.id}
-                  type="button"
-                  onClick={() => {
-                    setSplitType(type.id as "EQUAL" | "EXACT" | "PERCENTAGE");
-                    setSelectedTemplateId("");
-                  }}
-                  className={`w-full p-4 rounded-xl border cursor-pointer transition-all text-left ${
-                    splitType === type.id && !selectedTemplateId
-                      ? "border-[#82d0ad] bg-[#82d0ad]/5"
-                      : "border-zinc-900 bg-[#181a1b] hover:border-zinc-800"
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className={`font-bold text-sm ${splitType === type.id && !selectedTemplateId ? "text-[#82d0ad]" : "text-zinc-100"}`}>
-                        {type.label}
-                      </h3>
-                      <p className="text-[10px] text-zinc-550 mt-0.5">{type.desc}</p>
-                    </div>
-                    {splitType === type.id && !selectedTemplateId && <Check className="h-4 w-4 text-[#82d0ad]" />}
-                  </div>
-                </button>
-              ))}
+            {/* Paid by row */}
+            <div className="bg-[#181a1b] border border-zinc-900 rounded-[22px] px-3.5 py-3 flex items-center gap-2.5">
+              <Avatar className="h-7 w-7 border border-zinc-800 overflow-hidden relative shrink-0">
+                <SafeAvatarImage src={members.find((m) => m.userId === currentUserId)?.user.image} alt="You" />
+              </Avatar>
+              <span className="text-xs font-semibold text-zinc-300">Paid by <b className="text-zinc-100">You</b></span>
+              <span className="ml-auto text-[11px] font-semibold text-zinc-500">
+                {expenseDate ? new Date(expenseDate + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+              </span>
             </div>
 
-            {splitType === "EXACT" && !selectedTemplateId && (
-              <div className="bg-[#181a1b] border border-zinc-900 rounded-xl p-4 space-y-3">
-                <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">
-                  Amount each person owes (total {symbol}{formattedAmount})
-                </p>
-                {members.map((m) => (
-                  <div key={m.userId} className="flex items-center gap-3">
-                    <span className="flex-1 text-xs font-semibold text-zinc-300">{m.user.name || m.user.email}</span>
-                    <Input
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={exactInputs[m.userId] || ""}
-                      onChange={(e) => setExactInputs((prev) => ({ ...prev, [m.userId]: e.target.value }))}
-                      placeholder="0.00"
-                      className="w-28 h-10 bg-[#1e2021] border-zinc-900 rounded-lg text-sm text-zinc-200"
-                    />
-                  </div>
-                ))}
-                <p className={`text-[10px] font-bold ${exactTotal === amountCents ? "text-[#82d0ad]" : "text-orange-400"}`}>
-                  Entered: {symbol}{(exactTotal / 100).toFixed(2)} / {symbol}{formattedAmount}
-                </p>
-              </div>
-            )}
+            {/* Split tabs (v0 seg control) */}
+            <div className="grid grid-cols-3 gap-1 p-1 rounded-[16px] bg-[#1e2021]" role="tablist" aria-label="Split type">
+              {[
+                { id: "EQUAL", label: "Equally" },
+                { id: "EXACT", label: "Exact" },
+                { id: "PERCENTAGE", label: "Percent" },
+              ].map((type) => {
+                const active = splitType === type.id && !selectedTemplateId;
+                return (
+                  <button
+                    key={type.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setSplitType(type.id as "EQUAL" | "EXACT" | "PERCENTAGE");
+                      setSelectedTemplateId("");
+                    }}
+                    className={`h-9 rounded-[12px] text-xs font-extrabold cursor-pointer transition-colors ${
+                      active ? "bg-[#181a1b] text-zinc-50 shadow" : "text-zinc-500 hover:text-zinc-300"
+                    }`}
+                  >
+                    {type.label}
+                  </button>
+                );
+              })}
+            </div>
 
-            {splitType === "PERCENTAGE" && !selectedTemplateId && (
-              <div className="bg-[#181a1b] border border-zinc-900 rounded-xl p-4 space-y-3">
-                <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-widest">Percentage each person owes</p>
-                {members.map((m) => (
-                  <div key={m.userId} className="flex items-center gap-3">
-                    <span className="flex-1 text-xs font-semibold text-zinc-300">{m.user.name || m.user.email}</span>
-                    <Input
-                      type="number"
-                      min="0"
-                      max="100"
-                      step="0.01"
-                      value={percentInputs[m.userId] || ""}
-                      onChange={(e) => setPercentInputs((prev) => ({ ...prev, [m.userId]: e.target.value }))}
-                      placeholder="0"
-                      className="w-28 h-10 bg-[#1e2021] border-zinc-900 rounded-lg text-sm text-zinc-200"
-                    />
-                    <span className="text-xs text-zinc-500">%</span>
-                  </div>
-                ))}
-                <p className={`text-[10px] font-bold ${Math.abs(percentTotal - 100) < 0.01 ? "text-[#82d0ad]" : "text-orange-400"}`}>
-                  Entered: {percentTotal.toFixed(2)}% / 100%
-                </p>
+            {/* Per-person rows */}
+            {!selectedTemplateId && (
+              <div className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-1.5">
+                {members.map((m, idx) => {
+                  const isMe = m.userId === currentUserId;
+                  return (
+                    <div key={m.userId} className={`flex items-center gap-2.5 px-3 py-2.5 ${idx > 0 ? "border-t border-zinc-900" : ""}`}>
+                      <Avatar className="h-[30px] w-[30px] border border-zinc-800 overflow-hidden relative shrink-0">
+                        <SafeAvatarImage src={m.user.image} alt={m.user.name || "Roommate"} />
+                      </Avatar>
+                      <span className="flex-1 text-xs font-bold text-zinc-200 truncate">{isMe ? "You" : (m.user.name || m.user.email)}</span>
+                      {splitType === "EQUAL" && (
+                        <>
+                          <span className="text-xs font-extrabold text-zinc-200 px-2.5 py-1.5 rounded-[10px] bg-[#1e2021] min-w-[72px] text-right">
+                            {symbol}{(equalShare / 100).toFixed(2)}
+                          </span>
+                          <span className="h-5 w-5 rounded-[7px] bg-[#82d0ad] text-zinc-950 flex items-center justify-center shrink-0">
+                            <Check className="h-3 w-3 stroke-[3]" />
+                          </span>
+                        </>
+                      )}
+                      {splitType === "EXACT" && (
+                        <Input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={exactInputs[m.userId] || ""}
+                          onChange={(e) => setExactInputs((prev) => ({ ...prev, [m.userId]: e.target.value }))}
+                          placeholder="0.00"
+                          aria-label={`Amount for ${m.user.name || "roommate"}`}
+                          className="w-24 h-9 bg-[#1e2021] border-zinc-900 rounded-[10px] text-xs font-bold text-zinc-200 text-right"
+                        />
+                      )}
+                      {splitType === "PERCENTAGE" && (
+                        <>
+                          <Input
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                            value={percentInputs[m.userId] || ""}
+                            onChange={(e) => setPercentInputs((prev) => ({ ...prev, [m.userId]: e.target.value }))}
+                            placeholder="0"
+                            aria-label={`Percent for ${m.user.name || "roommate"}`}
+                            className="w-20 h-9 bg-[#1e2021] border-zinc-900 rounded-[10px] text-xs font-bold text-zinc-200 text-right"
+                          />
+                          <span className="text-xs text-zinc-500 font-bold">%</span>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+                {splitType === "EXACT" && (
+                  <p className={`text-[10px] font-bold px-3 py-2 ${exactTotal === amountCents ? "text-[#82d0ad]" : "text-orange-400"}`}>
+                    Entered: {symbol}{(exactTotal / 100).toFixed(2)} / {symbol}{formattedAmount}
+                  </p>
+                )}
+                {splitType === "PERCENTAGE" && (
+                  <p className={`text-[10px] font-bold px-3 py-2 ${Math.abs(percentTotal - 100) < 0.01 ? "text-[#82d0ad]" : "text-orange-400"}`}>
+                    Entered: {percentTotal.toFixed(2)}% / 100%
+                  </p>
+                )}
               </div>
             )}
 
@@ -518,9 +582,9 @@ export default function AddExpensePage() {
             type="button"
             onClick={handleSubmit}
             disabled={loading}
-            className="w-full h-13 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-xl mt-6 shrink-0 cursor-pointer active:scale-98 disabled:opacity-50"
+            className="w-full h-12 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-black rounded-[15px] mt-6 shrink-0 cursor-pointer active:scale-98 disabled:opacity-50"
           >
-            {loading ? "Adding..." : "Add Expense"}
+            {loading ? "Saving..." : "Save expense"}
           </button>
         </div>
       )}

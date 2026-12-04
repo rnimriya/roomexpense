@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rentify — Light Theme Mockup (FinFlow pattern)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F9F9;
+    --card:#FFFFFF;
+    --border:#E5E7EB;
+    --forest:#0E3B1F;
+    --forest-soft:#14532D;
+    --lime:#D7E94A;
+    --ink:#10281A;
+    --grey:#6B7280;
+    --peach:#FCE8D5;
+    --mint:#DFF5E3;
+    --lav:#E8E4F8;
+    --pink:#FDE8E8;
+    --shadow:0 6px 24px rgba(16,40,26,.06), 0 1px 4px rgba(16,40,26,.04);
+    --radius:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Manrope',system-ui,sans-serif;}
+  body{background:var(--bg);color:var(--ink);}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  /* ---------- Layout ---------- */
+  .app{display:flex;min-height:100vh;}
+  .sidebar{
+    width:248px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);
+    padding:26px 18px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;
+  }
+  .main{flex:1;padding:28px 32px 40px;max-width:1180px;margin:0 auto;width:100%;}
+  .bottomnav{display:none;}
+
+  /* ---------- Brand ---------- */
+  .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 22px;}
+  .brand .logo-pill{background:var(--forest);border-radius:14px;padding:8px 12px;display:flex;align-items:center;}
+  .brand img{height:26px;display:block;}
+  .brand .tag{font-size:11px;font-weight:700;color:var(--grey);letter-spacing:.04em;}
+
+  /* ---------- Sidebar nav ---------- */
+  .nav-item{
+    display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:999px;
+    font-size:15px;font-weight:600;color:var(--grey);transition:.15s;
+  }
+  .nav-item .ic{font-size:18px;width:22px;text-align:center;}
+  .nav-item:hover{background:#EEF3F0;color:var(--ink);}
+  .nav-item.active{background:var(--forest);color:#fff;}
+  .nav-item.active .dot{background:var(--lime);}
+  .nav-item .dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:transparent;}
+  .side-foot{margin-top:auto;}
+  .upgrade{
+    background:var(--forest);border-radius:var(--radius);padding:18px;color:#fff;
+  }
+  .upgrade h4{font-size:15px;font-weight:800;margin-bottom:5px;}
+  .upgrade p{font-size:12.5px;color:#C9D8CE;line-height:1.45;margin-bottom:12px;}
+  .upgrade button{
+    background:var(--lime);color:var(--forest);font-weight:800;font-size:13px;
+    padding:9px 16px;border-radius:999px;
+  }
+
+  /* ---------- Header ---------- */
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .greet h1{font-size:26px;font-weight:800;letter-spacing:-.02em;}
+  .greet p{font-size:13.5px;color:var(--grey);font-weight:500;margin-top:2px;}
+  .search{
+    margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);
+    border:1px solid var(--border);border-radius:999px;padding:10px 18px;width:270px;
+    color:var(--grey);font-size:14px;font-weight:500;box-shadow:var(--shadow);
+  }
+  .icon-btn{
+    width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:var(--shadow);position:relative;
+  }
+  .icon-btn .bdot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--lime);border:2px solid #fff;}
+  .avatar{
+    width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--forest);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;border:1px solid var(--border);
+  }
+
+  /* ---------- Cards ---------- */
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);}
+  .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-bottom:20px;}
+
+  /* Balance card */
+  .balance{
+    background:linear-gradient(135deg,var(--forest) 0%,var(--forest-soft) 100%);
+    border-radius:var(--radius);padding:26px 28px;color:#fff;position:relative;overflow:hidden;
+    box-shadow:0 14px 34px rgba(14,59,31,.25);
+  }
+  .balance::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:210px;height:210px;border-radius:50%;
+    background:rgba(215,233,74,.16);
+  }
+  .balance .lbl{font-size:13px;font-weight:600;color:#BFD6C6;letter-spacing:.02em;}
+  .balance .amt{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px;}
+  .balance .sub{font-size:13.5px;color:#C9D8CE;font-weight:500;}
+  .balance .chip{
+    display:inline-flex;align-items:center;gap:6px;background:rgba(215,233,74,.18);color:var(--lime);
+    font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;margin-top:14px;
+  }
+  .balance .row{display:flex;gap:10px;margin-top:20px;position:relative;z-index:1;}
+  .btn-lime{background:var(--lime);color:var(--forest);font-weight:800;font-size:14px;padding:12px 22px;border-radius:999px;}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px;padding:12px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.25);}
+
+  /* Roommate balances */
+  .rm-card{padding:22px 24px;}
+  .rm-card h3{font-size:16px;font-weight:800;margin-bottom:16px;}
+  .rm{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #F1F4F2;}
+  .rm:last-child{border-bottom:none;}
+  .rm .av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--forest);}
+  .rm .nm{font-weight:700;font-size:14.5px;}
+  .rm .st{font-size:12.5px;color:var(--grey);font-weight:500;}
+  .rm .val{margin-left:auto;text-align:right;}
+  .rm .val b{font-size:15px;font-weight:800;color:var(--forest);}
+  .rm .val span{display:block;font-size:11.5px;color:var(--grey);font-weight:600;}
+
+  /* Monthly summary (full width) */
+  .summary{padding:24px 28px;margin-bottom:20px;}
+  .summary .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+  .summary h3{font-size:17px;font-weight:800;}
+  .summary .month{
+    font-size:12.5px;font-weight:700;color:var(--forest);background:var(--mint);
+    padding:6px 14px;border-radius:999px;
+  }
+  .sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .sum-item{background:#F8FAF8;border:1px solid #EEF2EE;border-radius:16px;padding:16px;}
+  .sum-item .l{font-size:12px;font-weight:700;color:var(--grey);letter-spacing:.03em;text-transform:uppercase;}
+  .sum-item .v{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:5px;}
+  .sum-item .d{font-size:12px;font-weight:600;color:var(--grey);margin-top:3px;}
+  .bar{height:8px;background:#E8EDE9;border-radius:99px;margin-top:18px;overflow:hidden;}
+  .bar i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--forest),#2E7D4F);border-radius:99px;}
+  .bar-lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--grey);margin-top:8px;}
+
+  /* Quick actions */
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;}
+  .action{
+    padding:20px 14px;text-align:center;border-radius:var(--radius);background:var(--card);
+    border:1px solid var(--border);box-shadow:var(--shadow);transition:.15s;
+  }
+  .action:hover{transform:translateY(-2px);}
+  .action .chip{
+    width:52px;height:52px;border-radius:18px;margin:0 auto 10px;display:flex;
+    align-items:center;justify-content:center;font-size:23px;
+  }
+  .action .t{font-size:14px;font-weight:800;}
+  .action .s{font-size:11.5px;color:var(--grey);font-weight:600;margin-top:2px;}
+
+  /* Expenses list */
+  .exp-card{padding:22px 24px;}
+  .exp-card .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+  .exp-card h3{font-size:17px;font-weight:800;}
+  .exp-card .see{font-size:13px;font-weight:700;color:var(--forest);background:var(--mint);padding:7px 15px;border-radius:999px;}
+  .date-lbl{font-size:12px;font-weight:800;color:var(--grey);letter-spacing:.05em;text-transform:uppercase;margin:16px 0 6px;}
+  .exp{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:16px;}
+  .exp:hover{background:#F8FAF8;}
+  .exp .chip{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+  .exp .nm{font-weight:700;font-size:15px;}
+  .exp .meta{font-size:12.5px;color:var(--grey);font-weight:500;margin-top:1px;}
+  .exp .amt{margin-left:auto;text-align:right;}
+  .exp .amt b{font-size:15.5px;font-weight:800;}
+  .exp .amt span{display:block;font-size:11.5px;font-weight:700;margin-top:1px;}
+  .owed{color:#2E7D4F;} .owe{color:#C2410C;} .neutral{color:var(--grey);}
+
+  /* Footer note */
+  .note{
+    margin-top:26px;padding:18px 22px;border-radius:var(--radius);background:#FFFDF2;
+    border:1px dashed #D8C96A;font-size:13px;line-height:1.6;color:#5B5518;
+  }
+  .note b{color:var(--forest);}
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:900px){
+    .sidebar{display:none;}
+    .main{padding:20px 16px 110px;}
+    .topbar{flex-wrap:nowrap;}
+    .search{display:none;}
+    .avatar{display:none;}
+    .greet{flex:1;min-width:0;}
+    .grid{grid-template-columns:1fr;}
+    .sum-grid{grid-template-columns:repeat(2,1fr);}
+    .actions{grid-template-columns:repeat(4,1fr);gap:10px;}
+    .action{padding:14px 6px;}
+    .action .chip{width:44px;height:44px;font-size:19px;border-radius:14px;}
+    .action .t{font-size:12px;}
+    .action .s{display:none;}
+    .balance .amt{font-size:36px;}
+    .greet h1{font-size:22px;}
+    .mobile-brand{display:flex !important;}
+    .bottomnav{
+      display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);
+      border-top:1px solid var(--border);padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+      justify-content:space-around;align-items:center;z-index:50;
+      box-shadow:0 -6px 24px rgba(16,40,26,.07);
+    }
+    .bn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--grey);padding:4px 8px;border-radius:14px;}
+    .bn .ic{font-size:20px;}
+    .bn.active{color:var(--forest);}
+    .bn.active .ic{background:var(--mint);border-radius:10px;padding:2px 10px;}
+    .bn-add{
+      width:54px;height:54px;border-radius:50%;background:var(--forest);color:#fff;font-size:26px;
+      display:flex;align-items:center;justify-content:center;margin-top:-26px;
+      box-shadow:0 10px 22px rgba(14,59,31,.35);border:4px solid var(--bg);
+    }
+  }
+  .mobile-brand{display:none;align-items:center;gap:8px;}
+  .mobile-brand .logo-pill{background:var(--forest);border-radius:12px;padding:6px 10px;display:flex;}
+  .mobile-brand img{height:22px;display:block;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== Sidebar (desktop) ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-pill"><img src="logo.webp" alt="Rentify"></div>
+      <div class="tag">LIGHT THEME<br>MOCKUP</div>
+    </div>
+    <a class="nav-item active" href="#"><span class="ic">⌂</span> Home <span class="dot"></span></a>
+    <a class="nav-item" href="#"><span class="ic">↕</span> Activity</a>
+    <a class="nav-item" href="#"><span class="ic">＋</span> Add Expense</a>
+    <a class="nav-item" href="#"><span class="ic">◉</span> Roommates</a>
+    <a class="nav-item" href="#"><span class="ic">▦</span> Monthly Report</a>
+    <a class="nav-item" href="#"><span class="ic">⚙</span> Settings</a>
+    <div class="side-foot">
+      <div class="upgrade">
+        <h4>Rentify Household</h4>
+        <p>One flat price for the whole home — $4.99/month, everyone included.</p>
+        <button>Upgrade</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <main class="main">
+    <div class="topbar">
+      <div class="mobile-brand"><div class="logo-pill"><img src="logo.webp" alt="Rentify"></div></div>
+      <div class="greet">
+        <h1>Hello, Alice 👋</h1>
+        <p>Downtown Loft · 3 roommates</p>
+      </div>
+      <div class="search">⌕&nbsp; Search expenses…</div>
+      <button class="icon-btn" aria-label="Notifications">🔔<span class="bdot"></span></button>
+      <div class="avatar">A</div>
+    </div>
+
+    <div class="grid">
+      <!-- Balance -->
+      <section class="balance">
+        <div class="lbl">You are owed in total</div>
+        <div class="amt">$4,858.36</div>
+        <div class="sub">Across 2 roommates · updated just now</div>
+        <span class="chip">● All balances settled up to date</span>
+        <div class="row">
+          <button class="btn-lime">Settle Up</button>
+          <button class="btn-ghost">Send Reminder</button>
+        </div>
+      </section>
+
+      <!-- Roommate balances -->
+      <section class="card rm-card">
+        <h3>Roommate Balances</h3>
+        <div class="rm">
+          <div class="av" style="background:var(--peach)">B</div>
+          <div><div class="nm">Bob</div><div class="st">Owes you</div></div>
+          <div class="val"><b>$3,122.81</b><span>Tap to settle</span></div>
+        </div>
+        <div class="rm">
+          <div class="av" style="background:var(--lav)">C</div>
+          <div><div class="nm">Charlie</div><div class="st">Owes you</div></div>
+          <div class="val"><b>$1,735.55</b><span>Tap to settle</span></div>
+        </div>
+        <div class="rm">
+          <div class="av" style="background:var(--mint)">A</div>
+          <div><div class="nm">Alice (You)</div><div class="st">All clear on your side</div></div>
+          <div class="val"><b>—</b><span>Admin</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Monthly summary — full width -->
+    <section class="card summary">
+      <div class="head">
+        <h3>Monthly Summary</h3>
+        <span class="month">December 2026</span>
+      </div>
+      <div class="sum-grid">
+        <div class="sum-item"><div class="l">Total Spent</div><div class="v">$2,345.50</div><div class="d">6 expenses</div></div>
+        <div class="sum-item"><div class="l">You Paid</div><div class="v">$1,545.00</div><div class="d">Rent + Internet + Pizza</div></div>
+        <div class="sum-item"><div class="l">Your Share</div><div class="v">$1,017.83</div><div class="d">Equal split basis</div></div>
+        <div class="sum-item"><div class="l">Settled</div><div class="v">$15.00</div><div class="d">1 payment received</div></div>
+      </div>
+      <div class="bar"><i></i></div>
+      <div class="bar-lbl"><span>Household budget used</span><span>64% of $3,650</span></div>
+    </section>
+
+    <!-- Quick actions -->
+    <div class="actions">
+      <button class="action"><div class="chip" style="background:var(--mint)">＋</div><div class="t">Add Expense</div><div class="s">Split a bill</div></button>
+      <button class="action"><div class="chip" style="background:var(--peach)">⇄</div><div class="t">Settle Up</div><div class="s">Record payment</div></button>
+      <button class="action"><div class="chip" style="background:var(--lav)">✉</div><div class="t">Invite</div><div class="s">Add roommate</div></button>
+      <button class="action"><div class="chip" style="background:var(--pink)">◉</div><div class="t">Roommates</div><div class="s">3 members</div></button>
+    </div>
+
+    <!-- Recent expenses -->
+    <section class="card exp-card">
+      <div class="head">
+        <h3>Recent Expenses</h3>
+        <button class="see">See all</button>
+      </div>
+
+      <div class="date-lbl">This Month</div>
+      <div class="exp">
+        <div class="chip" style="background:var(--mint)">🏠</div>
+        <div><div class="nm">Monthly Rent (Auto)</div><div class="meta">You paid · Split 40/40/20</div></div>
+        <div class="amt"><b>$1,500.00</b><span class="owed">You get back $900.00</span></div>
+      </div>
+      <div class="exp">
+        <div class="chip" style="background:var(--lav)">🌐</div>
+        <div><div class="nm">Internet Bill</div><div class="meta">You paid · Split equally</div></div>
+        <div class="amt"><b>$60.00</b><span class="owed">You get back $40.00</span></div>
+      </div>
+      <div class="exp">
+        <div class="chip" style="background:var(--peach)">🛒</div>
+        <div><div class="nm">Groceries</div><div class="meta">Bob paid · Split equally</div></div>
+        <div class="amt"><b>$120.50</b><span class="owe">You owe $40.17</span></div>
+      </div>
+
+      <div class="date-lbl">Earlier</div>
+      <div class="exp">
+        <div class="chip" style="background:var(--pink)">💡</div>
+        <div><div class="nm">Electricity</div><div class="meta">Charlie paid · Split equally</div></div>
+        <div class="amt"><b>$90.00</b><span class="owe">You owe $30.00</span></div>
+      </div>
+      <div class="exp">
+        <div class="chip" style="background:var(--peach)">🍕</div>
+        <div><div class="nm">Pizza Night</div><div class="meta">You paid · Custom split</div></div>
+        <div class="amt"><b>$45.00</b><span class="owed">You get back $45.00</span></div>
+      </div>
+      <div class="exp">
+        <div class="chip" style="background:var(--mint)">🧹</div>
+        <div><div class="nm">Cleaning Supplies</div><div class="meta">Bob paid · Split 2 ways</div></div>
+        <div class="amt"><b>$30.00</b><span class="owe">You owe $15.00</span></div>
+      </div>
+    </section>
+
+    <div class="note">
+      <b>Mockup note (Rakesh ke liye):</b> Ye light theme FinFlow pattern par hai — primary color <b>deep forest green (#0E3B1F)</b> aur accent <b>lime (#D7E94A)</b> hai, page background tumhara diya hua <b>#F6F9F9</b> hai. Rentify ka purana mint green (#82d0ad) is light theme me use nahi hua — dark theme me wo waisa hi rahega. Logo ka "ify" safed hai, isliye light theme me logo forest-green pill par dikhaya hai; final build me logo ka dark-text version banana padega. Ye sirf design mockup hai — live app me kuch change nahi hua.
+    </div>
+  </main>
+</div>
+
+<!-- ===== Bottom nav (mobile) ===== -->
+<nav class="bottomnav">
+  <a class="bn active" href="#"><span class="ic">⌂</span>Home</a>
+  <a class="bn" href="#"><span class="ic">↕</span>Activity</a>
+  <button class="bn-add" aria-label="Add expense">＋</button>
+  <a class="bn" href="#"><span class="ic">◉</span>Roommates</a>
+  <a class="bn" href="#"><span class="ic">☺</span>Profile</a>
+</nav>
+</body>
+</html>
