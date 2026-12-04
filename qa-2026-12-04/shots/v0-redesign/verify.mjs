@@ -12,18 +12,12 @@ async function loginPage(email, width, height, theme) {
   await page.goto(BASE + "/login", { waitUntil: "networkidle", timeout: 60000 });
   await page.fill('input[type="email"]', email);
   await page.fill('input[type="password"]', "password");
-  await page.click('button[type="submit"]');
+  await page.evaluate(() => { const el = document.querySelector(".overflow-y-auto"); if (el) el.scrollTop = el.scrollHeight; });
+  await page.waitForTimeout(600);
+  await page.click('button[type="submit"]', { position: { x: 40, y: 20 } });
   await page.waitForURL("**/dashboard", { timeout: 90000 }).catch(() => {});
   await page.waitForTimeout(3000);
   return { ctx, page };
-}
-
-// Desktop dashboard shots (retry)
-for (const theme of ["dark", "light"]) {
-  const { ctx, page } = await loginPage("alice@example.com", 1440, 900, theme);
-  await page.screenshot({ path: OUT + `dashboard-${theme}-desktop.png` });
-  console.log(`desktop ${theme} url=` + page.url());
-  await ctx.close();
 }
 
 // Functional: Bob settles $0.01 with a note
@@ -38,7 +32,9 @@ for (const theme of ["dark", "light"]) {
   await page.waitForTimeout(600);
   await page.fill('input[type="number"]', "0.01");
   await page.fill('input[placeholder="Add a note (optional)"]', "v0 redesign QA note");
-  await page.click('button[type="submit"]');
+  await page.evaluate(() => { const el = document.querySelector(".overflow-y-auto"); if (el) el.scrollTop = el.scrollHeight; });
+  await page.waitForTimeout(600);
+  await page.click('button[type="submit"]', { position: { x: 40, y: 20 } });
   await page.waitForTimeout(3500);
   console.log("settle-with-note url=" + page.url());
   await ctx.close();
