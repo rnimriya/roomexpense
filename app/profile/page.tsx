@@ -5,7 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { effectivePlan } from "@/lib/plans";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Shield, Bell, HelpCircle, ChevronRight, User, Home, ShoppingCart, BarChart3, Upload } from "lucide-react";
+import { Shield, Bell, HelpCircle, ChevronRight, User, Home, ShoppingCart, BarChart3, Upload, Palette } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import Link from "next/link";
 import { ProfileDataActions } from "@/components/ProfileDataActions";
 import { SafeAvatarImage } from "@/components/SafeAvatarImage";
@@ -84,6 +85,20 @@ export default async function ProfilePage() {
             </h3>
 
             <div className="space-y-3">
+              {/* Theme */}
+              <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between">
+                <div className="flex items-center gap-3.5">
+                  <div className="h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center">
+                    <Palette className="h-4.5 w-4.5 text-zinc-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Theme</h4>
+                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">Dark or light appearance</p>
+                  </div>
+                </div>
+                <ThemeToggle />
+              </div>
+
               {/* Profile details */}
               <Link href="/profile/account" className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between hover:bg-[#1f2122] transition-colors cursor-pointer block">
                 <div className="flex items-center gap-3.5">

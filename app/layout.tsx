@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/sonner";
+import { ThemeToaster } from "@/components/ThemeToaster";
 import { Providers } from "@/components/Providers";
 import { AppLayoutWrapper } from "@/components/AppLayoutWrapper";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
@@ -71,13 +71,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} dark h-full`}>
+    <html lang="en" className={`${manrope.variable} dark h-full`} data-theme="dark" suppressHydrationWarning>
+      <head>
+        {/* Apply saved theme before first paint (dark is the default) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('rentify-theme');if(t==='light'){document.documentElement.dataset.theme='light';document.documentElement.classList.remove('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="font-sans min-h-full bg-black text-white">
         <Providers>
           <AppLayoutWrapper>
             {children}
           </AppLayoutWrapper>
-          <Toaster theme="dark" />
+          <ThemeToaster />
           <ServiceWorkerRegister />
         </Providers>
       </body>
