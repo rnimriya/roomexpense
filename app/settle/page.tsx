@@ -149,7 +149,7 @@ export default function SettleUpPage() {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col h-full space-y-6">
+          <form onSubmit={handleSubmit} className="flex flex-col min-h-full space-y-6">
             <div className="space-y-6 flex-1">
               <div>
                 <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-3">WHO DID YOU PAY?</label>
