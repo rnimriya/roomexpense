@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Paperclip, User, Camera, ScanLine, Loader2 } from "lucide-react";
+import { Check, Paperclip, User, Camera, ScanLine, Loader2, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { createExpenseAction, getSplitTemplatesAction, getApartmentMembersAction } from "@/app/actions";
@@ -211,13 +211,14 @@ export default function AddExpensePage() {
       <div className="flex items-center justify-between p-6 bg-[#0c0e0e] z-40 shrink-0">
         <button
           type="button"
+          aria-label="Close"
           onClick={() => {
             if (step > 1) setStep((s) => (s - 1) as 1 | 2 | 3);
             else router.push("/dashboard");
           }}
-          className="text-xs font-bold text-zinc-400 hover:text-white uppercase tracking-wider cursor-pointer"
+          className="p-2 -m-1 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors cursor-pointer"
         >
-          close
+          <X className="h-6 w-6" />
         </button>
         <span className="font-extrabold text-white text-base tracking-wide">
           {step === 1 ? "Add Expense" : `Step ${step} of 3`}
@@ -233,7 +234,7 @@ export default function AddExpensePage() {
             <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-[10px]">ENTER AMOUNT</p>
             <div className="flex items-baseline justify-center text-[#82d0ad] relative">
               <span className="text-3xl font-normal mr-1.5 select-none opacity-80">{symbol}</span>
-              <span className="text-5xl font-normal tracking-tight leading-none">{formattedAmount}</span>
+              <span className="text-5xl font-black tracking-tight leading-none">{formattedAmount}</span>
             </div>
           </div>
 
