@@ -6,7 +6,7 @@ Severity: P0 critical (data loss/security breach) · P1 high (core broken / acco
 ## P1
 | ID | Module | Bug | Root cause | Fix | Retest |
 |---|---|---|---|---|---|
-| BUG-01 | Auth / register | Phantom-account claim: anyone registering with an admin-added roommate's email set the password and took over the account (membership + balances), no email-ownership proof | registerAction set password directly for isPhantom users | Claim now emails a set-password link (hashed token, reset flow clears isPhantom); fails closed when mail unconfigured | Code + tsc/build PASS; live retest post-deploy (expect fail-closed message until RESEND key set) |
+| BUG-01 | Auth / register | Phantom-account claim: anyone registering with an admin-added roommate's email set the password and took over the account (membership + balances), no email-ownership proof | registerAction set password directly for isPhantom users | Claim now emails a set-password link (hashed token, reset flow clears isPhantom); fails closed when mail unconfigured | **LIVE PASS (2026-12-04)** — phantom `audit-phantom-20261204@example.com` created in demo apt a1; attacker register attempt returned fail-closed error; attacker-password login rejected. Test phantom remains in a1 for owner cleanup |
 
 ## P2
 | ID | Module | Bug | Status |
@@ -26,7 +26,7 @@ Severity: P0 critical (data loss/security breach) · P1 high (core broken / acco
 ## P3 — fixed in this audit
 | ID | Bug | Fix |
 |---|---|---|
-| BUG-13 | Deleted/nonexistent expense detail = soft-404 (redirect) | Real 404 via notFound(); non-members get same 404 |
+| BUG-13 | Deleted/nonexistent expense detail = soft-404 (redirect) | notFound() — live-verified: "Page Not Found" content + noindex meta, no data leak (HTTP status stays 200 because the segment streams behind loading.tsx — framework behavior; acceptable for an auth-gated page) |
 | BUG-14 | /profile/* missing from edge proxy matcher | Added to matcher |
 | BUG-15 | Permissions-Policy header missing | Added in next.config.ts |
 | BUG-16 | No og:image anywhere (text-only social shares) | Generated 1200×630 og-image.png + metadata |

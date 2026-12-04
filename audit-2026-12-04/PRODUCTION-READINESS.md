@@ -10,7 +10,7 @@ The app is stable, secure at the code level, mathematically exact, and fast enou
 | Clean production build | ✅ `next build` exit 0, tsc exit 0 |
 | Automated tests | ✅ unit 11/11, math 43/43 |
 | Env vars (names only) | DATABASE_URL, DIRECT_URL, NEXTAUTH_SECRET, NEXTAUTH_URL, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET, NEXT_PUBLIC_PAYPAL_CLIENT_ID, PAYPAL_ENV, PAYPAL_WEBHOOK_ID, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET (+ RESEND_API_KEY, MAIL_FROM, STRIPE_* used in code) — set in Vercel Production; values never printed in this audit |
-| DB migrations | Build runs `prisma db push` (DIRECT_URL); this deploy adds ExpenseParticipant @@unique — verify build log |
+| DB migrations | Build runs `prisma db push` (DIRECT_URL). **Deploy incident:** the @@unique addition (BUG-03) blocked the first deploy (build never went live — suspected db push failure on existing duplicate participant rows). Reverted; second deploy live-verified. Dedupe + re-add @@unique is a pre-launch TODO |
 | Auth callbacks | NextAuth on current domain; Google callback URI must be added when OAuth keys are set (owner step) |
 | HTTPS / headers | ✅ HSTS, CSP, X-Frame DENY, nosniff, Referrer-Policy, Permissions-Policy (new) |
 | Error logging/monitoring | ⚠️ No external monitoring (Sentry etc.) — Vercel function logs only. Acceptable at this stage; add before scale |

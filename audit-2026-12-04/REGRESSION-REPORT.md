@@ -26,5 +26,12 @@ Run after all audit fixes, before the single deploy. Plus post-deploy live verif
 - Expense detail — notFound() replaces redirect for missing/deleted/non-member; valid expense path unchanged; dialogs gained a conditional warning (only when settlements exist).
 - Theme/spacing/design — no layout, color-token, font, or spacing changes except the dark secondary-text brighten (documented in UI-UX-REPORT) and dvh units (same visual size, safer on mobile chrome).
 
-## Post-deploy live verification
-Filled in after the deploy (demo login, key pages 200, headers, export filter, phantom-claim fail-closed message, expense 404). See PRODUCTION-READINESS.md for the final checklist status.
+## Post-deploy live verification (2026-12-04, commit 49baf7c)
+Note: first deploy attempt (dafdbc8, with ExpenseParticipant @@unique) never went live — suspected `prisma db push` failure on existing duplicate rows. Schema change reverted (BUG-03 blocked, documented); second push went live in ~90s.
+- Demo login alice@example.com → 302 + session ✓
+- /dashboard /activity /roommates /settle /profile /rent /reports /grocery → all 200 ✓
+- Deleted + nonexistent expense → "Page Not Found" + noindex, no data leak (HTTP 200 via streaming boundary — see BUG-13) ✓
+- Export: 20 live expenses, **0 deleted audit expenses present** (filter works) ✓
+- Headers: Permissions-Policy (new) + HSTS/X-Frame/nosniff/Referrer/CSP all present ✓
+- og:image meta + /og-image.png 200 ✓ · /profile logged-out → 307 /login?callbackUrl=/profile (edge gate) ✓
+- **BUG-01 live retest PASS:** phantom created in demo apt; attacker claim → fail-closed error; attacker-password login rejected ✓
