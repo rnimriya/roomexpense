@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { Download, FileSpreadsheet, Trash2 } from "lucide-react";
+import { Download, FileSpreadsheet, LogOut, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteAccountAction } from "@/app/actions";
 import { actionErrorMessage } from "@/lib/action-error";
@@ -44,6 +44,14 @@ export function ProfileDataActions() {
           <FileSpreadsheet className="h-4 w-4 text-[#82d0ad]" /> My expenses (CSV)
         </a>
       </div>
+
+      <button
+        type="button"
+        onClick={() => signOut({ callbackUrl: "/login" })}
+        className="w-full h-11 bg-zinc-900 border border-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1.5 text-xs cursor-pointer"
+      >
+        <LogOut className="h-4 w-4 text-[#82d0ad]" /> Sign out
+      </button>
 
       {!confirming ? (
         <button
