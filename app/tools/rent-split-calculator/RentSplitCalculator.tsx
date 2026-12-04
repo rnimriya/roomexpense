@@ -46,8 +46,8 @@ export function RentSplitCalculator() {
   return (
     <section className="bg-[#181a1b] border border-zinc-900 rounded-[24px] p-6 space-y-5 text-left">
       <div>
-        <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">Total monthly rent ($)</label>
-        <Input
+        <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2" htmlFor="total-monthly-rent">Total monthly rent ($)</label>
+        <Input id="total-monthly-rent"
           type="number"
           step="0.01"
           min="0"

@@ -221,10 +221,10 @@ export function AccountForm({
       </div>
 
       <div>
-        <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Full Name</label>
+        <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="full-name">Full Name</label>
         <div className="relative flex items-center">
           <User className="absolute left-4 h-4.5 w-4.5 text-zinc-550" />
-          <Input
+          <Input id="full-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -234,10 +234,10 @@ export function AccountForm({
       </div>
 
       <div>
-        <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Phone (optional)</label>
+        <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="phone-optional">Phone (optional)</label>
         <div className="relative flex items-center">
           <Phone className="absolute left-4 h-4.5 w-4.5 text-zinc-550" />
-          <Input
+          <Input id="phone-optional"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 ..."
@@ -247,10 +247,10 @@ export function AccountForm({
       </div>
 
       <div>
-        <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Email Address</label>
+        <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="email-address">Email Address</label>
         <div className="relative flex items-center">
           <Mail className="absolute left-4 h-4.5 w-4.5 text-zinc-550" />
-          <Input
+          <Input id="email-address"
             value={email}
             disabled
             className="h-13 bg-[#181a1b] border-zinc-900 rounded-xl text-zinc-400 pl-11 select-none opacity-80"

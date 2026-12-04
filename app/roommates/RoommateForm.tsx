@@ -59,8 +59,8 @@ export function RoommateForm({ apartmentId: _apartmentId, memberCount: _memberCo
     <>
       <form onSubmit={handleSubmit} className="space-y-4 text-left">
         <div>
-          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">Name</label>
-          <Input
+          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2" htmlFor="name">Name</label>
+          <Input id="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Sarah"
@@ -69,8 +69,8 @@ export function RoommateForm({ apartmentId: _apartmentId, memberCount: _memberCo
           />
         </div>
         <div>
-          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">Email</label>
-          <Input
+          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2" htmlFor="email">Email</label>
+          <Input id="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -82,9 +82,9 @@ export function RoommateForm({ apartmentId: _apartmentId, memberCount: _memberCo
 
         {/* Profile Photo - New Feature */}
         <div>
-          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">Profile Photo URL (Optional)</label>
+          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2" htmlFor="profile-photo-url-optional">Profile Photo URL (Optional)</label>
           <div className="flex gap-2.5">
-            <Input
+            <Input id="profile-photo-url-optional"
               type="url"
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}

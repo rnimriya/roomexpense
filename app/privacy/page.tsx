@@ -18,7 +18,7 @@ export default function PrivacyPage() {
     description: "How Rentify collects, uses, and protects your data.",
   };
   return (
-    <main className="min-h-full bg-[#0c0e0e] text-zinc-50">
+    <div className="min-h-full bg-[#0c0e0e] text-zinc-50">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="max-w-[640px] mx-auto px-3 sm:px-6 py-10 space-y-6 text-left">
         <Link href="/login" className="inline-block">
@@ -119,6 +119,6 @@ export default function PrivacyPage() {
           <Link href="/login" className="hover:text-zinc-300">Sign in</Link>
         </footer>
       </div>
-    </main>
+    </div>
   );
 }

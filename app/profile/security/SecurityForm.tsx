@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Lock, Eye, EyeOff } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -19,12 +19,13 @@ function PasswordField({
   minLength?: number;
 }) {
   const [show, setShow] = useState(false);
+  const fieldId = useId();
   return (
     <div>
-      <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">{label}</label>
+      <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor={fieldId}>{label}</label>
       <div className="relative flex items-center">
         <Lock className="absolute left-4 h-4.5 w-4.5 text-zinc-500" />
-        <Input
+        <Input id={fieldId}
           type={show ? "text" : "password"}
           value={value}
           onChange={(e) => onChange(e.target.value)}

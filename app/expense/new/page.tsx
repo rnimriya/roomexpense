@@ -233,7 +233,7 @@ export default function AddExpensePage() {
   const equalShare = members.length > 0 ? amountCents / members.length : 0;
 
   return (
-    <div className="flex flex-col h-screen bg-[#0c0e0e] text-zinc-550 relative overflow-hidden select-none">
+    <div className="flex flex-col h-dvh bg-[#0c0e0e] text-zinc-550 relative overflow-hidden select-none">
       <div className="flex items-center justify-between px-3 py-6 sm:p-6 bg-[#0c0e0e] z-40 shrink-0">
         <button
           type="button"
@@ -357,8 +357,8 @@ export default function AddExpensePage() {
             </div>
 
             <div className="w-full">
-              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Bill date (optional)</label>
-              <input
+              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="bill-date-optional">Bill date (optional)</label>
+              <input id="bill-date-optional"
                 type="date"
                 value={expenseDate}
                 onChange={(e) => setExpenseDate(e.target.value)}

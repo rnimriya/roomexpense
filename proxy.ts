@@ -48,5 +48,6 @@ export const config = {
     "/reports/:path*",
     "/import/:path*",
     "/billing/:path*",
+    "/profile/:path*",
   ],
 };

@@ -1,0 +1,1939 @@
+{
+  "pages": [
+    {
+      "name": "dashboard",
+      "url": "/dashboard",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 1,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "label": "Notifications",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Manage",
+          "w": 44,
+          "h": 15
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Nudge",
+          "w": 88,
+          "h": 30
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Nudge",
+          "w": 88,
+          "h": 30
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Nudge",
+          "w": 88,
+          "h": 30
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Nudge",
+          "w": 88,
+          "h": 30
+        },
+        {
+          "tag": "A",
+          "label": "See all",
+          "w": 36,
+          "h": 15
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 11,
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+        "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+        "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+      ]
+    },
+    {
+      "name": "activity",
+      "url": "/activity",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 8,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "label": "Export CSV",
+          "w": 133,
+          "h": 30
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Notifications",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "All",
+          "w": 44,
+          "h": 32
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Expenses",
+          "w": 88,
+          "h": 32
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Payments",
+          "w": 91,
+          "h": 32
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Comments",
+          "w": 97,
+          "h": 32
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 10,
+      "consoleErrors": []
+    },
+    {
+      "name": "roommates",
+      "url": "/roommates",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 2,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 16,
+          "h": 16
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Invite codeinvite-t…",
+          "w": 330,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Returned",
+          "w": 89,
+          "h": 32
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Delete deposit",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 32,
+          "h": 32
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "smallTargetCount": 25,
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+        "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+        "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID",
+        "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+      ]
+    },
+    {
+      "name": "settle",
+      "url": "/settle",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 5,
+      "consoleErrors": []
+    },
+    {
+      "name": "expense-new",
+      "url": "/expense/new",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "label": "Close",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "General",
+          "w": 77,
+          "h": 34
+        }
+      ],
+      "smallTargetCount": 2,
+      "consoleErrors": []
+    },
+    {
+      "name": "profile",
+      "url": "/profile",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 2,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 16,
+          "h": 16
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Dark",
+          "w": 74,
+          "h": 29
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Light",
+          "w": 78,
+          "h": 29
+        },
+        {
+          "tag": "A",
+          "label": "Privacy Policy",
+          "w": 62,
+          "h": 11
+        },
+        {
+          "tag": "A",
+          "label": "Terms",
+          "w": 27,
+          "h": 11
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 9,
+      "consoleErrors": []
+    },
+    {
+      "name": "profile-account",
+      "url": "/profile/account",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 1,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Remove",
+          "w": 92,
+          "h": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Show password",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Show password",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Show password",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 9,
+      "consoleErrors": []
+    },
+    {
+      "name": "profile-help",
+      "url": "/profile/help",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 5,
+      "consoleErrors": []
+    },
+    {
+      "name": "profile-notifications",
+      "url": "/profile/notifications",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 5,
+      "consoleErrors": []
+    },
+    {
+      "name": "profile-security",
+      "url": "/profile/security",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Show password",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Show password",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Show password",
+          "w": 30,
+          "h": 30
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 8,
+      "consoleErrors": []
+    },
+    {
+      "name": "apartment-new",
+      "url": "/apartment/new",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 40,
+          "h": 40
+        }
+      ],
+      "smallTargetCount": 1,
+      "consoleErrors": []
+    },
+    {
+      "name": "grocery",
+      "url": "/grocery",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 5,
+      "consoleErrors": []
+    },
+    {
+      "name": "rent",
+      "url": "/rent",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 5,
+      "consoleErrors": []
+    },
+    {
+      "name": "reports",
+      "url": "/reports",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "← Prev",
+          "w": 67,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Next →",
+          "w": 69,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 7,
+      "consoleErrors": []
+    },
+    {
+      "name": "import",
+      "url": "/import",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 5,
+      "consoleErrors": []
+    },
+    {
+      "name": "billing-success",
+      "url": "/billing/success",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "consoleErrors": []
+    },
+    {
+      "name": "expense-detail",
+      "url": "/expense/cmx8nbx2f000007jsv1hxnrtt",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "w": 36,
+          "h": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Send comment",
+          "w": 42,
+          "h": 42
+        },
+        {
+          "tag": "A",
+          "label": "Home",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Activity",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Roommates",
+          "w": 64,
+          "h": 38
+        },
+        {
+          "tag": "A",
+          "label": "Profile",
+          "w": 64,
+          "h": 38
+        }
+      ],
+      "smallTargetCount": 8,
+      "consoleErrors": []
+    },
+    {
+      "name": "login",
+      "url": "/login",
+      "theme": "dark",
+      "width": 390,
+      "title": "Sign in — Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 1,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "Forgot?",
+          "w": 40,
+          "h": 15
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Show password",
+          "w": 26,
+          "h": 26
+        },
+        {
+          "tag": "A",
+          "label": "Don't have an account? Sign up",
+          "w": 225,
+          "h": 13
+        },
+        {
+          "tag": "A",
+          "label": "Rent Split Calculator",
+          "w": 104,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "label": "Bill Split Calculator",
+          "w": 96,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "label": "Splitwise Alternative",
+          "w": 103,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "label": "Privacy",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "label": "Terms",
+          "w": 29,
+          "h": 16
+        }
+      ],
+      "smallTargetCount": 8,
+      "consoleErrors": []
+    },
+    {
+      "name": "register",
+      "url": "/register",
+      "theme": "dark",
+      "width": 390,
+      "title": "Create account — Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 1,
+      "smallTargets": [
+        {
+          "tag": "BUTTON",
+          "label": "Show password",
+          "w": 26,
+          "h": 26
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Show password",
+          "w": 26,
+          "h": 26
+        },
+        {
+          "tag": "A",
+          "label": "Already have an account? Sign ",
+          "w": 185,
+          "h": 13
+        }
+      ],
+      "smallTargetCount": 3,
+      "consoleErrors": []
+    },
+    {
+      "name": "forgot-password",
+      "url": "/forgot-password",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "Back to sign in",
+          "w": 82,
+          "h": 13
+        }
+      ],
+      "smallTargetCount": 1,
+      "consoleErrors": []
+    },
+    {
+      "name": "reset-password",
+      "url": "/reset-password",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "Back to sign in",
+          "w": 82,
+          "h": 13
+        }
+      ],
+      "smallTargetCount": 1,
+      "consoleErrors": []
+    },
+    {
+      "name": "invite",
+      "url": "/login",
+      "theme": "dark",
+      "width": 390,
+      "title": "Sign in — Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 1,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "Forgot?",
+          "w": 40,
+          "h": 15
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Show password",
+          "w": 26,
+          "h": 26
+        },
+        {
+          "tag": "A",
+          "label": "Don't have an account? Sign up",
+          "w": 225,
+          "h": 13
+        },
+        {
+          "tag": "A",
+          "label": "Rent Split Calculator",
+          "w": 104,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "label": "Bill Split Calculator",
+          "w": 96,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "label": "Splitwise Alternative",
+          "w": 103,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "label": "Privacy",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "tag": "A",
+          "label": "Terms",
+          "w": 29,
+          "h": 16
+        }
+      ],
+      "smallTargetCount": 8,
+      "consoleErrors": []
+    },
+    {
+      "name": "privacy",
+      "url": "/privacy",
+      "theme": "dark",
+      "width": 390,
+      "title": "Privacy Policy | Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 1,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 100,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "hello@rentify.app",
+          "w": 118,
+          "h": 18
+        },
+        {
+          "tag": "A",
+          "label": "Terms",
+          "w": 32,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Rent Split Calculator",
+          "w": 115,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Bill Split Calculator",
+          "w": 106,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Splitwise Alternative",
+          "w": 112,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Sign in",
+          "w": 38,
+          "h": 17
+        }
+      ],
+      "smallTargetCount": 7,
+      "consoleErrors": []
+    },
+    {
+      "name": "terms",
+      "url": "/terms",
+      "theme": "dark",
+      "width": 390,
+      "title": "Terms of Service | Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 1,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 100,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Privacy Policy",
+          "w": 91,
+          "h": 18
+        },
+        {
+          "tag": "A",
+          "label": "hello@rentify.app",
+          "w": 118,
+          "h": 18
+        },
+        {
+          "tag": "A",
+          "label": "Privacy",
+          "w": 41,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Rent Split Calculator",
+          "w": 115,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Bill Split Calculator",
+          "w": 106,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Splitwise Alternative",
+          "w": 112,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Sign in",
+          "w": 38,
+          "h": 17
+        }
+      ],
+      "smallTargetCount": 8,
+      "consoleErrors": []
+    },
+    {
+      "name": "splitwise-alternative",
+      "url": "/splitwise-alternative",
+      "theme": "dark",
+      "width": 390,
+      "title": "Splitwise Alternative with Unlimited Free Expenses | Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 1,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 100,
+          "h": 36
+        },
+        {
+          "tag": "A",
+          "label": "Rent Split Calculator",
+          "w": 115,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Bill Split Calculator",
+          "w": 106,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Privacy",
+          "w": 41,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Terms",
+          "w": 32,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Sign in",
+          "w": 38,
+          "h": 17
+        }
+      ],
+      "smallTargetCount": 6,
+      "consoleErrors": []
+    },
+    {
+      "name": "tool-rent-split",
+      "url": "/tools/rent-split-calculator",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rent Split Calculator — Split Rent by Room Size, Income, or Equal | Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 1,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 100,
+          "h": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Equal",
+          "w": 153,
+          "h": 42
+        },
+        {
+          "tag": "BUTTON",
+          "label": "By room size",
+          "w": 153,
+          "h": 42
+        },
+        {
+          "tag": "BUTTON",
+          "label": "By income",
+          "w": 153,
+          "h": 42
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Prorated",
+          "w": 153,
+          "h": 42
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Add roommate",
+          "w": 135,
+          "h": 40
+        },
+        {
+          "tag": "A",
+          "label": "Rentify",
+          "w": 53,
+          "h": 18
+        },
+        {
+          "tag": "A",
+          "label": "Bill Split Calculator",
+          "w": 106,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Splitwise Alternative",
+          "w": 112,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Privacy",
+          "w": 41,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Terms",
+          "w": 32,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Sign in",
+          "w": 38,
+          "h": 17
+        }
+      ],
+      "smallTargetCount": 12,
+      "consoleErrors": []
+    },
+    {
+      "name": "tool-bill-split",
+      "url": "/tools/bill-split-calculator",
+      "theme": "dark",
+      "width": 390,
+      "title": "Bill Split Calculator — Split Any Bill with Roommates or Friends | Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 1,
+      "smallTargets": [
+        {
+          "tag": "A",
+          "label": "",
+          "w": 100,
+          "h": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Split equally",
+          "w": 153,
+          "h": 42
+        },
+        {
+          "tag": "BUTTON",
+          "label": "By items ordered",
+          "w": 153,
+          "h": 42
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Add person",
+          "w": 114,
+          "h": 40
+        },
+        {
+          "tag": "A",
+          "label": "Rentify",
+          "w": 53,
+          "h": 18
+        },
+        {
+          "tag": "A",
+          "label": "Rent Split Calculator",
+          "w": 115,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Splitwise Alternative",
+          "w": 112,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Privacy",
+          "w": 41,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Terms",
+          "w": 32,
+          "h": 17
+        },
+        {
+          "tag": "A",
+          "label": "Sign in",
+          "w": 38,
+          "h": 17
+        }
+      ],
+      "smallTargetCount": 10,
+      "consoleErrors": []
+    },
+    {
+      "name": "not-found",
+      "url": "/this-page-does-not-exist-xyz",
+      "theme": "dark",
+      "width": 390,
+      "title": "Rentify",
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "brokenImgs": [],
+      "imgCount": 0,
+      "smallTargets": [],
+      "smallTargetCount": 0,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ]
+    }
+  ],
+  "responsive": [
+    {
+      "name": "dashboard",
+      "width": 320,
+      "hScroll": false,
+      "docW": 320,
+      "winW": 320,
+      "navInfo": {
+        "w": 296,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 360,
+      "hScroll": false,
+      "docW": 360,
+      "winW": 360,
+      "navInfo": {
+        "w": 336,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 375,
+      "hScroll": false,
+      "docW": 375,
+      "winW": 375,
+      "navInfo": {
+        "w": 351,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 390,
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "navInfo": {
+        "w": 366,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 414,
+      "hScroll": false,
+      "docW": 414,
+      "winW": 414,
+      "navInfo": {
+        "w": 390,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 430,
+      "hScroll": false,
+      "docW": 430,
+      "winW": 430,
+      "navInfo": {
+        "w": 406,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 768,
+      "hScroll": false,
+      "docW": 768,
+      "winW": 768,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 820,
+      "hScroll": false,
+      "docW": 820,
+      "winW": 820,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 1024,
+      "hScroll": false,
+      "docW": 1024,
+      "winW": 1024,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 1280,
+      "hScroll": false,
+      "docW": 1280,
+      "winW": 1280,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 1366,
+      "hScroll": false,
+      "docW": 1366,
+      "winW": 1366,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 1440,
+      "hScroll": false,
+      "docW": 1440,
+      "winW": 1440,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "dashboard",
+      "width": 1920,
+      "hScroll": false,
+      "docW": 1920,
+      "winW": 1920,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "activity",
+      "width": 320,
+      "hScroll": false,
+      "docW": 320,
+      "winW": 320,
+      "navInfo": {
+        "w": 296,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "expense-new",
+      "width": 320,
+      "hScroll": false,
+      "docW": 320,
+      "winW": 320,
+      "navInfo": null
+    },
+    {
+      "name": "profile",
+      "width": 320,
+      "hScroll": false,
+      "docW": 320,
+      "winW": 320,
+      "navInfo": {
+        "w": 296,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "activity",
+      "width": 768,
+      "hScroll": false,
+      "docW": 768,
+      "winW": 768,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "expense-new",
+      "width": 768,
+      "hScroll": false,
+      "docW": 768,
+      "winW": 768,
+      "navInfo": null
+    },
+    {
+      "name": "profile",
+      "width": 768,
+      "hScroll": false,
+      "docW": 768,
+      "winW": 768,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "activity",
+      "width": 1920,
+      "hScroll": false,
+      "docW": 1920,
+      "winW": 1920,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "expense-new",
+      "width": 1920,
+      "hScroll": false,
+      "docW": 1920,
+      "winW": 1920,
+      "navInfo": null
+    },
+    {
+      "name": "profile",
+      "width": 1920,
+      "hScroll": false,
+      "docW": 1920,
+      "winW": 1920,
+      "navInfo": {
+        "w": 456,
+        "h": 74,
+        "bottomGap": 12
+      }
+    },
+    {
+      "name": "login",
+      "width": 320,
+      "hScroll": false,
+      "docW": 320,
+      "winW": 320,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 360,
+      "hScroll": false,
+      "docW": 360,
+      "winW": 360,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 375,
+      "hScroll": false,
+      "docW": 375,
+      "winW": 375,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 390,
+      "hScroll": false,
+      "docW": 390,
+      "winW": 390,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 414,
+      "hScroll": false,
+      "docW": 414,
+      "winW": 414,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 430,
+      "hScroll": false,
+      "docW": 430,
+      "winW": 430,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 768,
+      "hScroll": false,
+      "docW": 768,
+      "winW": 768,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 820,
+      "hScroll": false,
+      "docW": 820,
+      "winW": 820,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 1024,
+      "hScroll": false,
+      "docW": 1024,
+      "winW": 1024,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 1280,
+      "hScroll": false,
+      "docW": 1280,
+      "winW": 1280,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 1366,
+      "hScroll": false,
+      "docW": 1366,
+      "winW": 1366,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 1440,
+      "hScroll": false,
+      "docW": 1440,
+      "winW": 1440,
+      "navInfo": null
+    },
+    {
+      "name": "login",
+      "width": 1920,
+      "hScroll": false,
+      "docW": 1920,
+      "winW": 1920,
+      "navInfo": null
+    }
+  ],
+  "axe": [
+    {
+      "name": "dashboard-dark-390",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 17,
+          "sample": [
+            ".py-6 > div:nth-child(1) > .font-semibold",
+            ".p-3\\.5.text-left.rounded-\\[22px\\]:nth-child(1) > .tracking-\\[0\\.12em\\].uppercase.text-\\[9px\\]"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "sample": [
+            ".text-zinc-100.mt-1.text-\\[9px\\]",
+            ".w-16.text-center[href$=\"activity\"] > .text-zinc-550.mt-1.text-\\[9px\\]"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "login-dark-390",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 9,
+          "sample": [
+            "form > div:nth-child(1) > label",
+            ".justify-between.mb-2.items-center > label"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tool-rent-dark-390",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 7,
+          "sample": [
+            "label",
+            ".border-t > .text-\\[9px\\].uppercase.tracking-\\[0\\.2em\\]"
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "nodes": 1,
+          "sample": [
+            "#base-ui-_R_8l5fiv5tdb_"
+          ]
+        },
+        {
+          "id": "landmark-main-is-top-level",
+          "impact": "moderate",
+          "help": "Main landmark should not be contained in another landmark",
+          "nodes": 1,
+          "sample": [
+            ".text-zinc-50"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-main",
+          "impact": "moderate",
+          "help": "Document should not have more than one main landmark",
+          "nodes": 1,
+          "sample": [
+            ".max-w-\\[480px\\] > main"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 1,
+          "sample": [
+            ".max-w-\\[480px\\] > main"
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

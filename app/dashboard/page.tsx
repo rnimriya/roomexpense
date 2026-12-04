@@ -46,7 +46,13 @@ export default async function DashboardPage() {
     await lazyTriggerMonthlySummaryEmail().catch(() => undefined);
   });
 
-  const [members, expenses, balancesResult] = await Promise.all([
+  // Month window for summary/MoM (audit F-1: the take:100 recent list
+  // silently truncated Monthly Summary for busy apartments).
+  const now = new Date();
+  const startCurrent = new Date(now.getFullYear(), now.getMonth(), 1);
+  const startPrev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+
+  const [members, expenses, monthExpenses, balancesResult] = await Promise.all([
     prisma.apartmentMember.findMany({
       where: { apartmentId: apartment.id },
       include: { user: { select: { id: true, name: true, email: true, image: true } } },
@@ -60,6 +66,26 @@ export default async function DashboardPage() {
       },
       orderBy: { createdAt: "desc" },
       take: 100,
+    }),
+    // Full current+previous month window (effective date = expenseDate
+    // ?? createdAt) so summary numbers never truncate at 100 rows.
+    prisma.expense.findMany({
+      where: {
+        apartmentId: apartment.id,
+        isDeleted: false,
+        isRecurring: false,
+        OR: [
+          { expenseDate: { gte: startPrev } },
+          { expenseDate: null, createdAt: { gte: startPrev } },
+        ],
+      },
+      select: {
+        totalAmount: true,
+        category: true,
+        expenseDate: true,
+        createdAt: true,
+        participants: { select: { userId: true, amountPaid: true, amountOwed: true } },
+      },
     }),
     getApartmentBalances(apartment.id),
   ]);
@@ -90,15 +116,13 @@ export default async function DashboardPage() {
   const maxShare = roomiesToOwe.reduce((m, r) => Math.max(m, Math.abs(r.share)), 0);
   const oweCount = roomiesToOwe.filter((r) => r.share > 0).length;
 
-  // Real month-over-month group spend change.
-  const now = new Date();
-  const startCurrent = new Date(now.getFullYear(), now.getMonth(), 1);
-  const startPrev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-  const effDate = (e: (typeof expenses)[number]) => e.expenseDate ?? e.createdAt;
-  const currentMonthSpend = expenses
+  // Real month-over-month group spend change (from the full month
+  // window query, not the take:100 recent list).
+  const effDate = (e: (typeof monthExpenses)[number]) => e.expenseDate ?? e.createdAt;
+  const currentMonthSpend = monthExpenses
     .filter((e) => effDate(e) >= startCurrent)
     .reduce((sum, e) => sum + e.totalAmount, 0);
-  const prevMonthSpend = expenses
+  const prevMonthSpend = monthExpenses
     .filter((e) => effDate(e) >= startPrev && effDate(e) < startCurrent)
     .reduce((sum, e) => sum + e.totalAmount, 0);
   const trendText =
@@ -190,7 +214,7 @@ export default async function DashboardPage() {
 
           {/* Monthly summary statistics (real numbers) */}
           <MonthlySummaryCard
-            expenses={expenses.map((e) => ({
+            expenses={monthExpenses.map((e) => ({
               totalAmount: e.totalAmount,
               category: e.category,
               createdAt: (e.expenseDate ?? e.createdAt).toISOString(),

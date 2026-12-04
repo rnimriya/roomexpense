@@ -71,8 +71,8 @@ export function BillSplitCalculator() {
 
       {mode === "EQUAL" && (
         <div>
-          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">Bill total before tax & tip ($)</label>
-          <Input
+          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2" htmlFor="bill-total-before-tax-tip">Bill total before tax & tip ($)</label>
+          <Input id="bill-total-before-tax-tip"
             type="number"
             step="0.01"
             min="0"
@@ -85,12 +85,12 @@ export function BillSplitCalculator() {
 
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">Tax %</label>
-          <Input type="number" min="0" step="0.1" value={taxPct} onChange={(e) => setTaxPct(e.target.value)} className="h-11 bg-zinc-900 border-zinc-850 rounded-xl text-zinc-100" />
+          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2" htmlFor="tax">Tax %</label>
+          <Input id="tax" type="number" min="0" step="0.1" value={taxPct} onChange={(e) => setTaxPct(e.target.value)} className="h-11 bg-zinc-900 border-zinc-850 rounded-xl text-zinc-100" />
         </div>
         <div>
-          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">Tip %</label>
-          <Input type="number" min="0" step="0.1" value={tipPct} onChange={(e) => setTipPct(e.target.value)} className="h-11 bg-zinc-900 border-zinc-850 rounded-xl text-zinc-100" />
+          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2" htmlFor="tip">Tip %</label>
+          <Input id="tip" type="number" min="0" step="0.1" value={tipPct} onChange={(e) => setTipPct(e.target.value)} className="h-11 bg-zinc-900 border-zinc-850 rounded-xl text-zinc-100" />
         </div>
       </div>
 

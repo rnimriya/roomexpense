@@ -40,8 +40,8 @@ export function CreateApartmentForm({ creatorId }: { creatorId: string }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4 max-w-sm mx-auto w-full">
       <div>
-        <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest block mb-2 text-center">Apartment Name</label>
-        <Input
+        <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest block mb-2 text-center" htmlFor="apartment-name">Apartment Name</label>
+        <Input id="apartment-name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. Baker Street Apt 2B"

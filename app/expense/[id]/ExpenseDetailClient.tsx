@@ -60,7 +60,7 @@ function ReceiptImage({ url }: { url: string }) {
   );
 }
 
-export default function ExpenseDetailClient({ expense, currentUserId, users }: { expense: any; currentUserId: string; users: any[] }) {
+export default function ExpenseDetailClient({ expense, currentUserId, users, hasSettlements = false }: { expense: any; currentUserId: string; users: any[]; hasSettlements?: boolean }) {
   const router = useRouter();
   const [commentText, setCommentText] = useState("");
   const [commentLoading, setCommentLoading] = useState(false);
@@ -128,35 +128,40 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative pb-24">
+    <div className="flex flex-col min-h-dvh bg-[#0c0e0e] text-zinc-50 relative pb-24">
       {/* Header */}
       <div className="flex items-center justify-between px-3 py-6 sm:p-6">
-        <button onClick={() => router.push("/dashboard")} className="p-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer">
+        <button onClick={() => router.push("/dashboard")} aria-label="Back" className="p-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer">
           <ArrowLeft className="h-6 w-6 text-zinc-400" />
         </button>
         <span className="font-bold text-zinc-100 tracking-wider">Expense Details</span>
         <div className="flex gap-2">
           {/* Edit Modal Button */}
           <Dialog open={editOpen} onOpenChange={setEditOpen}>
-            <DialogTrigger className="p-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer outline-none">
+            <DialogTrigger aria-label="Edit expense" className="p-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer outline-none">
               <Edit2 className="h-5 w-5 text-zinc-400" />
             </DialogTrigger>
             <DialogContent className="bg-zinc-900 border-zinc-800 text-zinc-50 max-w-[90%] rounded-2xl">
               <DialogHeader>
                 <DialogTitle>Edit Expense</DialogTitle>
               </DialogHeader>
+              {hasSettlements && (
+                <p className="text-xs font-semibold text-[#ef9a86] bg-[#ef9a86]/10 rounded-xl px-3 py-2">
+                  Heads up: settlements already exist in this apartment. Changing this amount will change balances — someone who already paid may end up being owed money back.
+                </p>
+              )}
               <div className="space-y-4 py-4">
                 <div>
-                  <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest block mb-2">Description</label>
-                  <Input 
+                  <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="description">Description</label>
+                  <Input id="description" 
                     value={editDescription}
                     onChange={e => setEditDescription(e.target.value)}
                     className="bg-[#0c0e0e] border-zinc-850 focus-visible:ring-[#82d0ad]/50"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest block mb-2">Amount ($)</label>
-                  <Input 
+                  <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="amount">Amount ($)</label>
+                  <Input id="amount" 
                     type="number"
                     step="0.01"
                     value={editAmountStr}
@@ -177,7 +182,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
 
           {/* Delete Modal Button */}
           <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
-            <DialogTrigger className="p-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer outline-none">
+            <DialogTrigger aria-label="Delete expense" className="p-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer outline-none">
               <Trash2 className="h-5 w-5 text-zinc-400" />
             </DialogTrigger>
             <DialogContent className="bg-zinc-900 border-zinc-800 text-zinc-50 max-w-[90%] rounded-2xl">
@@ -191,6 +196,11 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
                 <p className="text-sm text-zinc-400">
                   This will soft-delete the expense. It will no longer calculate into roommate balances.
                 </p>
+                {hasSettlements && (
+                  <p className="text-xs font-semibold text-[#ef9a86] bg-[#ef9a86]/10 rounded-xl px-3 py-2">
+                    Heads up: settlements already exist in this apartment. Deleting this expense will change balances — someone who already paid may end up being owed money back.
+                  </p>
+                )}
                 <div className="flex gap-3 pt-2">
                   <Button 
                     variant="outline"

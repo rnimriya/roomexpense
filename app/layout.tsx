@@ -53,9 +53,18 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "Rentify",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Rentify — split bills and settle up with roommates",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
+    images: ["/og-image.png"],
   },
 };
 
@@ -63,6 +72,29 @@ export const viewport: Viewport = {
   themeColor: "#0c0e0e",
   width: "device-width",
   initialScale: 1,
+};
+
+// Site identity schema (schema-priority rule; real facts only, no
+// ratings). Page-level JSON-LD (WebPage/FAQPage/WebApplication) lives
+// on the public content pages.
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://roomexpense-seven.vercel.app/#website",
+      name: "Rentify",
+      url: "https://roomexpense-seven.vercel.app/",
+      description: "Split bills, track balances, and settle up with roommates.",
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://roomexpense-seven.vercel.app/#organization",
+      name: "Rentify",
+      url: "https://roomexpense-seven.vercel.app/",
+      logo: "https://roomexpense-seven.vercel.app/logo.webp",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -78,6 +110,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('rentify-theme');if(t==='light'){document.documentElement.dataset.theme='light';document.documentElement.classList.remove('dark');}}catch(e){}})();`,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
       </head>
       <body className="font-sans min-h-full bg-black text-white">

@@ -116,10 +116,10 @@ export default function SettleUpPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-[#0c0e0e] text-zinc-50 relative overflow-hidden select-none">
+    <div className="flex flex-col h-dvh bg-[#0c0e0e] text-zinc-50 relative overflow-hidden select-none">
       {/* Header */}
       <div className="flex items-center justify-between px-3 py-6 sm:p-6">
-        <button onClick={() => router.push("/dashboard")} className="p-2 rounded-full hover:bg-zinc-900 transition-colors">
+        <button onClick={() => router.push("/dashboard")} aria-label="Back" className="p-2 rounded-full hover:bg-zinc-900 transition-colors">
           <ArrowLeft className="h-5 w-5 text-zinc-400" />
         </button>
         <span className="font-extrabold text-white text-base tracking-wide">
@@ -188,10 +188,10 @@ export default function SettleUpPage() {
               )}
 
               <div className="text-center">
-                <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-3">AMOUNT</label>
+                <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-3" htmlFor="amount">AMOUNT</label>
                 <div className="relative flex items-center max-w-[260px] mx-auto">
                   <DollarSign className="absolute left-4 h-5 w-5 text-zinc-500" />
-                  <Input
+                  <Input id="amount"
                     type="number"
                     step="0.01"
                     min="0.01"

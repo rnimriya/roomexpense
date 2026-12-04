@@ -13,6 +13,12 @@ export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const authError = searchParams.get("error");
+  // Honor the post-login destination (e.g. invite links) — local paths
+  // only, never an absolute URL (open-redirect guard).
+  const rawCallback = searchParams.get("callbackUrl") || "";
+  const callbackUrl =
+    rawCallback.startsWith("/") && !rawCallback.startsWith("//") ? rawCallback : "/dashboard";
+  const isInvite = callbackUrl.startsWith("/invite/");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -34,13 +40,13 @@ export function LoginForm() {
       toast.error(res.error);
     } else {
       toast.success("Welcome back to Rentify!");
-      router.push("/dashboard");
+      router.push(callbackUrl);
       router.refresh();
     }
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative overflow-hidden px-3 sm:px-6 pb-8 pt-10 justify-between">
+    <div className="flex flex-col min-h-dvh bg-[#0c0e0e] text-zinc-50 relative overflow-hidden px-3 sm:px-6 pb-8 pt-10 justify-between">
       {/* Brand Logo - Mock 4 */}
       <div className="text-center pt-4">
         <img src="/logo.webp" alt="Rentify" className="h-10 w-auto mx-auto" />
@@ -55,15 +61,20 @@ export function LoginForm() {
           <p className="text-[11px] text-zinc-400 leading-relaxed max-w-xs mx-auto">
             Split bills, track room expenses, and settle debts with roommates with confidence.
           </p>
+          {isInvite && (
+            <p className="text-[11px] font-semibold text-[#82d0ad] bg-[#82d0ad]/10 rounded-xl px-3 py-2 mt-3 max-w-xs mx-auto">
+              You&apos;ve been invited to a Rentify apartment — sign in to view and accept your invite.
+            </p>
+          )}
         </div>
 
         {/* Email form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Email Address</label>
+            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="email-address">Email Address</label>
             <div className="relative flex items-center">
               <Mail className="absolute left-4 h-4.5 w-4.5 text-zinc-500" />
-              <Input
+              <Input id="email-address"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -76,7 +87,7 @@ export function LoginForm() {
 
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block">Password</label>
+              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block" htmlFor="password">Password</label>
               <Link
                 href="/forgot-password"
                 className="text-[10px] font-bold text-[#82d0ad] hover:underline"
@@ -86,7 +97,7 @@ export function LoginForm() {
             </div>
             <div className="relative flex items-center">
               <Lock className="absolute left-4 h-4.5 w-4.5 text-zinc-500" />
-              <Input
+              <Input id="password"
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -122,7 +133,7 @@ export function LoginForm() {
 
         <button
           type="button"
-          onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+          onClick={() => signIn("google", { callbackUrl })}
           className="w-full h-13 bg-[#242627] hover:bg-[#2c2f30] border border-zinc-900 rounded-xl flex items-center justify-center gap-2.5 cursor-pointer transition-all text-sm font-bold text-zinc-100"
         >
           <svg className="h-4.5 w-4.5" viewBox="0 0 24 24">

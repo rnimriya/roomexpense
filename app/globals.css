@@ -149,6 +149,13 @@
 html[data-theme="light"] { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
 
+/* A11y (audit 2026-12-04): zinc-500 #71717a secondary text is 3.6-4.0:1
+   on dark surfaces (fails WCAG AA 4.5:1). Brighten one step in dark
+   theme only; light theme already remaps these classes to #5d6f63.
+   #8a8a93 = 5.1:1 on cards (#181a1b), 5.7:1 on page bg (#0c0e0e). */
+html[data-theme="dark"] .text-zinc-500,
+html[data-theme="dark"] .text-zinc-600 { color: #8a8a93 !important; }
+
 /* Page + surfaces */
 html[data-theme="light"] .bg-\[\#0c0e0e\] { background-color: #F6F9F9 !important; }
 html[data-theme="light"] .bg-\[\#0c0e0e\]\/80 { background-color: rgba(246, 249, 249, 0.85) !important; }

@@ -992,13 +992,33 @@ export async function registerAction(name: string, email: string, password: stri
     if (!existing.isPhantom) {
       return { ok: false as const, error: "An account with this email already exists. Please sign in." };
     }
-    // Claim an admin-added (phantom) roommate account: set their own
-    // password and name, and mark the account as real.
-    await prisma.user.update({
-      where: { id: existing.id },
-      data: { name: cleanName, password: hashed, isPhantom: false },
+    // Phantom claim (audit P1 fix): never set a password for an email
+    // without proof of ownership — anyone who knows an admin-added
+    // roommate's email could otherwise take over the account (membership
+    // + balance history). Email a set-password link instead, using the
+    // same token machinery as password reset; resetPasswordAction sets
+    // the password and clears isPhantom once the link is used.
+    const rawToken = crypto.randomBytes(32).toString("hex");
+    const tokenHash = crypto.createHash("sha256").update(rawToken).digest("hex");
+    await prisma.verificationToken.deleteMany({ where: { identifier: normalized } });
+    await prisma.verificationToken.create({
+      data: { identifier: normalized, token: tokenHash, expires: new Date(Date.now() + RESET_TOKEN_TTL_MS) },
     });
-    return { ok: true as const, claimed: true };
+    const base = process.env.NEXTAUTH_URL || "https://roomexpense-seven.vercel.app";
+    const link = `${base}/reset-password?token=${rawToken}&email=${encodeURIComponent(normalized)}`;
+    const sent = await sendMail({
+      to: normalized,
+      subject: "Set your Rentify password",
+      text: `Hi,\n\nA roommate added this email to a Rentify apartment. Use this link within 1 hour to set your password and activate your account:\n${link}\n\nIf you did not expect this, ignore this email.`,
+    });
+    if (!sent) {
+      return {
+        ok: false as const,
+        error:
+          "This email was added by a roommate, but we couldn't send the activation email right now. Please try again later or ask your apartment admin for help.",
+      };
+    }
+    return { ok: true as const, claimed: false, verificationSent: true };
   }
 
   await prisma.user.create({

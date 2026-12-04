@@ -57,7 +57,16 @@ export function simplifyDebts(netBalances: Map<string, number>): SimplifiedDebt[
 
 /** Split `total` cents by percentage weights, distributing rounding remainder so the sum is exact. */
 export function splitByPercent(total: number, percents: number[]): number[] {
-  const raw = percents.map((p) => (total * p) / 100);
+  // Harden (audit F-4): if percents don't sum to 100, normalize them
+  // proportionally so shares can never exceed (or fall short of) the
+  // total. Callers already validate sum≈100; this keeps the pure
+  // function safe if ever called unguarded.
+  const pctSum = percents.reduce((a, b) => a + b, 0);
+  const normalized =
+    pctSum > 0 && Math.abs(pctSum - 100) > 0.001
+      ? percents.map((p) => (p / pctSum) * 100)
+      : percents;
+  const raw = normalized.map((p) => (total * p) / 100);
   const floored = raw.map((v) => Math.floor(v));
   let remainder = total - floored.reduce((a, b) => a + b, 0);
   const order = raw

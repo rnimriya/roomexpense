@@ -83,18 +83,17 @@ export default function RentSplitPage() {
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24">
       <div className="pt-8 pb-4 px-3 sm:px-6 flex items-center gap-4 bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
-        <Link href="/profile" className="p-2 rounded-full hover:bg-zinc-900 transition-colors">
-          <ArrowLeft className="h-5 w-5 text-zinc-400" />
+        <Link href="/profile" className="p-2 rounded-full hover:bg-zinc-900 transition-colors" aria-label="Back"><ArrowLeft className="h-5 w-5 text-zinc-400" />
         </Link>
         <span className="font-extrabold text-white text-base tracking-wide">Rent Split Calculator</span>
       </div>
 
       <div className="px-3 py-6 sm:px-6 space-y-6 text-left overflow-y-auto">
         <div>
-          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">Total monthly rent</label>
+          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2" htmlFor="total-monthly-rent">Total monthly rent</label>
           <div className="relative flex items-center">
             <span className="absolute left-4 text-zinc-500 font-bold">{symbol}</span>
-            <Input
+            <Input id="total-monthly-rent"
               type="number"
               step="0.01"
               min="0"
@@ -127,12 +126,12 @@ export default function RentSplitPage() {
 
         {mode !== "EQUAL" && (
           <div className="space-y-2">
-            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block">{inputLabel}</label>
+            <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block">{inputLabel}</span>
             {members.map((m) => (
               <div key={m.userId} className="flex items-center gap-3 bg-[#181a1b] border border-zinc-900 rounded-xl px-3 py-2">
                 <User className="h-4 w-4 text-zinc-500 shrink-0" />
                 <span className="text-xs font-bold text-zinc-200 flex-1 truncate">{m.user.name || "Roommate"}</span>
-                <Input
+                <Input aria-label={`${inputLabel} for ${m.user.name || "Roommate"}`}
                   type="number"
                   min="0"
                   value={inputs[m.userId] || ""}

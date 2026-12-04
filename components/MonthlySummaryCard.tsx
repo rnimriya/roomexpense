@@ -26,8 +26,14 @@ export function MonthlySummaryCard({
   const monthName = now.toLocaleDateString("en-US", { month: "long", year: "numeric" });
   const startOfCurrentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   const startOfPrevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
 
-  const currentMonth = expenses.filter((e) => new Date(e.createdAt) >= startOfCurrentMonth);
+  // Upper bound added (audit F-5): future-dated expenses must not count
+  // into "this month".
+  const currentMonth = expenses.filter((e) => {
+    const d = new Date(e.createdAt);
+    return d >= startOfCurrentMonth && d < startOfNextMonth;
+  });
   const prevMonth = expenses.filter((e) => {
     const d = new Date(e.createdAt);
     return d >= startOfPrevMonth && d < startOfCurrentMonth;

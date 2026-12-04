@@ -8,6 +8,7 @@ import { RegisterForm } from "./RegisterForm";
 export const metadata: Metadata = {
   title: "Create account — Rentify",
   description: "Create a Rentify account to split bills, track balances, and settle up with roommates.",
+  alternates: { canonical: "/register" },
 };
 
 export default async function RegisterPage() {
@@ -15,7 +16,7 @@ export default async function RegisterPage() {
   if (session?.user) redirect("/dashboard");
 
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#0c0e0e]" />}>
+    <Suspense fallback={<div className="min-h-dvh bg-[#0c0e0e]" />}>
       <RegisterForm />
     </Suspense>
   );

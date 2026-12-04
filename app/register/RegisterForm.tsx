@@ -46,6 +46,16 @@ export function RegisterForm() {
         setError(reg.error);
         return;
       }
+      if ("verificationSent" in reg && reg.verificationSent) {
+        // Phantom claim: activation link emailed; no password was set,
+        // so do not attempt sign-in.
+        setLoading(false);
+        toast.success("Check your email to activate your account.");
+        setError(
+          "This email was added by a roommate. We've emailed you a link to set your password — open it, then sign in."
+        );
+        return;
+      }
     } catch {
       setLoading(false);
       setError("Something went wrong. Please try again.");
@@ -70,7 +80,7 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative overflow-hidden px-3 sm:px-6 pb-8 pt-10 justify-between">
+    <div className="flex flex-col min-h-dvh bg-[#0c0e0e] text-zinc-50 relative overflow-hidden px-3 sm:px-6 pb-8 pt-10 justify-between">
       {/* Brand Logo */}
       <div className="text-center pt-4">
         <img src="/logo.webp" alt="Rentify" className="h-10 w-auto mx-auto" />
@@ -90,10 +100,10 @@ export function RegisterForm() {
         {/* Register form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Full Name</label>
+            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="full-name">Full Name</label>
             <div className="relative flex items-center">
               <User className="absolute left-4 h-4.5 w-4.5 text-zinc-500" />
-              <Input
+              <Input id="full-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Full Name"
@@ -104,10 +114,10 @@ export function RegisterForm() {
           </div>
 
           <div>
-            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Email Address</label>
+            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="email-address">Email Address</label>
             <div className="relative flex items-center">
               <Mail className="absolute left-4 h-4.5 w-4.5 text-zinc-500" />
-              <Input
+              <Input id="email-address"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -119,10 +129,10 @@ export function RegisterForm() {
           </div>
 
           <div>
-            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Password</label>
+            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="password">Password</label>
             <div className="relative flex items-center">
               <Lock className="absolute left-4 h-4.5 w-4.5 text-zinc-500" />
-              <Input
+              <Input id="password"
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -142,10 +152,10 @@ export function RegisterForm() {
           </div>
 
           <div>
-            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Confirm Password</label>
+            <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="confirm-password">Confirm Password</label>
             <div className="relative flex items-center">
               <Lock className="absolute left-4 h-4.5 w-4.5 text-zinc-500" />
-              <Input
+              <Input id="confirm-password"
                 type={showConfirmPassword ? "text" : "password"}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}

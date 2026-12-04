@@ -37,7 +37,8 @@ export async function GET(req: Request) {
     include: { apartment: { select: { id: true, name: true, plan: true, currency: true } } },
   });
   const participations = await prisma.expenseParticipant.findMany({
-    where: { userId },
+    // Deleted expenses stay deleted in exports too (audit fix).
+    where: { userId, expense: { isDeleted: false } },
     include: {
       expense: {
         select: {

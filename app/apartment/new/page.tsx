@@ -12,10 +12,9 @@ export default async function NewApartmentPage() {
   const creatorId = (session.user as any).id;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 px-3 sm:px-6 pb-8 justify-center relative">
+    <div className="flex flex-col min-h-dvh bg-[#0c0e0e] text-zinc-50 px-3 sm:px-6 pb-8 justify-center relative">
       <div className="absolute top-6 left-3 sm:left-6">
-        <Link href="/roommates" className="p-2 rounded-full hover:bg-zinc-900 transition-colors block">
-          <ArrowLeft className="h-6 w-6 text-zinc-400" />
+        <Link href="/roommates" className="p-2 rounded-full hover:bg-zinc-900 transition-colors block" aria-label="Back"><ArrowLeft className="h-6 w-6 text-zinc-400" />
         </Link>
       </div>
 

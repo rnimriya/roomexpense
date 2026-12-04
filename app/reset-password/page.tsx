@@ -47,10 +47,10 @@ function ResetPasswordForm() {
       </div>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">New Password</label>
+          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="new-password">New Password</label>
           <div className="relative flex items-center">
             <Lock className="absolute left-4 h-4.5 w-4.5 text-zinc-500" />
-            <Input
+            <Input id="new-password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -62,10 +62,10 @@ function ResetPasswordForm() {
           </div>
         </div>
         <div>
-          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Confirm Password</label>
+          <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="confirm-password">Confirm Password</label>
           <div className="relative flex items-center">
             <Lock className="absolute left-4 h-4.5 w-4.5 text-zinc-500" />
-            <Input
+            <Input id="confirm-password"
               type="password"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
@@ -95,7 +95,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative overflow-hidden px-3 sm:px-6 pb-8 pt-10 justify-between">
+    <div className="flex flex-col min-h-dvh bg-[#0c0e0e] text-zinc-50 relative overflow-hidden px-3 sm:px-6 pb-8 pt-10 justify-between">
       <div className="text-center pt-4">
         <span className="text-xl font-black tracking-[0.25em] text-[#82d0ad] uppercase">RENTIFY</span>
         <div className="h-0.5 w-10 bg-[#82d0ad] mx-auto mt-1.5 rounded-full" />

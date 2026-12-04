@@ -224,7 +224,7 @@ model ExpenseParticipant {
   expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index([expenseId, userId])
+  @@unique([expenseId, userId])
   @@index([userId])
   @@map("expense_participants")
 }

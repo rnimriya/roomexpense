@@ -131,8 +131,7 @@ export function RoommatesClient({
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24 select-none">
       {/* Header - Mock 5 */}
       <div className="flex items-center justify-between px-3 py-6 sm:p-6 bg-[#0c0e0e]/80 backdrop-blur-md shrink-0">
-        <Link href="/dashboard" className="p-2 rounded-full hover:bg-zinc-900 transition-colors">
-          <ArrowLeft className="h-5 w-5 text-zinc-400" />
+        <Link href="/dashboard" className="p-2 rounded-full hover:bg-zinc-900 transition-colors" aria-label="Back"><ArrowLeft className="h-5 w-5 text-zinc-400" />
         </Link>
         <span className="font-extrabold text-white text-base tracking-wide">Roommates</span>
         <div className="flex items-center gap-3">
@@ -457,9 +456,9 @@ export function RoommatesClient({
           <form onSubmit={handleUpdateProfile} className="py-2 text-left space-y-4">
             
             <div>
-              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Full Name</label>
+              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="full-name">Full Name</label>
               <div className="relative">
-                <Input
+                <Input id="full-name"
                   required
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
@@ -471,9 +470,9 @@ export function RoommatesClient({
             </div>
 
             <div>
-              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Email Address</label>
+              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="email-address">Email Address</label>
               <div className="relative">
-                <Input
+                <Input id="email-address"
                   type="email"
                   value={editEmail}
                   onChange={(e) => setEditEmail(e.target.value)}
@@ -485,9 +484,9 @@ export function RoommatesClient({
             </div>
 
             <div>
-              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Phone Number</label>
+              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="phone-number">Phone Number</label>
               <div className="relative">
-                <Input
+                <Input id="phone-number"
                   type="tel"
                   value={editPhone}
                   onChange={(e) => setEditPhone(e.target.value)}
@@ -499,9 +498,9 @@ export function RoommatesClient({
             </div>
 
             <div>
-              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">Photo URL</label>
+              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2" htmlFor="photo-url">Photo URL</label>
               <div className="flex gap-2">
-                <Input
+                <Input id="photo-url"
                   type="url"
                   value={editImageUrl}
                   onChange={(e) => setEditImageUrl(e.target.value)}
