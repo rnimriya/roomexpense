@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { ArrowLeft, Check, DollarSign, CreditCard } from "lucide-react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { CustomSelect } from "@/components/CustomSelect";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { getPeopleYouOweAction, createSettlementAction } from "@/app/actions";
@@ -143,18 +143,17 @@ export default function SettleUpPage() {
             <div className="space-y-6 flex-1">
               <div>
                 <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-3">WHO DID YOU PAY?</label>
-                <Select value={payeeId} onValueChange={(val) => setPayeeId(val || "")} items={peopleYouOwe.map((p) => ({ value: p.userId, label: `${p.user?.name || "Roommate"} (You owe $${(p.amountOwed / 100).toFixed(2)})` }))}>
-                  <SelectTrigger className="w-full h-14 bg-[#1e2021] border-zinc-900 text-sm rounded-xl px-4 focus:ring-[#82d0ad]/20 text-zinc-200">
-                    <SelectValue placeholder="Select roommate" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-zinc-900 border-zinc-800 text-zinc-100">
-                    {peopleYouOwe.map(person => (
-                      <SelectItem key={person.userId} value={person.userId} className="focus:bg-zinc-800 py-3">
-                        {person.user?.name} (You owe ${(person.amountOwed / 100).toFixed(2)})
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <CustomSelect
+                  value={payeeId}
+                  onChange={setPayeeId}
+                  ariaLabel="Who did you pay"
+                  placeholder="Select roommate"
+                  options={peopleYouOwe.map((p) => ({
+                    value: p.userId,
+                    label: `${p.user?.name || "Roommate"} (You owe $${(p.amountOwed / 100).toFixed(2)})`,
+                  }))}
+                  triggerClassName="w-full h-14 bg-[#1e2021] border border-zinc-900 text-sm rounded-xl px-4 text-zinc-200"
+                />
               </div>
 
               <div>
