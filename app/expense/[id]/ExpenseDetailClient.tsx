@@ -212,7 +212,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users, has
                   <Button 
                     onClick={handleDelete}
                     disabled={deleteLoading}
-                    className="flex-1 bg-red-500 hover:bg-red-650 text-white font-bold"
+                    className="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold"
                   >
                     {deleteLoading ? "Deleting..." : "Delete"}
                   </Button>

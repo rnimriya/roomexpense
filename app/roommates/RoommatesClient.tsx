@@ -407,7 +407,7 @@ export function RoommatesClient({
                 <button
                   type="button"
                   onClick={() => setUpgradeOpen(true)}
-                  className="w-full h-11 bg-[#82d0ad] text-zinc-955 hover:bg-[#71bda0] font-black text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                  className="w-full h-11 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <Sparkles className="h-3.5 w-3.5" /> Upgrade to Premium
                 </button>
@@ -417,7 +417,7 @@ export function RoommatesClient({
                 <button
                   type="button"
                   onClick={() => setInviteOpen(true)}
-                  className="flex-1 h-11 bg-[#82d0ad] text-zinc-955 hover:bg-[#71bda0] font-black text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer"
+                  className="flex-1 h-11 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer"
                 >
                   Share Link
                 </button>

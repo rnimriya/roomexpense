@@ -210,6 +210,12 @@ html[data-theme="light"] .text-\[\#82d0ad\] { color: #2e7d5b !important; }
 html[data-theme="light"] .text-\[\#71bda0\] { color: #2e7d5b !important; }
 /* v0 negative red: light surfaces need the darker v0 red for contrast */
 html[data-theme="light"] .text-\[\#ef9a86\] { color: #c8583f !important; }
+/* Error/warning text: red-400/orange-300 are unreadable on light surfaces
+   (2.8:1 / 1.6:1) — deepen for AA (color test 2026-12-04) */
+html[data-theme="light"] .text-red-400 { color: #b91c1c !important; }
+html[data-theme="light"] .text-orange-300 { color: #c2410c !important; }
+/* Avatar stack separator ring: dark card color in dark theme, white in light */
+html[data-theme="light"] .border-\[\#181a1b\] { border-color: #ffffff !important; }
 html[data-theme="light"] .bg-\[\#ef9a86\] { background-color: #c8583f !important; }
 html[data-theme="light"] .bg-\[\#ef9a86\]\/10 { background-color: rgba(200, 88, 63, 0.1) !important; }
 html[data-theme="light"] .hover\:text-white:hover { color: #101613 !important; }

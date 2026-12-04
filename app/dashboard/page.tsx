@@ -153,12 +153,12 @@ export default async function DashboardPage() {
           {/* Net balance hero (v0 pattern — dark gradient in both themes) */}
           <div className="v0-hero rounded-[26px] p-4 relative overflow-hidden shadow-xl">
             <div className="flex flex-col gap-4 relative z-10">
-              <div className="flex justify-between items-start gap-3">
+              <div className="flex flex-wrap justify-between items-start gap-3">
                 <div className="min-w-0">
                   <p className="text-[11px] font-bold text-[#9fb3ab] mb-1.5 whitespace-nowrap">
                     Your net balance
                   </p>
-                  <h2 className="text-3.5xl font-black text-[#eef3f1] tracking-tight leading-none whitespace-nowrap">
+                  <h2 className="text-[32px] font-black text-[#eef3f1] tracking-tight leading-none whitespace-nowrap">
                     {netBalance < 0 ? "-" : "+"}{formatCurrency(netBalance, currency)}
                   </h2>
                 </div>
