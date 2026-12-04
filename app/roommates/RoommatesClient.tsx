@@ -273,7 +273,7 @@ export function RoommatesClient({
                               {(peerBalances[member.userId] ?? 0) > 0 ? (
                                 <span className="text-zinc-500">owes you <b className="text-[#82d0ad] font-extrabold">{formatCurrency(peerBalances[member.userId], apartment.currency || "USD")}</b></span>
                               ) : (peerBalances[member.userId] ?? 0) < 0 ? (
-                                <span className="text-zinc-500">you owe <b className="text-orange-400 font-extrabold">{formatCurrency(peerBalances[member.userId], apartment.currency || "USD")}</b></span>
+                                <span className="text-zinc-500">you owe <b className="text-[#ef9a86] font-extrabold">{formatCurrency(peerBalances[member.userId], apartment.currency || "USD")}</b></span>
                               ) : (
                                 <span className="text-zinc-500">settled up</span>
                               )}
@@ -281,7 +281,7 @@ export function RoommatesClient({
                             {(peerBalances[member.userId] ?? 0) !== 0 && (
                               <div className="h-1.5 bg-zinc-900 rounded-full overflow-hidden mt-1.5 max-w-[150px]">
                                 <div
-                                  className={`h-full rounded-full ${(peerBalances[member.userId] ?? 0) > 0 ? "bg-[#82d0ad]" : "bg-orange-400"}`}
+                                  className={`h-full rounded-full ${(peerBalances[member.userId] ?? 0) > 0 ? "bg-[#82d0ad]" : "bg-[#ef9a86]"}`}
                                   style={{ width: `${maxPeerBalance > 0 ? Math.max(6, Math.round((Math.abs(peerBalances[member.userId] ?? 0) / maxPeerBalance) * 100)) : 0}%` }}
                                 />
                               </div>

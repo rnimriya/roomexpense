@@ -255,7 +255,6 @@ export default function AddExpensePage() {
       {step === 1 && (
         <div className="flex flex-col flex-1 pb-safe px-6 justify-between">
           <div className="flex-1 flex flex-col items-center justify-center space-y-5">
-            <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-[10px]">ENTER AMOUNT</p>
             <div className="flex items-baseline justify-center relative">
               <span className="text-3xl font-bold mr-1.5 select-none text-zinc-500">{symbol}</span>
               <span className="text-5xl font-black tracking-tight leading-none text-zinc-50">{formattedAmount}</span>
@@ -395,7 +394,7 @@ export default function AddExpensePage() {
                   {scanning ? "Scanning…" : "Scan bill"}
                 </button>
               </div>
-              {storageNote && <p className="text-[9px] text-orange-400">{storageNote}</p>}
+              {storageNote && <p className="text-[9px] text-[#ef9a86]">{storageNote}</p>}
               <div className="relative flex items-center">
                 <Paperclip className="absolute left-4 h-4 w-4 text-zinc-500" />
                 <Input
@@ -532,12 +531,12 @@ export default function AddExpensePage() {
                   );
                 })}
                 {splitType === "EXACT" && (
-                  <p className={`text-[10px] font-bold px-3 py-2 ${exactTotal === amountCents ? "text-[#82d0ad]" : "text-orange-400"}`}>
+                  <p className={`text-[10px] font-bold px-3 py-2 ${exactTotal === amountCents ? "text-[#82d0ad]" : "text-[#ef9a86]"}`}>
                     Entered: {symbol}{(exactTotal / 100).toFixed(2)} / {symbol}{formattedAmount}
                   </p>
                 )}
                 {splitType === "PERCENTAGE" && (
-                  <p className={`text-[10px] font-bold px-3 py-2 ${Math.abs(percentTotal - 100) < 0.01 ? "text-[#82d0ad]" : "text-orange-400"}`}>
+                  <p className={`text-[10px] font-bold px-3 py-2 ${Math.abs(percentTotal - 100) < 0.01 ? "text-[#82d0ad]" : "text-[#ef9a86]"}`}>
                     Entered: {percentTotal.toFixed(2)}% / 100%
                   </p>
                 )}

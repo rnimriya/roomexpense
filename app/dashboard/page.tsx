@@ -146,9 +146,9 @@ export default async function DashboardPage() {
                   </p>
                 </div>
                 <div className={`flex items-center gap-1 text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0 ${
-                  netBalance >= 0 ? 'bg-[#82d0ad]/15 text-[#82d0ad]' : 'bg-red-500/10 text-red-400'
+                  netBalance >= 0 ? 'bg-[#82d0ad]/15 text-[#82d0ad]' : 'bg-[#ef9a86]/10 text-[#ef9a86]'
                 }`}>
-                  <TrendingUp className={`h-3.5 w-3.5 ${netBalance >= 0 ? 'text-[#82d0ad]' : 'text-red-400'}`} /> {trendText}
+                  <TrendingUp className={`h-3.5 w-3.5 ${netBalance >= 0 ? 'text-[#82d0ad]' : 'text-[#ef9a86]'}`} /> {trendText}
                 </div>
               </div>
 
@@ -229,7 +229,7 @@ export default async function DashboardPage() {
                       {/* Balance meter */}
                       <div className="h-1.5 bg-zinc-900 rounded-full overflow-hidden mt-2 max-w-[140px]">
                         <div
-                          className={`h-full rounded-full ${share > 0 ? "bg-[#82d0ad]" : "bg-orange-400"}`}
+                          className={`h-full rounded-full ${share > 0 ? "bg-[#82d0ad]" : "bg-[#ef9a86]"}`}
                           style={{ width: `${maxShare > 0 ? Math.max(6, Math.round((Math.abs(share) / maxShare) * 100)) : 0}%` }}
                         />
                       </div>
@@ -238,7 +238,7 @@ export default async function DashboardPage() {
 
                   <div className="text-right flex flex-col items-end gap-1.5 shrink-0">
                     <span className={`text-base font-black tracking-tight ${
-                      share > 0 ? 'text-[#82d0ad]' : 'text-orange-400'
+                      share > 0 ? 'text-[#82d0ad]' : 'text-[#ef9a86]'
                     }`}>
                       {formatCurrency(share, currency)}
                     </span>
@@ -302,7 +302,7 @@ export default async function DashboardPage() {
                         {formatCurrency(exp.totalAmount, currency)}
                       </span>
                       {delta !== 0 && (
-                        <span className={`text-[10px] font-bold ${delta > 0 ? "text-[#82d0ad]" : "text-orange-400"}`}>
+                        <span className={`text-[10px] font-bold ${delta > 0 ? "text-[#82d0ad]" : "text-[#ef9a86]"}`}>
                           {delta > 0 ? `you lent ${formatCurrency(delta, currency)}` : `you borrowed ${formatCurrency(delta, currency)}`}
                         </span>
                       )}

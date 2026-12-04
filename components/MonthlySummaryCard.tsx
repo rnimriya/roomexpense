@@ -25,13 +25,36 @@ export function MonthlySummaryCard({
   const now = new Date();
   const monthName = now.toLocaleDateString("en-US", { month: "long", year: "numeric" });
   const startOfCurrentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+  const startOfPrevMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
 
   const currentMonth = expenses.filter((e) => new Date(e.createdAt) >= startOfCurrentMonth);
+  const prevMonth = expenses.filter((e) => {
+    const d = new Date(e.createdAt);
+    return d >= startOfPrevMonth && d < startOfCurrentMonth;
+  });
   const totalGroupSpend = currentMonth.reduce((sum, e) => sum + e.totalAmount, 0);
   const yourShare = currentMonth.reduce(
     (sum, e) => sum + (e.participants.find((p) => p.userId === currentUserId)?.amountOwed ?? 0),
     0
   );
+  const prevGroupSpend = prevMonth.reduce((sum, e) => sum + e.totalAmount, 0);
+  const prevYourShare = prevMonth.reduce(
+    (sum, e) => sum + (e.participants.find((p) => p.userId === currentUserId)?.amountOwed ?? 0),
+    0
+  );
+
+  // v0-style delta line (real month-over-month; spend down = mint, up = v0 red)
+  const deltaLine = (current: number, prev: number) => {
+    if (prev <= 0) return null;
+    const pct = ((current - prev) / prev) * 100;
+    const down = pct < 0;
+    return (
+      <span className={`text-[10px] font-bold block mt-1 ${down ? "text-[#82d0ad]" : "text-[#ef9a86]"}`}>
+        {down ? "↓" : "↑"} {Math.abs(pct).toFixed(1)}%
+      </span>
+    );
+  };
+  const countDelta = currentMonth.length - prevMonth.length;
 
   const byCategory = new Map<string, number>();
   for (const e of currentMonth) {
@@ -60,14 +83,21 @@ export function MonthlySummaryCard({
         <div className="bg-[#181a1b] border border-zinc-900 p-3.5 rounded-[22px] text-left">
           <span className="text-[10px] text-zinc-500 font-bold block uppercase tracking-widest">Household</span>
           <span className="text-base font-black text-white block mt-1.5">{formatCurrency(totalGroupSpend, currency)}</span>
+          {deltaLine(totalGroupSpend, prevGroupSpend)}
         </div>
         <div className="bg-[#181a1b] border border-zinc-900 p-3.5 rounded-[22px] text-left">
           <span className="text-[10px] text-zinc-500 font-bold block uppercase tracking-widest">Your share</span>
           <span className="text-base font-black text-white block mt-1.5">{formatCurrency(yourShare, currency)}</span>
+          {deltaLine(yourShare, prevYourShare)}
         </div>
         <div className="bg-[#181a1b] border border-zinc-900 p-3.5 rounded-[22px] text-left">
           <span className="text-[10px] text-zinc-500 font-bold block uppercase tracking-widest">Expenses</span>
           <span className="text-base font-black text-white block mt-1.5">{currentMonth.length}</span>
+          {prevMonth.length > 0 && (
+            <span className="text-[10px] font-bold block mt-1 text-zinc-500">
+              {countDelta >= 0 ? "+" : ""}{countDelta} vs last mo
+            </span>
+          )}
         </div>
       </div>
 

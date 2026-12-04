@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeToaster } from "@/components/ThemeToaster";
 import { Providers } from "@/components/Providers";
 import { AppLayoutWrapper } from "@/components/AppLayoutWrapper";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 
-const manrope = Manrope({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -71,7 +71,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} dark h-full`} data-theme="dark" suppressHydrationWarning>
+    <html lang="en" className={`${jakarta.variable} dark h-full`} data-theme="dark" suppressHydrationWarning>
       <head>
         {/* Apply saved theme before first paint (dark is the default) */}
         <script
