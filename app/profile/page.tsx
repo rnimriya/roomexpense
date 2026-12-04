@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { effectivePlan } from "@/lib/plans";
+import { effectivePlan, isOnTrial, trialDaysLeft } from "@/lib/plans";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Shield, Bell, HelpCircle, ChevronRight, User, Home, ShoppingCart, BarChart3, Upload, Palette } from "lucide-react";
@@ -33,6 +33,8 @@ export default async function ProfilePage() {
 
   const apartmentName = user?.apartmentMembers?.[0]?.apartment?.name || "Downtown Loft";
   const apartmentPlan = user?.apartmentMembers?.[0]?.apartment ? effectivePlan(user.apartmentMembers[0].apartment) : "FREE";
+  const apartmentOnTrial = user?.apartmentMembers?.[0]?.apartment ? isOnTrial(user.apartmentMembers[0].apartment) : false;
+  const apartmentTrialDaysLeft = user?.apartmentMembers?.[0]?.apartment ? trialDaysLeft(user.apartmentMembers[0].apartment) : 0;
   const apartmentCurrency = user?.apartmentMembers?.[0]?.apartment?.currency || "USD";
 
   // Profile stats (v0 pattern): tracked total, expenses count, member duration
@@ -88,6 +90,11 @@ export default async function ProfilePage() {
               <span className="text-[10px] text-zinc-455 font-medium">
                 {apartmentName}
               </span>
+              {apartmentOnTrial && (
+                <span className="text-[10px] text-zinc-455 font-medium">
+                  Trial — {apartmentTrialDaysLeft}d left
+                </span>
+              )}
             </div>
           </div>
 

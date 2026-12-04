@@ -25,7 +25,14 @@ export async function applyPaidPlan(input: {
 
   const provider = (input.provider || "PAYPAL").toUpperCase();
   const days = periodDays(input.period ?? "MONTHLY");
-  const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+  // If a free trial is still running, the paid period starts when the trial
+  // ends (base = max(now, trialEndsAt)) so trial days are never lost.
+  const apt = await prisma.apartment.findUnique({
+    where: { id: input.apartmentId },
+    select: { trialEndsAt: true },
+  });
+  const base = Math.max(Date.now(), apt?.trialEndsAt?.getTime() ?? 0);
+  const expiresAt = new Date(base + days * 24 * 60 * 60 * 1000);
   await prisma.$transaction([
     prisma.payment.upsert({
       where: { providerOrderId: input.providerOrderId },

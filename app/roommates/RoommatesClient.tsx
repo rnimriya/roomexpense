@@ -78,6 +78,9 @@ export function RoommatesClient({
 
   const currentUserIsAdmin = members.find((m) => m.userId === currentUserId)?.isAdmin || false;
 
+  // FREE member cap (owner order 2026-12-04): 3 members total on Free.
+  const atFreeLimit = apartment.plan !== "PREMIUM" && members.length >= 3;
+
   // Filter members by search input, sorted by balance (largest first, v0 pattern)
   const filteredMembers = members
     .filter((member) =>
@@ -172,7 +175,7 @@ export function RoommatesClient({
           {/* Invite code row */}
           <button
             type="button"
-            onClick={() => setInviteOpen(true)}
+            onClick={() => (atFreeLimit ? setUpgradeOpen(true) : setInviteOpen(true))}
             className="w-full flex items-center justify-between px-3 py-2.5 rounded-[14px] bg-[#1e2021] cursor-pointer"
           >
             <span className="text-[11px] font-semibold text-zinc-500">Invite code</span>
@@ -194,20 +197,22 @@ export function RoommatesClient({
             </div>
           )}
           <p className="text-[10px] text-zinc-455 leading-relaxed">
-            {apartment.plan === "PREMIUM"
-              ? "Premium active — whole household covered"
-              : "Free plan — unlimited roommates & expenses"}
-            {apartment.plan === "PREMIUM" && apartment.planExpiresAt
+            {apartment.onTrial
+              ? `Premium trial — ${apartment.trialDaysLeft} day${apartment.trialDaysLeft === 1 ? "" : "s"} left`
+              : apartment.plan === "PREMIUM"
+                ? "Premium active — whole household covered"
+                : "Free plan — up to 3 members, unlimited expenses"}
+            {apartment.plan === "PREMIUM" && !apartment.onTrial && apartment.planExpiresAt
               ? ` • Active until ${new Date(apartment.planExpiresAt).toLocaleDateString()}`
               : ""}
           </p>
-          {apartment.plan !== "PREMIUM" && (
+          {(apartment.plan !== "PREMIUM" || apartment.onTrial) && (
             <button
               type="button"
               onClick={() => setUpgradeOpen(true)}
               className="h-9 px-3.5 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black rounded-xl text-[11px] flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
             >
-              <Sparkles className="h-3.5 w-3.5" /> Upgrade — $4.98/mo for the household
+              <Sparkles className="h-3.5 w-3.5" /> Upgrade — $4.98/mo or $39.99/yr for the household
             </button>
           )}
         </div>
@@ -394,22 +399,37 @@ export function RoommatesClient({
               </div>
             </div>
 
-            <div className="flex gap-3.5 pt-2">
-              <button
-                type="button"
-                onClick={() => setInviteOpen(true)}
-                className="flex-1 h-11 bg-[#82d0ad] text-zinc-955 hover:bg-[#71bda0] font-black text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer"
-              >
-                Share Link
-              </button>
-              <button
-                type="button"
-                onClick={() => setAddFormOpen(true)}
-                className="flex-1 h-11 bg-[#242627] hover:bg-[#2c2f30] border border-zinc-900 text-zinc-200 font-bold text-xs rounded-xl transition-all cursor-pointer"
-              >
-                Create New
-              </button>
-            </div>
+            {atFreeLimit ? (
+              <div className="pt-2 space-y-3">
+                <p className="text-[10px] text-zinc-455 leading-relaxed">
+                  Free plan limit reached (3 members). Upgrade to Premium for unlimited members.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setUpgradeOpen(true)}
+                  className="w-full h-11 bg-[#82d0ad] text-zinc-955 hover:bg-[#71bda0] font-black text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                >
+                  <Sparkles className="h-3.5 w-3.5" /> Upgrade to Premium
+                </button>
+              </div>
+            ) : (
+              <div className="flex gap-3.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setInviteOpen(true)}
+                  className="flex-1 h-11 bg-[#82d0ad] text-zinc-955 hover:bg-[#71bda0] font-black text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer"
+                >
+                  Share Link
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAddFormOpen(true)}
+                  className="flex-1 h-11 bg-[#242627] hover:bg-[#2c2f30] border border-zinc-900 text-zinc-200 font-bold text-xs rounded-xl transition-all cursor-pointer"
+                >
+                  Create New
+                </button>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>

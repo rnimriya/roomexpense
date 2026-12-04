@@ -23,7 +23,7 @@ export default async function HelpSettingsPage() {
     },
     {
       q: "What are the subscription tiers?",
-      a: "Free includes unlimited roommates and unlimited expenses — core splitting is free forever. Premium is one flat price for the whole household ($4.98/month or $39.99/year, one person pays) and adds CSV import and security-deposit tracking."
+      a: "Free includes up to 3 members and unlimited expenses — core splitting is free forever. Premium is one flat price for the whole household ($4.98/month or $39.99/year, one person pays) and adds unlimited members, CSV import and security-deposit tracking. New households get a 7-day free Premium trial."
     },
     {
       q: "How do I split rent fairly?",

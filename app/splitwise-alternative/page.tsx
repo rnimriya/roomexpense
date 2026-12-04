@@ -7,12 +7,12 @@ const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://roomexpense-seven.v
 export const metadata: Metadata = {
   title: "Splitwise Alternative with Unlimited Free Expenses | Rentify",
   description:
-    "Looking for a Splitwise alternative? Rentify gives roommates unlimited free expenses and members, flat household pricing, rent splitting by room size or income, and CSV import from Splitwise.",
+    "Looking for a Splitwise alternative? Rentify gives roommates unlimited free expenses for up to 3 members, flat household pricing, rent splitting by room size or income, and CSV import from Splitwise.",
   alternates: { canonical: `${BASE_URL}/splitwise-alternative` },
   openGraph: {
     title: "Splitwise Alternative — Unlimited Free Expenses | Rentify",
     description:
-      "Unlimited free expenses and roommates, flat $4.98/month per household Premium, rent workflow, and Splitwise CSV import.",
+      "Unlimited free expenses for up to 3 members, flat $4.98/month per household Premium ($39.99/year, 7-day free trial for new households), rent workflow, and Splitwise CSV import.",
     type: "website",
   },
 };
@@ -23,8 +23,8 @@ const FAQS = [
     a: "In December 2023 Splitwise limited its free plan to roughly 3–5 expenses per day (with a short wait between entries). Households that log groceries, utilities, and rent every day hit that cap quickly, which is why many roommates started looking for alternatives without a daily limit.",
   },
   {
-    q: "Is Rentify really unlimited on the free plan?",
-    a: "Yes. The Free plan includes unlimited roommates and unlimited expenses — core splitting is free forever. Premium is an optional flat price per household ($4.98/month or $39.99/year, one person pays) that adds CSV import and security-deposit tracking.",
+    q: "Is Rentify really free to use?",
+    a: "Yes. The Free plan includes up to 3 members and unlimited expenses — core splitting is free forever. Premium is an optional flat price per household ($4.98/month or $39.99/year, one person pays) that adds unlimited members, CSV import and security-deposit tracking. New households get a 7-day free Premium trial.",
   },
   {
     q: "Can I import my Splitwise history into Rentify?",
@@ -42,8 +42,8 @@ const FAQS = [
 
 const ROWS: { label: string; rentify: string; splitwise: string }[] = [
   { label: "Free expenses", rentify: "Unlimited", splitwise: "Capped at ~3–5 per day (since Dec 2023)" },
-  { label: "Free roommates / members", rentify: "Unlimited", splitwise: "Unlimited" },
-  { label: "Paid pricing", rentify: "$4.98/mo or $39.99/yr per household (one payer)", splitwise: "Paid plans available" },
+  { label: "Free roommates / members", rentify: "Up to 3", splitwise: "Unlimited" },
+  { label: "Paid pricing", rentify: "$4.98/mo or $39.99/yr per household (one payer; 7-day free trial)", splitwise: "Paid plans available" },
   { label: "Rent split by room size or income", rentify: "Built in", splitwise: "Manual percentages" },
   { label: "Prorated move-in / move-out splits", rentify: "Built in", splitwise: "Manual calculation" },
   { label: "Security-deposit tracking", rentify: "Built in (Premium)", splitwise: "Not a dedicated feature" },
@@ -61,7 +61,7 @@ export default function SplitwiseAlternativePage() {
         name: "Splitwise Alternative with Unlimited Free Expenses — Rentify",
         url: `${BASE_URL}/splitwise-alternative`,
         description:
-          "Rentify is a roommate expense-splitting app with unlimited free expenses and members, flat household pricing, and CSV import from Splitwise.",
+          "Rentify is a roommate expense-splitting app with unlimited free expenses for up to 3 members, flat household pricing, and CSV import from Splitwise.",
       },
       {
         "@type": "FAQPage",
@@ -88,7 +88,7 @@ export default function SplitwiseAlternativePage() {
           <p className="text-sm text-zinc-400 leading-relaxed">
             Since December 2023, Splitwise&apos;s free plan has capped expenses at roughly 3–5 per day —
             painful for households logging groceries, utilities, and rent daily. Rentify was built for
-            roommates: <b className="text-zinc-200">unlimited free expenses and roommates</b>, a real rent
+            roommates: <b className="text-zinc-200">unlimited free expenses for up to 3 members</b>, a real rent
             workflow, and flat household pricing if you ever want the extras.
           </p>
           <div className="flex gap-2 pt-1">

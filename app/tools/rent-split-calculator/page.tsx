@@ -93,7 +93,7 @@ export default function RentSplitCalculatorPage() {
                 Rentify
               </Link>{" "}
               splits rent, groceries and utilities automatically, shows who owes whom, and lets you settle
-              up in one tap — free for unlimited roommates.
+              up in one tap — free for up to 3 members.
             </p>
           </div>
         </section>

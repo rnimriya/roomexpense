@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { effectivePlan } from "@/lib/plans";
+import { effectivePlan, maxMembers, MEMBER_LIMIT_ERROR, TRIAL_DAYS } from "@/lib/plans";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { ACTIVE_APARTMENT_COOKIE } from "@/lib/authz";
@@ -22,8 +22,9 @@ import { MIN_PASSWORD_LENGTH } from "@/lib/auth";
 import { parseDateToISO } from "@/lib/receipt-ocr";
 import { MAX_AMOUNT_CENTS } from "@/lib/action-error";
 
-// FREE plan = unlimited members + unlimited expenses (US-market fix).
-// Premium gates extras only (CSV import, deposit tracking) — never core splitting.
+// FREE plan = up to 3 members + unlimited expenses (owner order 2026-12-04).
+// Premium gates extras only (CSV import, deposit tracking, unlimited members)
+// — never core splitting.
 function assertPremium(apartment: { plan: string; planExpiresAt?: Date | null }, feature: string) {
   if (effectivePlan(apartment) !== "PREMIUM") {
     throw new Error(`PREMIUM_REQUIRED: ${feature} is a Premium feature. Upgrade your household to unlock it.`);
@@ -603,6 +604,13 @@ export async function addRoommateAction(data: { name: string; email: string; ima
 
   let user = await prisma.user.findUnique({ where: { email } });
 
+  // FREE member cap (owner order 2026-12-04): block NEW adds at 3 members
+  // before creating any phantom user. Existing members are never removed.
+  const alreadyMember = user ? apartment.members.some((m) => m.userId === user!.id) : false;
+  if (!alreadyMember && apartment.members.length >= maxMembers(apartment)) {
+    return { error: MEMBER_LIMIT_ERROR };
+  }
+
   if (!user) {
     // New roommate accounts get a random password nobody knows; they set their
     // own via "Forgot password" on the login page.
@@ -650,6 +658,10 @@ export async function joinApartmentWithTokenAction(token: string, _userId?: stri
   }
 
   const isMember = apartment.members.some((m) => m.userId === userId);
+  // FREE member cap (owner order 2026-12-04): invite joins blocked at 3 members.
+  if (!isMember && apartment.members.length >= maxMembers(apartment)) {
+    return { error: MEMBER_LIMIT_ERROR, apartmentId: apartment.id, apartmentName: apartment.name, alreadyMember: false };
+  }
   if (!isMember) {
     await prisma.apartmentMember.create({
       data: { apartmentId: apartment.id, userId },
@@ -779,6 +791,9 @@ export async function createApartmentAction(name: string, _creatorId?: string) {
       name: trimmed,
       inviteLinkToken: token,
       inviteExpiresAt: expires,
+      // One-time 7-day free Premium trial for every NEW apartment (owner order
+      // 2026-12-04). Apartments created before this have trialEndsAt = null.
+      trialEndsAt: new Date(Date.now() + TRIAL_DAYS * 24 * 60 * 60 * 1000),
       members: { create: { userId: creatorId, isAdmin: true } },
     },
   });

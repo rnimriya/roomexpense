@@ -21,7 +21,11 @@ export function InviteConfirm({
   const handleJoin = async () => {
     setLoading(true);
     try {
-      await joinApartmentWithTokenAction(token);
+      const res = await joinApartmentWithTokenAction(token);
+      if (res?.error) {
+        toast.error(res.error);
+        return;
+      }
       toast.success(alreadyMember ? "You are already in this apartment." : `Welcome to ${apartmentName}!`);
       router.push("/dashboard");
       router.refresh();

@@ -94,6 +94,7 @@ model Apartment {
   inviteExpiresAt    DateTime?
   plan               String    @default("FREE")
   planExpiresAt      DateTime?
+  trialEndsAt        DateTime?
   currency           String    @default("USD")
   billingProvider    String?
   subscriptionId     String?

@@ -28,6 +28,7 @@ declare global {
 
 /**
  * Premium upgrade: flat per-household price ($4.98/mo or $39.99/yr), one payer.
+ * New households start with a 7-day free Premium trial.
  * PayPal (in-modal buttons) and Card/Stripe (hosted checkout redirect).
  * Unconfigured providers show an honest "not available yet" state.
  */
@@ -150,6 +151,7 @@ export function PaywallUpgradeModal({
             <DialogTitle className="text-xl font-black text-zinc-100">Rentify Premium</DialogTitle>
             <p className="text-xs text-zinc-450 mt-1.5 max-w-xs mx-auto leading-relaxed">
               One flat price for your whole household — one person pays, everyone is covered.
+              New households get a 7-day free Premium trial.
               {anyConfigured
                 ? ""
                 : " Paid upgrades are not available yet — billing is being set up and will be enabled soon."}
@@ -175,13 +177,14 @@ export function PaywallUpgradeModal({
                   ${PRICES[p]}
                   <span className="text-[10px] font-bold text-zinc-500"> /{p === "MONTHLY" ? "month" : "year"}</span>
                 </p>
+
               </button>
             ))}
           </div>
 
           <div className="space-y-2 mb-5 text-left">
             {[
-              "Everything in Free — unlimited roommates & expenses",
+              "Unlimited members (Free plan: up to 3)",
               "CSV import from Splitwise and other apps",
               "Security-deposit tracking for the whole household",
             ].map((line) => (

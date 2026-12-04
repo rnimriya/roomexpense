@@ -4,7 +4,7 @@ import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { RoommatesClient } from "./RoommatesClient";
 import { ensureApartmentAdmin, getUserMembership } from "@/lib/authz";
-import { effectivePlan } from "@/lib/plans";
+import { effectivePlan, isOnTrial, trialDaysLeft } from "@/lib/plans";
 import { getApartmentBalances } from "@/lib/balances";
 import { after } from "next/server";
 
@@ -44,6 +44,8 @@ export default async function RoommatesPage() {
     name: apartment.name,
     plan: effectivePlan(apartment),
     planExpiresAt: apartment.planExpiresAt ? apartment.planExpiresAt.toISOString() : null,
+    onTrial: isOnTrial(apartment),
+    trialDaysLeft: trialDaysLeft(apartment),
     currency: apartment.currency,
     inviteLinkToken: apartment.inviteLinkToken,
   };

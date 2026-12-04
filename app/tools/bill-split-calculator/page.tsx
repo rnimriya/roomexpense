@@ -91,7 +91,7 @@ export default function BillSplitCalculatorPage() {
                 Rentify
               </Link>{" "}
               keeps a running balance for your apartment, sends settle-up reminders, and is free for
-              unlimited roommates.
+              up to 3 members.
             </p>
           </div>
         </section>

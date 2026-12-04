@@ -38,11 +38,15 @@ export function RoommateForm({ apartmentId: _apartmentId, memberCount: _memberCo
 
     setLoading(true);
     try {
-      await addRoommateAction({ 
-        name, 
-        email, 
-        imageUrl: imageUrl.trim() || undefined 
+      const res = await addRoommateAction({
+        name,
+        email,
+        imageUrl: imageUrl.trim() || undefined
       });
+      if (res?.error) {
+        toast.error(res.error);
+        return;
+      }
       setName("");
       setEmail("");
       setImageUrl("");
