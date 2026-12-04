@@ -12,7 +12,7 @@ Severity: P0 critical (data loss/security breach) · P1 high (core broken / acco
 | ID | Module | Bug | Status |
 |---|---|---|---|
 | BUG-02 | Export | `/api/account/export` included soft-deleted expenses (no isDeleted filter) | **FIXED** — `expense: { isDeleted: false }`; retest live post-deploy |
-| BUG-03 | DB | ExpenseParticipant missing @@unique([expenseId,userId]) — duplicate rows could double-count balances | **FIXED** — @@unique added (db push in deploy build) |
+| BUG-03 | DB | ExpenseParticipant missing @@unique([expenseId,userId]) — duplicate rows could double-count balances | **BLOCKED** — @@unique was added but the deploy build did not go live (suspected `prisma db push` failure on existing duplicate rows; build log not accessible from this env). Reverted to @@index so all other fixes ship. Next step: dedupe query in Supabase SQL editor (`SELECT "expenseId","userId",COUNT(*) FROM expense_participants GROUP BY 1,2 HAVING COUNT(*)>1`), delete dup rows keeping one, then re-add @@unique |
 | BUG-04 | Dashboard | `take:100` truncated Monthly Summary + MoM trend for apartments with >100 expenses (F-1) | **FIXED** — dedicated month-window query; balances were never affected |
 | BUG-05 | Expenses | Edit/delete after settlement silently flipped who-owes-whom, no warning (F-2) | **FIXED** — warning shown in edit + delete dialogs when settlements exist |
 | BUG-06 | A11y | Dark-theme secondary text 3.6–4.0:1 contrast (WCAG AA fail) | **FIXED** — dark-only override to #8a8a93 (5.1:1 on cards) |

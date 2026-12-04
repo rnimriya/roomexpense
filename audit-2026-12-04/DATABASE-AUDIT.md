@@ -16,7 +16,7 @@ Evidence: `findings/db-api-security.md` §1 (full schema table), `findings/busin
 ## Issues
 | # | Sev | Issue | Status |
 |---|---|---|---|
-| DB-1 | P2 | `ExpenseParticipant` had @@index but no @@unique([expenseId,userId]) — duplicate rows DB-possible, would double-count balances | **FIXED** — @@unique added (audit deploy runs db push; verified via build) |
+| DB-1 | P2 | `ExpenseParticipant` had @@index but no @@unique([expenseId,userId]) — duplicate rows DB-possible, would double-count balances | **BLOCKED** — @@unique added in audit commit but the deploy build did not go live (suspected `prisma db push` failure on existing duplicate rows; build log not accessible from this env). Reverted to @@index so all other fixes ship. Next: dedupe via Supabase SQL editor, then re-add @@unique |
 | DB-2 | P2 | Apartment delete cascades all financial history incl. Payment rows | **Latent** — no apartment-delete action exists in the app. Documented; if a delete feature is ever added, switch Payment→Apartment to Restrict + archive first |
 | DB-3 | P2 | Pagination mostly absent (32 findMany, 8 take) — balance/dashboard load full history | **Accepted** — balances require full history by design (derived model); household scale is small (demo export: 65 expenses/30KB). Dashboard summary now uses a bounded month-window query. Revisit if households reach thousands of expenses |
 | DB-4 | P3 | SplitTemplate.splits is a JSON string (no DB validation) | Accepted — app validates membership at creation |
