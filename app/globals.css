@@ -241,6 +241,11 @@ html[data-theme="light"] .ring-zinc-700,
 html[data-theme="light"] .ring-zinc-800,
 html[data-theme="light"] .ring-zinc-850 { --tw-ring-color: #c9d2c9 !important; }
 html[data-theme="light"] .divide-zinc-900 > :not([hidden]) ~ :not([hidden]) { border-color: #dde3dd !important; }
+/* Tailwind v4 puts the divide border as border-BOTTOM on :not(:last-child)
+   (not the v3 sibling pattern above) — without this, the FIRST row's
+   bottom divider stays dark zinc-900 in light theme (owner bug 2026-12-04:
+   dark line under the Theme row on Profile). */
+html[data-theme="light"] .divide-zinc-900 > :not(:last-child) { border-color: #dde3dd !important; }
 
 /* Logo: white "ify" needs the dark-text variant on light surfaces */
 html[data-theme="light"] img[src="/logo.webp"] { content: url("/logo-light.webp"); }
