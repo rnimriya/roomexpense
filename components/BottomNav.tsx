@@ -48,7 +48,7 @@ export function BottomNav() {
   };
 
   return (
-    <div className="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[696px] bg-[#181a1b] backdrop-blur-md border border-zinc-900 shadow-2xl rounded-[24px] px-2 py-2 z-50 select-none">
+    <div className="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[456px] bg-[#181a1b] backdrop-blur-md border border-zinc-900 shadow-2xl rounded-[24px] px-2 py-2 z-50 select-none">
       <div className="flex justify-around items-center h-14">
         {leftItems.map(renderItem)}
 
