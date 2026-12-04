@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { getPeopleYouOweAction, createSettlementAction } from "@/app/actions";
 import { StripeCheckoutModal } from "@/components/StripeCheckoutModal";
 import { venmoLink, cashAppLink, upiLink, zelleText } from "@/lib/payment-links";
+import { actionErrorMessage } from "@/lib/action-error";
 
 export default function SettleUpPage() {
   const router = useRouter();
@@ -90,16 +91,20 @@ export default function SettleUpPage() {
     const amountCents = Math.round(parseFloat(amountStr) * 100);
 
     try {
-      await createSettlementAction({
+      const res = await createSettlementAction({
         payerId: currentUserId,
         payeeId,
         amount: amountCents,
       });
+      if ("error" in res) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Payment recorded!");
       router.push("/dashboard");
       router.refresh();
     } catch (error: any) {
-      toast.error(error.message || "Failed to record payment");
+      toast.error(actionErrorMessage(error, "Failed to record payment. Please try again."));
     } finally {
       setLoading(false);
     }

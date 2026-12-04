@@ -6,6 +6,7 @@ import { signOut } from "next-auth/react";
 import { Download, FileSpreadsheet, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { deleteAccountAction } from "@/app/actions";
+import { actionErrorMessage } from "@/lib/action-error";
 
 export function ProfileDataActions() {
   const router = useRouter();
@@ -20,7 +21,7 @@ export function ProfileDataActions() {
       await signOut({ callbackUrl: "/login" });
       router.push("/login");
     } catch (err: any) {
-      toast.error(err.message || "Could not delete account.");
+      toast.error(actionErrorMessage(err, "Could not delete account."));
       setBusy(false);
     }
   };

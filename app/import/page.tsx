@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { parseExpenseCsv, type ImportRow } from "@/lib/csv-import";
 import { importExpensesAction } from "@/app/actions";
 import { PaywallUpgradeModal } from "@/components/PaywallUpgradeModal";
+import { actionErrorMessage } from "@/lib/action-error";
 
 export default function ImportPage() {
   const router = useRouter();
@@ -48,7 +49,7 @@ export default function ImportPage() {
       router.refresh();
     } catch (err: any) {
       if (err.message?.includes("PREMIUM_REQUIRED")) setUpgradeOpen(true);
-      else toast.error(err.message || "Import failed.");
+      else toast.error(actionErrorMessage(err, "Import failed."));
     } finally {
       setBusy(false);
     }

@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { createCommentAction, updateExpenseAction, softDeleteExpenseAction } from "@/app/actions";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { actionErrorMessage } from "@/lib/action-error";
 
 // Format cents to dollars
 const formatCurrency = (cents: number) => {
@@ -81,7 +82,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
       toast.success("Comment added!");
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Failed to post comment");
+      toast.error(actionErrorMessage(err, "Failed to post comment"));
     } finally {
       setCommentLoading(false);
     }
@@ -104,7 +105,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
       setEditOpen(false);
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Failed to edit expense");
+      toast.error(actionErrorMessage(err, "Failed to edit expense"));
     } finally {
       setEditLoading(false);
     }
@@ -120,7 +121,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
       router.push("/dashboard");
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Failed to delete expense");
+      toast.error(actionErrorMessage(err, "Failed to delete expense"));
     } finally {
       setDeleteLoading(false);
     }

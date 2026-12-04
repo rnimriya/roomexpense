@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { currencySymbol } from "@/lib/format";
 import { CustomSelect } from "@/components/CustomSelect";
 import { parseReceiptText } from "@/lib/receipt-ocr";
+import { actionErrorMessage } from "@/lib/action-error";
 
 const CATEGORIES = ["General", "Rent", "Groceries", "Utilities", "Internet", "Cleaning", "Food", "Transport", "Entertainment", "Other"];
 
@@ -78,7 +79,7 @@ export default function AddExpensePage() {
         toast.error("Could not read details from that photo. Please enter them manually.");
       }
     } catch (err: any) {
-      toast.error(err.message || "Scan failed. Please enter the details manually.");
+      toast.error(actionErrorMessage(err, "Scan failed. Please enter the details manually."));
     } finally {
       setScanning(false);
     }
@@ -103,7 +104,7 @@ export default function AddExpensePage() {
       setReceiptUrl(data.url);
       toast.success("Receipt photo attached.");
     } catch (err: any) {
-      toast.error(err.message || "Could not upload receipt photo.");
+      toast.error(actionErrorMessage(err, "Could not upload receipt photo."));
     } finally {
       setUploading(false);
     }
@@ -142,7 +143,8 @@ export default function AddExpensePage() {
     } else if (val === ".") {
       return;
     } else {
-      setAmountString((prev) => (prev === "0" ? val : prev + val));
+      // Cap at 8 digits ($999,999.99) so the amount can never overflow server-side.
+      setAmountString((prev) => (prev === "0" ? val : prev.length >= 8 ? prev : prev + val));
     }
   };
 
@@ -187,7 +189,7 @@ export default function AddExpensePage() {
     }
 
     try {
-      await createExpenseAction({
+      const res = await createExpenseAction({
         description,
         totalAmount: amountCents,
         splitType: activeSplitType,
@@ -198,11 +200,15 @@ export default function AddExpensePage() {
         recurringInterval: isRecurring ? "MONTHLY" : undefined,
         customSplits,
       });
+      if ("error" in res) {
+        toast.error(res.error);
+        return;
+      }
       toast.success("Expense added successfully!");
       router.push("/dashboard");
       router.refresh();
     } catch (error: any) {
-      toast.error(error.message || "Failed to add expense");
+      toast.error(actionErrorMessage(error, "Failed to add expense. Please try again."));
     } finally {
       setLoading(false);
     }

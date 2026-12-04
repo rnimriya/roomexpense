@@ -12,6 +12,7 @@ import {
   markDepositReturnedAction,
   deleteDepositAction,
 } from "@/app/actions";
+import { actionErrorMessage } from "@/lib/action-error";
 
 type Deposit = {
   id: string;
@@ -74,7 +75,7 @@ export function DepositTracker({
       router.refresh();
     } catch (err: any) {
       if (err.message?.includes("PREMIUM_REQUIRED")) onUpgrade();
-      else toast.error(err.message || "Could not record deposit.");
+      else toast.error(actionErrorMessage(err, "Could not record deposit."));
     } finally {
       setBusy(false);
     }
@@ -85,7 +86,7 @@ export function DepositTracker({
       await markDepositReturnedAction(id);
       await load();
     } catch (err: any) {
-      toast.error(err.message || "Could not update deposit.");
+      toast.error(actionErrorMessage(err, "Could not update deposit."));
     }
   };
 
@@ -94,7 +95,7 @@ export function DepositTracker({
       await deleteDepositAction(id);
       await load();
     } catch (err: any) {
-      toast.error(err.message || "Could not delete deposit.");
+      toast.error(actionErrorMessage(err, "Could not delete deposit."));
     }
   };
 

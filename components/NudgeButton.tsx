@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { sendNudgeAction } from "@/app/actions";
 import { Bell } from "lucide-react";
+import { actionErrorMessage } from "@/lib/action-error";
 
 export function NudgeButton({ senderId, recipientId, amountCents }: { senderId: string; recipientId: string; amountCents: number }) {
   const [loading, setLoading] = useState(false);
@@ -14,7 +15,7 @@ export function NudgeButton({ senderId, recipientId, amountCents }: { senderId: 
       await sendNudgeAction(senderId, recipientId, amountCents);
       toast.success("Roommate nudged!");
     } catch (err: any) {
-      toast.error(err.message || "Failed to send nudge");
+      toast.error(actionErrorMessage(err, "Failed to send nudge"));
     } finally {
       setLoading(false);
     }

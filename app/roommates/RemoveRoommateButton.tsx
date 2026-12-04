@@ -5,6 +5,7 @@ import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { removeRoommateAction } from "@/app/actions";
 import { useRouter } from "next/navigation";
+import { actionErrorMessage } from "@/lib/action-error";
 
 export function RemoveRoommateButton({ apartmentId, userId, name }: { apartmentId: string; userId: string; name: string }) {
   const [loading, setLoading] = useState(false);
@@ -19,7 +20,7 @@ export function RemoveRoommateButton({ apartmentId, userId, name }: { apartmentI
       toast.success(`${name} has been removed.`);
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Failed to remove roommate");
+      toast.error(actionErrorMessage(err, "Failed to remove roommate"));
     } finally {
       setLoading(false);
     }

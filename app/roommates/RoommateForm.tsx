@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { addRoommateAction } from "@/app/actions";
 import { UserPlus, Sparkles } from "lucide-react";
+import { actionErrorMessage } from "@/lib/action-error";
 
 const AVATARS = [
   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=250&auto=format&fit=crop",
@@ -48,7 +49,7 @@ export function RoommateForm({ apartmentId: _apartmentId, memberCount: _memberCo
       toast.success("Roommate added successfully!");
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Failed to add roommate");
+      toast.error(actionErrorMessage(err, "Failed to add roommate"));
     } finally {
       setLoading(false);
     }

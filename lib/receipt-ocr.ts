@@ -16,6 +16,10 @@ function toCents(raw: string): number {
   return Math.round(parseFloat(raw.replace(/,/g, "")) * 100);
 }
 
+// Ignore absurd OCR amounts (misread barcodes/numbers) so a scan can never
+// produce an amount that overflows the server-side Int column.
+const MAX_SCAN_CENTS = 100_000_000; // $1,000,000
+
 function parseAmount(text: string): number | null {
   const lines = text.split("\n");
   // Prefer an explicit total line (but not subtotal / tax-only lines).
@@ -25,9 +29,14 @@ function parseAmount(text: string): number | null {
   MONEY_RE.lastIndex = 0;
   if (totalLine) {
     const m = totalLine.match(MONEY_RE);
-    if (m) return toCents(m[m.length - 1]);
+    if (m) {
+      const v = toCents(m[m.length - 1]);
+      if (v > 0 && v <= MAX_SCAN_CENTS) return v;
+    }
   }
-  const all = Array.from(text.matchAll(MONEY_RE)).map((m) => toCents(m[1]));
+  const all = Array.from(text.matchAll(MONEY_RE))
+    .map((m) => toCents(m[1]))
+    .filter((v) => v > 0 && v <= MAX_SCAN_CENTS);
   if (all.length) return Math.max(...all);
   return null;
 }

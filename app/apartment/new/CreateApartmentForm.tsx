@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { createApartmentAction } from "@/app/actions";
+import { actionErrorMessage } from "@/lib/action-error";
 
 export function CreateApartmentForm({ creatorId }: { creatorId: string }) {
   const router = useRouter();
@@ -23,7 +24,7 @@ export function CreateApartmentForm({ creatorId }: { creatorId: string }) {
       router.push("/dashboard");
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Failed to create apartment");
+      toast.error(actionErrorMessage(err, "Failed to create apartment"));
       if (err.message && err.message.includes("database may have been reset")) {
         setTimeout(() => {
           import("next-auth/react").then(({ signOut }) => {

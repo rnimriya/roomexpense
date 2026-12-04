@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { updateProfileAction, updateApartmentSettingsAction } from "@/app/actions";
 import { CustomSelect } from "@/components/CustomSelect";
 import { SafeAvatarImage } from "@/components/SafeAvatarImage";
+import { actionErrorMessage } from "@/lib/action-error";
 
 const CURRENCIES = ["USD", "INR", "EUR", "GBP", "AED", "AUD", "CAD", "SGD"];
 
@@ -81,7 +82,7 @@ export function AccountForm({
       setPendingBlob(blob);
       setPreviewUrl(URL.createObjectURL(blob));
     } catch (err: any) {
-      toast.error(err.message || "Could not process that image.");
+      toast.error(actionErrorMessage(err, "Could not process that image."));
     }
   };
 
@@ -118,7 +119,7 @@ export function AccountForm({
       toast.success("Profile photo saved.");
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Could not save photo.");
+      toast.error(actionErrorMessage(err, "Could not save photo."));
     } finally {
       setPhotoBusy(false);
     }
@@ -134,7 +135,7 @@ export function AccountForm({
       toast.success("Profile photo removed.");
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Could not remove photo.");
+      toast.error(actionErrorMessage(err, "Could not remove photo."));
     } finally {
       setPhotoBusy(false);
     }
@@ -158,7 +159,7 @@ export function AccountForm({
       toast.success("Account updated.");
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Could not update account.");
+      toast.error(actionErrorMessage(err, "Could not update account."));
     } finally {
       setLoading(false);
     }

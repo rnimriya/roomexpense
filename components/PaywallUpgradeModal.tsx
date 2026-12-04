@@ -5,6 +5,7 @@ import Script from "next/script";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Sparkles, CheckCircle2, CreditCard } from "lucide-react";
 import { toast } from "sonner";
+import { actionErrorMessage } from "@/lib/action-error";
 
 const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
 const STRIPE_PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
@@ -90,7 +91,7 @@ export function PaywallUpgradeModal({
           onSuccess?.();
           onOpenChange(false);
         } catch (err) {
-          toast.error(err instanceof Error ? err.message : "Payment failed. Please try again.");
+          toast.error(actionErrorMessage(err, "Payment failed. Please try again."));
         } finally {
           setProcessing(false);
         }
@@ -120,7 +121,7 @@ export function PaywallUpgradeModal({
       }
       window.location.href = data.url;
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Card checkout failed. Please try again.");
+      toast.error(actionErrorMessage(err, "Card checkout failed. Please try again."));
       setProcessing(false);
     }
   };

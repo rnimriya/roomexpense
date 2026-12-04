@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BellRing, BellOff } from "lucide-react";
 import { toast } from "sonner";
+import { actionErrorMessage } from "@/lib/action-error";
 
 function urlBase64ToUint8Array(base64: string): Uint8Array {
   const padding = "=".repeat((4 - (base64.length % 4)) % 4);
@@ -77,7 +78,7 @@ export function PushToggle() {
       setState("on");
       toast.success("Push notifications on for this device.");
     } catch (err: any) {
-      toast.error(err.message || "Could not enable push notifications.");
+      toast.error(actionErrorMessage(err, "Could not enable push notifications."));
     } finally {
       setBusy(false);
     }

@@ -18,6 +18,7 @@ import { DepositTracker } from "@/components/DepositTracker";
 import { SafeAvatarImage } from "@/components/SafeAvatarImage";
 import { CustomSelect } from "@/components/CustomSelect";
 import { currencySymbol } from "@/lib/format";
+import { actionErrorMessage } from "@/lib/action-error";
 
 const AVATARS = [
   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=250&auto=format&fit=crop",
@@ -100,7 +101,7 @@ export function RoommatesClient({
       toast.success("Profile updated successfully!");
       setEditProfileOpen(false);
     } catch (err: any) {
-      toast.error(err.message || "Failed to update profile");
+      toast.error(actionErrorMessage(err, "Failed to update profile"));
     } finally {
       setUpdatingProfile(false);
     }
@@ -113,7 +114,7 @@ export function RoommatesClient({
       await toggleAdminAction(apartment.id, userId, !currentAdminStatus);
       toast.success(currentAdminStatus ? "Admin rights revoked" : "User promoted to admin");
     } catch (err: any) {
-      toast.error(err.message || "Failed to change role");
+      toast.error(actionErrorMessage(err, "Failed to change role"));
     } finally {
       setTogglingAdminId(null);
     }

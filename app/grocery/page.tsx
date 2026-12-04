@@ -12,6 +12,7 @@ import {
   deleteGroceryItemAction,
   clearDoneGroceryItemsAction,
 } from "@/app/actions";
+import { actionErrorMessage } from "@/lib/action-error";
 
 type Item = {
   id: string;
@@ -56,7 +57,7 @@ export default function GroceryPage() {
       setQty("");
       await load();
     } catch (err: any) {
-      toast.error(err.message || "Could not add item.");
+      toast.error(actionErrorMessage(err, "Could not add item."));
     } finally {
       setBusy(false);
     }
@@ -85,7 +86,7 @@ export default function GroceryPage() {
       await clearDoneGroceryItemsAction();
       await load();
     } catch (err: any) {
-      toast.error(err.message || "Could not clear items.");
+      toast.error(actionErrorMessage(err, "Could not clear items."));
     }
   };
 

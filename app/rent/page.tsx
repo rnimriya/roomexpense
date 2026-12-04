@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { getApartmentMembersAction, createExpenseAction } from "@/app/actions";
 import { splitRentEqual, splitRentBySqft, splitRentByIncome, splitRentProrated } from "@/lib/rent-split";
 import { currencySymbol } from "@/lib/format";
+import { actionErrorMessage } from "@/lib/action-error";
 
 type Member = { userId: string; isAdmin: boolean; user: { id: string; name: string | null; email: string | null; image: string | null } };
 type Mode = "EQUAL" | "SQFT" | "INCOME" | "PRORATED";
@@ -73,7 +74,7 @@ export default function RentSplitPage() {
       router.push("/dashboard");
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Could not create rent expense.");
+      toast.error(actionErrorMessage(err, "Could not create rent expense."));
     } finally {
       setBusy(false);
     }

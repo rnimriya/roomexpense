@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Lock } from "lucide-react";
 import { resetPasswordAction } from "@/app/actions";
+import { actionErrorMessage } from "@/lib/action-error";
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -30,7 +31,7 @@ function ResetPasswordForm() {
       toast.success("Password reset. Sign in with your new password.");
       router.push("/login");
     } catch (err: any) {
-      toast.error(err.message || "Could not reset password.");
+      toast.error(actionErrorMessage(err, "Could not reset password."));
     } finally {
       setLoading(false);
     }

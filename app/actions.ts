@@ -29,9 +29,50 @@ function assertPremium(apartment: { plan: string; planExpiresAt?: Date | null },
   }
 }
 
+// Upper bound for any single money amount (cents). Keeps values far away
+// from the Postgres Int (int4) limit so a huge keypad/OCR amount can never
+// crash the insert with an overflow.
+export const MAX_AMOUNT_CENTS = 100_000_000; // $1,000,000
+
 function assertValidAmount(amount: number) {
   if (!Number.isFinite(amount) || !Number.isInteger(amount) || amount <= 0) {
     throw new Error("Amount must be a positive amount.");
+  }
+  if (amount > MAX_AMOUNT_CENTS) {
+    throw new Error("Amount is too large. Please check the amount and try again.");
+  }
+}
+
+/**
+ * Convert a thrown error into a message safe to show the user. Our own
+ * validation messages are plain English and pass through; Prisma/infra
+ * errors are replaced with a friendly fallback (real error is logged).
+ * Server actions RETURN these instead of throwing, because Next.js redacts
+ * thrown action errors in production builds.
+ */
+function toUserError(e: unknown, fallback: string): string {
+  console.error(e);
+  if (e instanceof Error) {
+    const m = e.message;
+    if (m && !/prisma|P20\d\d|Invalid `|invocation|ECONN|ETIMEDOUT|fetch failed|digest/i.test(m)) {
+      return m;
+    }
+  }
+  return fallback;
+}
+
+/** Normalize a user-pasted receipt link: add https:// when the protocol is missing. Returns null when empty/invalid. */
+function normalizeReceiptUrl(raw?: string): string | null {
+  if (!raw) return null;
+  let u = raw.trim();
+  if (!u) return null;
+  if (!/^https?:\/\//i.test(u)) u = `https://${u}`;
+  try {
+    const url = new URL(u);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    return url.toString();
+  } catch {
+    return null;
   }
 }
 
@@ -42,7 +83,7 @@ function assertValidDescription(description: string) {
   return d;
 }
 
-export async function createExpenseAction(data: {
+async function createExpenseInternal(data: {
   creatorId?: string;
   description: string;
   totalAmount: number;
@@ -61,8 +102,9 @@ export async function createExpenseAction(data: {
 
   assertValidAmount(data.totalAmount);
   const description = assertValidDescription(data.description);
-  if (data.receiptUrl && !/^https?:\/\//i.test(data.receiptUrl)) {
-    throw new Error("Receipt URL must be an http(s) link.");
+  const receiptUrl = normalizeReceiptUrl(data.receiptUrl);
+  if (data.receiptUrl?.trim() && !receiptUrl) {
+    throw new Error("That receipt link doesn't look valid. Paste a full web link or leave it empty.");
   }
   let expenseDate: Date | null = null;
   if (data.expenseDate) {
@@ -140,7 +182,7 @@ export async function createExpenseAction(data: {
         category: (data.category || "General").slice(0, 50),
         totalAmount: data.totalAmount,
         splitType: data.splitType,
-        receiptUrl: data.receiptUrl || null,
+        receiptUrl,
         expenseDate,
         isRecurring: data.isRecurring || false,
         recurringInterval: data.recurringInterval || null,
@@ -168,7 +210,32 @@ export async function createExpenseAction(data: {
   return { id: expense.id };
 }
 
-export async function createSettlementAction(data: {
+/**
+ * Public action: returns { id } on success or { error } with a user-readable
+ * message on failure. Never throws — Next.js redacts thrown action errors
+ * in production, which used to surface as a cryptic "Server Components
+ * render" toast.
+ */
+export async function createExpenseAction(data: {
+  creatorId?: string;
+  description: string;
+  totalAmount: number;
+  splitType: "EQUAL" | "EXACT" | "PERCENTAGE";
+  category?: string;
+  receiptUrl?: string;
+  expenseDate?: string;
+  isRecurring?: boolean;
+  recurringInterval?: string;
+  customSplits?: { userId: string; percent?: number; amount?: number }[];
+}): Promise<{ id: string } | { error: string }> {
+  try {
+    return await createExpenseInternal(data);
+  } catch (e) {
+    return { error: toUserError(e, "Could not add the expense. Please check the details and try again.") };
+  }
+}
+
+async function createSettlementInternal(data: {
   payerId?: string;
   payeeId: string;
   amount: number;
@@ -211,6 +278,20 @@ export async function createSettlementAction(data: {
   revalidatePath("/dashboard");
   revalidatePath("/activity");
   revalidatePath("/settle");
+  return { ok: true as const };
+}
+
+/** Public action: returns { ok } or { error } with a user-readable message. Never throws (see createExpenseAction). */
+export async function createSettlementAction(data: {
+  payerId?: string;
+  payeeId: string;
+  amount: number;
+}): Promise<{ ok: true } | { error: string }> {
+  try {
+    return await createSettlementInternal(data);
+  } catch (e) {
+    return { error: toUserError(e, "Could not record the payment. Please try again.") };
+  }
 }
 
 // Lazy Cron Recurring Auto-Posting Check (scoped to the caller's apartment, catch-up loop)

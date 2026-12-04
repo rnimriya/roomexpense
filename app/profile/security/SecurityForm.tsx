@@ -5,6 +5,7 @@ import { Lock, Eye, EyeOff } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { changePasswordAction } from "@/app/actions";
+import { actionErrorMessage } from "@/lib/action-error";
 
 function PasswordField({
   label,
@@ -75,7 +76,7 @@ export function SecurityForm({ hasPassword = true }: { hasPassword?: boolean }) 
       setNewPassword("");
       setConfirmPassword("");
     } catch (err: any) {
-      toast.error(err.message || "Could not update password.");
+      toast.error(actionErrorMessage(err, "Could not update password."));
     } finally {
       setLoading(false);
     }

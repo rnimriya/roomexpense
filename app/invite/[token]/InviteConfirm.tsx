@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { joinApartmentWithTokenAction } from "@/app/actions";
+import { actionErrorMessage } from "@/lib/action-error";
 
 export function InviteConfirm({
   token,
@@ -25,7 +26,7 @@ export function InviteConfirm({
       router.push("/dashboard");
       router.refresh();
     } catch (err: any) {
-      toast.error(err.message || "Could not join this apartment.");
+      toast.error(actionErrorMessage(err, "Could not join this apartment."));
     } finally {
       setLoading(false);
     }
