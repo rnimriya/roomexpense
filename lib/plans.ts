@@ -2,7 +2,7 @@
  *
  * Pricing model (US-market fix, 2026-12-04):
  * - FREE: unlimited members + unlimited expenses (core splitting is free forever).
- * - PREMIUM: flat per HOUSEHOLD (apartment), one payer — $4.99/month or $39.99/year.
+ * - PREMIUM: flat per HOUSEHOLD (apartment), one payer — $4.98/month or $39.99/year.
  *   Premium unlocks extras only: CSV import, security-deposit tracking.
  * Legacy plan values BASIC / PRO (per-member pricing, retired) are treated as
  * PREMIUM until their planExpiresAt passes, then FREE.
@@ -11,7 +11,7 @@
 export type BillingPeriod = "MONTHLY" | "YEARLY";
 
 export const PREMIUM_PRICING_CENTS: Record<BillingPeriod, number> = {
-  MONTHLY: 499, // $4.99 per household per month
+  MONTHLY: 498, // $4.98 per household per month
   YEARLY: 3999, // $39.99 per household per year
 };
 

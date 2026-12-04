@@ -207,7 +207,7 @@ export function RoommatesClient({
               onClick={() => setUpgradeOpen(true)}
               className="h-9 px-3.5 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black rounded-xl text-[11px] flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
             >
-              <Sparkles className="h-3.5 w-3.5" /> Upgrade — $4.99/mo for the household
+              <Sparkles className="h-3.5 w-3.5" /> Upgrade — $4.98/mo for the household
             </button>
           )}
         </div>

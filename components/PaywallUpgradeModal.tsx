@@ -11,7 +11,7 @@ const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
 const STRIPE_PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
 
 type Period = "MONTHLY" | "YEARLY";
-const PRICES: Record<Period, string> = { MONTHLY: "4.99", YEARLY: "39.99" };
+const PRICES: Record<Period, string> = { MONTHLY: "4.98", YEARLY: "39.99" };
 
 declare global {
   interface Window {
@@ -27,7 +27,7 @@ declare global {
 }
 
 /**
- * Premium upgrade: flat per-household price ($4.99/mo or $39.99/yr), one payer.
+ * Premium upgrade: flat per-household price ($4.98/mo or $39.99/yr), one payer.
  * PayPal (in-modal buttons) and Card/Stripe (hosted checkout redirect).
  * Unconfigured providers show an honest "not available yet" state.
  */

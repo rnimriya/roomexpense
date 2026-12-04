@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Splitwise Alternative — Unlimited Free Expenses | Rentify",
     description:
-      "Unlimited free expenses and roommates, flat $4.99/month per household Premium, rent workflow, and Splitwise CSV import.",
+      "Unlimited free expenses and roommates, flat $4.98/month per household Premium, rent workflow, and Splitwise CSV import.",
     type: "website",
   },
 };
@@ -24,7 +24,7 @@ const FAQS = [
   },
   {
     q: "Is Rentify really unlimited on the free plan?",
-    a: "Yes. The Free plan includes unlimited roommates and unlimited expenses — core splitting is free forever. Premium is an optional flat price per household ($4.99/month or $39.99/year, one person pays) that adds CSV import and security-deposit tracking.",
+    a: "Yes. The Free plan includes unlimited roommates and unlimited expenses — core splitting is free forever. Premium is an optional flat price per household ($4.98/month or $39.99/year, one person pays) that adds CSV import and security-deposit tracking.",
   },
   {
     q: "Can I import my Splitwise history into Rentify?",
@@ -43,7 +43,7 @@ const FAQS = [
 const ROWS: { label: string; rentify: string; splitwise: string }[] = [
   { label: "Free expenses", rentify: "Unlimited", splitwise: "Capped at ~3–5 per day (since Dec 2023)" },
   { label: "Free roommates / members", rentify: "Unlimited", splitwise: "Unlimited" },
-  { label: "Paid pricing", rentify: "$4.99/mo or $39.99/yr per household (one payer)", splitwise: "Paid plans available" },
+  { label: "Paid pricing", rentify: "$4.98/mo or $39.99/yr per household (one payer)", splitwise: "Paid plans available" },
   { label: "Rent split by room size or income", rentify: "Built in", splitwise: "Manual percentages" },
   { label: "Prorated move-in / move-out splits", rentify: "Built in", splitwise: "Manual calculation" },
   { label: "Security-deposit tracking", rentify: "Built in (Premium)", splitwise: "Not a dedicated feature" },

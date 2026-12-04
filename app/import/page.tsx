@@ -160,7 +160,7 @@ export default function ImportPage() {
         )}
 
         <p className="text-[9px] text-zinc-600 flex items-center gap-1">
-          <Sparkles className="h-3 w-3" /> CSV import is a Premium feature ($4.99/month for the whole household).
+          <Sparkles className="h-3 w-3" /> CSV import is a Premium feature ($4.98/month for the whole household).
         </p>
       </div>
 

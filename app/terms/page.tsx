@@ -51,7 +51,7 @@ export default function TermsPage() {
             <h2 className="text-base font-black text-white">Free and Premium plans</h2>
             <p>
               The Free plan includes unlimited roommates and unlimited expenses. Premium is a flat price
-              per household ($4.99 per month or $39.99 per year), paid by one member, and unlocks extra
+              per household ($4.98 per month or $39.99 per year), paid by one member, and unlocks extra
               features such as CSV import and security-deposit tracking. Premium is paid in advance for
               the selected period through PayPal or Stripe and does not auto-renew; when the period ends,
               the apartment returns to the Free plan and your data stays intact. Prices may change for
