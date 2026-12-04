@@ -108,7 +108,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={loading || (!email || !password)}
-            className="w-full h-13 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-bold rounded-xl mt-6 cursor-pointer flex items-center justify-center transition-all active:scale-98 disabled:opacity-50"
+            className="auth-primary-btn w-full h-13 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] text-sm font-bold rounded-xl mt-6 cursor-pointer flex items-center justify-center transition-all active:scale-98 disabled:opacity-50"
           >
             {loading ? "Verifying..." : "Sign In"}
           </button>

@@ -95,7 +95,7 @@ export default async function DashboardPage() {
       <div className="pt-8 pb-4 px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="dash-logo-wrap flex items-center gap-2">
           <h1 className="text-base font-black tracking-wide text-white">
-            <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
+            <img src="/logo.webp" alt="Rentify" className="logo-on-forest h-7 w-auto" />
           </h1>
         </div>
         <NotificationsBell />
@@ -105,7 +105,7 @@ export default async function DashboardPage() {
         <div className="px-6 py-6 space-y-6 text-left">
           {/* Greeting (FinFlow light mockup) — light theme only */}
           <div className="dash-greeting">
-            <h1>Hello, {firstName}</h1>
+            <h1>Hello, {firstName} 👋</h1>
             <p>{apartment.name} · {members.length} roommate{members.length === 1 ? "" : "s"}</p>
           </div>
 

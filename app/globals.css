@@ -486,3 +486,38 @@ html[data-theme="light"] .bn-add-light {
   html[data-theme="light"] .dash-roommates { grid-column: 2; grid-row: 1; }
   html[data-theme="light"] .dash-summary { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ============================================================
+   FINFLOW POLISH (2026-12-04) — light theme only, dark untouched
+   ============================================================ */
+
+/* Auth primary button: solid forest + white text + pill in light.
+   The disabled:opacity-50 utility blended the forest remap into a
+   washed-out sage over the light page bg, so disabled stays opaque. */
+html[data-theme="light"] .auth-primary-btn {
+  background-color: #0E3B1F !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+}
+html[data-theme="light"] .auth-primary-btn:hover { background-color: #17522f !important; }
+html[data-theme="light"] .auth-primary-btn:disabled { opacity: 1 !important; }
+
+@media (max-width: 1023px) {
+  /* Mobile section order (mockup): hero -> Roommate Balances ->
+     Monthly Summary -> Quick Actions -> Recent. DOM order is kept
+     (dark unchanged); light mobile reorders via flex order. */
+  html[data-theme="light"] .dash-grid {
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  html[data-theme="light"] .dash-grid > * { margin-top: 0 !important; }
+  html[data-theme="light"] .dash-balance { order: 1; }
+  html[data-theme="light"] .dash-roommates { order: 2; }
+  html[data-theme="light"] .dash-summary { order: 3; }
+
+  /* Mobile topbar: logo on forest pill (mockup .mobile-brand .logo-pill).
+     The img carries .logo-on-forest so the original white-"ify" logo
+     is kept instead of the dark-text light variant. */
+  html[data-theme="light"] .dash-logo-wrap {
+    background: #0E3B1F; border-radius: 12px; padding: 6px 10px;
+  }
+}
