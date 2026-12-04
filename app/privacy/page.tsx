@@ -20,7 +20,7 @@ export default function PrivacyPage() {
   return (
     <main className="min-h-full bg-[#0c0e0e] text-zinc-50">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="max-w-[640px] mx-auto px-6 py-10 space-y-6 text-left">
+      <div className="max-w-[640px] mx-auto px-3 sm:px-6 py-10 space-y-6 text-left">
         <Link href="/login" className="inline-block">
           <img src="/logo.webp" alt="Rentify" className="h-9 w-auto" />
         </Link>

@@ -130,7 +130,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
   return (
     <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative pb-24">
       {/* Header */}
-      <div className="flex items-center justify-between p-6">
+      <div className="flex items-center justify-between px-3 py-6 sm:p-6">
         <button onClick={() => router.push("/dashboard")} className="p-2 -ml-2 rounded-full hover:bg-zinc-900 transition-colors cursor-pointer">
           <ArrowLeft className="h-6 w-6 text-zinc-400" />
         </button>
@@ -214,7 +214,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
       </div>
 
       {/* Main Info */}
-      <div className="p-6 text-center bg-[#181a1b]/40 border-b border-zinc-900">
+      <div className="px-3 py-6 sm:p-6 text-center bg-[#181a1b]/40 border-b border-zinc-900">
         <h1 className="text-4xl font-black tracking-tight text-zinc-100 mb-1">
           {formatCurrency(expense.totalAmount)}
         </h1>
@@ -225,7 +225,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
       </div>
 
       {/* Splits */}
-      <div className="p-6 border-b border-zinc-900">
+      <div className="px-3 py-6 sm:p-6 border-b border-zinc-900">
         <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4">How it's split</h3>
         <div className="space-y-3">
           {expense.participants.map((p: any) => (
@@ -242,7 +242,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
 
       {/* Receipt Image Rendering — themed card, full receipt visible (no crop) */}
       {expense.receiptUrl && (
-        <div className="p-6 border-b border-zinc-900">
+        <div className="px-3 py-6 sm:p-6 border-b border-zinc-900">
           <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-3 flex items-center gap-1.5">
             <Paperclip className="h-4 w-4 text-[#82d0ad]" /> Attached Receipt
           </h3>
@@ -251,7 +251,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
       )}
 
       {/* Comments — Option B (Chat Style, owner-picked 2026-12-04) */}
-      <div className="p-6 border-b border-zinc-900">
+      <div className="px-3 py-6 sm:p-6 border-b border-zinc-900">
         <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4 flex items-center gap-1.5">
           <MessageSquare className="h-4 w-4 text-[#82d0ad]" /> Comments
         </h3>
@@ -305,7 +305,7 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
       </div>
 
       {/* Audit Trail / Edit History */}
-      <div className="p-6">
+      <div className="px-3 py-6 sm:p-6">
         <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4 flex items-center gap-1.5">
           <Clock className="h-4 w-4" /> Edit History (Audit Trail)
         </h3>

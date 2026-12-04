@@ -234,7 +234,7 @@ export default function AddExpensePage() {
 
   return (
     <div className="flex flex-col h-screen bg-[#0c0e0e] text-zinc-550 relative overflow-hidden select-none">
-      <div className="flex items-center justify-between p-6 bg-[#0c0e0e] z-40 shrink-0">
+      <div className="flex items-center justify-between px-3 py-6 sm:p-6 bg-[#0c0e0e] z-40 shrink-0">
         <button
           type="button"
           aria-label="Close"
@@ -253,7 +253,7 @@ export default function AddExpensePage() {
       </div>
 
       {step === 1 && (
-        <div className="flex flex-col flex-1 pb-safe px-6 justify-between">
+        <div className="flex flex-col flex-1 pb-safe px-3 sm:px-6 justify-between">
           <div className="flex-1 flex flex-col items-center justify-center space-y-5">
             <div className="flex items-baseline justify-center relative">
               <span className="text-3xl font-bold mr-1.5 select-none text-zinc-500">{symbol}</span>
@@ -317,7 +317,7 @@ export default function AddExpensePage() {
       )}
 
       {step === 2 && (
-        <div className="flex flex-col flex-1 px-6 pb-8 justify-between text-left">
+        <div className="flex flex-col flex-1 px-3 sm:px-6 pb-8 justify-between text-left">
           <div className="flex-1 flex flex-col items-center justify-center w-full max-w-sm mx-auto space-y-6">
             <div className="text-center w-full">
               <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-[10px] mb-4">WHAT IS THIS FOR?</p>
@@ -435,7 +435,7 @@ export default function AddExpensePage() {
       )}
 
       {step === 3 && (
-        <div className="flex flex-col flex-1 px-6 pb-8 overflow-y-auto text-left justify-between">
+        <div className="flex flex-col flex-1 px-3 sm:px-6 pb-8 overflow-y-auto text-left justify-between">
           <div className="flex-1 mt-6 space-y-5">
             <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-[10px] text-center">HOW TO SPLIT?</p>
 

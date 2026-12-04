@@ -130,7 +130,7 @@ export function RoommatesClient({
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24 select-none">
       {/* Header - Mock 5 */}
-      <div className="flex items-center justify-between p-6 bg-[#0c0e0e]/80 backdrop-blur-md shrink-0">
+      <div className="flex items-center justify-between px-3 py-6 sm:p-6 bg-[#0c0e0e]/80 backdrop-blur-md shrink-0">
         <Link href="/dashboard" className="p-2 -ml-2 rounded-full hover:bg-zinc-900 transition-colors">
           <ArrowLeft className="h-5 w-5 text-zinc-400" />
         </Link>
@@ -146,12 +146,12 @@ export function RoommatesClient({
         </div>
       </div>
 
-      <div className="p-6 space-y-6 flex-1 text-left">
+      <div className="px-3 py-6 sm:p-6 space-y-6 flex-1 text-left">
         {/* Apartment house card (v0 pattern) */}
         <div className="bg-[#181a1b] border border-zinc-900 rounded-[22px] p-5 space-y-3.5">
           <div className="flex justify-between items-start gap-3">
             <div className="min-w-0">
-              <h3 className="font-extrabold text-white text-base tracking-tight truncate">{apartment.name}</h3>
+              <h3 className="font-extrabold text-white text-[15px] tracking-tight truncate">{apartment.name}</h3>
               <p className="text-[11px] text-zinc-500 font-medium mt-0.5">
                 {members.length} member{members.length === 1 ? "" : "s"} · {apartment.currency || "USD"}
               </p>
@@ -159,12 +159,12 @@ export function RoommatesClient({
             <div className="flex items-center shrink-0">
               <div className="flex">
                 {members.slice(0, 4).map((m, i) => (
-                  <Avatar key={m.userId} className={`h-8 w-8 border-2 border-[#181a1b] overflow-hidden relative ${i > 0 ? "-ml-2" : ""}`}>
+                  <Avatar key={m.userId} className={`h-7 w-7 border-2 border-[#181a1b] overflow-hidden relative ${i > 0 ? "-ml-2" : ""}`}>
                     <SafeAvatarImage src={m.user.image} alt={m.user.name || "Roommate"} />
                   </Avatar>
                 ))}
               </div>
-              <span className="ml-2.5 text-[9px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider text-[#82d0ad] bg-[#82d0ad]/10 border border-[#82d0ad]/20">
+              <span className="ml-2 text-[9px] font-extrabold px-2 py-1 rounded-full uppercase tracking-wider text-[#82d0ad] bg-[#82d0ad]/10 border border-[#82d0ad]/20">
                 {apartment.plan}
               </span>
             </div>
@@ -177,8 +177,8 @@ export function RoommatesClient({
             className="w-full flex items-center justify-between px-3 py-2.5 rounded-[14px] bg-[#1e2021] cursor-pointer"
           >
             <span className="text-[11px] font-semibold text-zinc-500">Invite code</span>
-            <span className="text-sm font-extrabold tracking-[0.18em] text-zinc-100 uppercase">
-              {String(apartment.inviteLinkToken || "").slice(0, 8)}
+            <span className="text-[13px] font-extrabold tracking-[0.14em] text-zinc-100 uppercase whitespace-nowrap">
+              {String(apartment.inviteLinkToken || "").slice(0, 8)}…
             </span>
           </button>
 
@@ -258,7 +258,7 @@ export function RoommatesClient({
                       <div className="min-w-0 flex-1 flex items-center gap-2">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <p className="font-bold text-zinc-150 text-sm leading-tight truncate">{member.user.name}</p>
+                          <p className="font-bold text-zinc-150 text-[13px] leading-tight truncate">{member.user.name}</p>
                           {member.isAdmin && (
                             <span className="text-[7px] font-black px-1.5 py-0.5 rounded uppercase tracking-widest text-[#82d0ad] bg-[#82d0ad]/10 border border-[#82d0ad]/30">
                               ADMIN
@@ -368,7 +368,7 @@ export function RoommatesClient({
               {sharedBills.map((bill, idx) => (
                 <div key={bill.id} className={`flex items-center gap-3 px-3 py-2.5 ${idx > 0 ? "border-t border-zinc-900" : ""}`}>
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold text-zinc-150 text-sm leading-tight truncate">{bill.description}</p>
+                    <p className="font-bold text-zinc-150 text-[13px] leading-tight truncate">{bill.description}</p>
                     <p className="text-[10px] text-zinc-500 font-medium mt-0.5">{bill.category} · monthly</p>
                   </div>
                   <span className="text-sm font-extrabold text-zinc-100 shrink-0">

@@ -38,7 +38,7 @@ export function BottomNav() {
           isActive ? "text-[#82d0ad]" : "text-zinc-500 group-hover:text-zinc-300"
         )} />
         <span className={cn(
-          "text-[9px] font-bold mt-1",
+          "text-[9px] font-bold mt-1 whitespace-nowrap",
           isActive ? "text-zinc-100" : "text-zinc-550"
         )}>
           {item.label}

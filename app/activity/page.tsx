@@ -102,7 +102,7 @@ export default async function ActivityPage() {
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24">
       {/* Header — logo only */}
-      <div className="pt-8 pb-4 px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
+      <div className="pt-8 pb-4 px-3 sm:px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="flex items-center gap-2">
           <h1 className="text-base font-black tracking-wide text-white">
             <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
@@ -115,7 +115,7 @@ export default async function ActivityPage() {
       </div>
 
       <ScrollArea className="flex-1">
-        <div className="px-6 py-6">
+        <div className="px-3 py-6 sm:px-6">
           <ActivityClient
             items={items}
             users={users}

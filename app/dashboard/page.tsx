@@ -109,7 +109,7 @@ export default async function DashboardPage() {
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24">
       {/* Header — logo only */}
-      <div className="pt-8 pb-4 px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
+      <div className="pt-8 pb-4 px-3 sm:px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="flex items-center gap-2">
           <h1 className="text-base font-black tracking-wide text-white">
             <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
@@ -119,38 +119,38 @@ export default async function DashboardPage() {
       </div>
 
       <ScrollArea className="flex-1">
-        <div className="px-6 py-6 space-y-6 text-left">
+        <div className="px-3 py-6 sm:px-6 space-y-6 text-left">
           {/* Greeting */}
           <div>
             <p className="text-xs font-semibold text-zinc-500">{greeting},</p>
-            <h2 className="text-lg font-extrabold text-zinc-100 tracking-tight">{firstName}</h2>
+            <h2 className="text-[17px] font-extrabold text-zinc-100 tracking-tight">{firstName}</h2>
           </div>
 
           {/* Net balance hero (v0 pattern — dark gradient in both themes) */}
           <div className="v0-hero rounded-[26px] p-5 relative overflow-hidden shadow-xl">
             <div className="flex flex-col gap-4 relative z-10">
               <div className="flex justify-between items-start gap-3">
-                <div>
-                  <p className="text-[11px] font-bold text-[#9fb3ab] mb-1.5">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold text-[#9fb3ab] mb-1.5 whitespace-nowrap">
                     Your net balance
                   </p>
-                  <h2 className="text-3.5xl font-black text-[#eef3f1] tracking-tight leading-none">
+                  <h2 className="text-3.5xl font-black text-[#eef3f1] tracking-tight leading-none whitespace-nowrap">
                     {netBalance < 0 ? "-" : "+"}{formatCurrency(netBalance, currency)}
                   </h2>
-                  <p className="text-[11px] font-semibold text-[#9fb3ab] mt-2">
-                    {netBalance > 0
-                      ? `You're owed overall${oweCount > 0 ? ` across ${oweCount} roommate${oweCount === 1 ? "" : "s"}` : ""}`
-                      : netBalance < 0
-                        ? "You owe overall"
-                        : "All settled up"}
-                  </p>
                 </div>
-                <div className={`flex items-center gap-1 text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0 ${
+                <div className={`flex items-center gap-1 text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0 whitespace-nowrap ${
                   netBalance >= 0 ? 'bg-[#82d0ad]/15 text-[#82d0ad]' : 'bg-[#ef9a86]/10 text-[#ef9a86]'
                 }`}>
                   <TrendingUp className={`h-3.5 w-3.5 ${netBalance >= 0 ? 'text-[#82d0ad]' : 'text-[#ef9a86]'}`} /> {trendText}
                 </div>
               </div>
+              <p className="text-[11px] font-semibold text-[#9fb3ab] whitespace-nowrap -mt-2">
+                {netBalance > 0
+                  ? `You're owed overall${oweCount > 0 ? ` across ${oweCount} roommate${oweCount === 1 ? "" : "s"}` : ""}`
+                  : netBalance < 0
+                    ? "You owe overall"
+                    : "All settled up"}
+              </p>
 
               {/* Per-roommate flows */}
               {roomiesToOwe.length > 0 && (

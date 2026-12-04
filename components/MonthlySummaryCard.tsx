@@ -49,7 +49,7 @@ export function MonthlySummaryCard({
     const pct = ((current - prev) / prev) * 100;
     const down = pct < 0;
     return (
-      <span className={`text-[10px] font-bold block mt-1 ${down ? "text-[#82d0ad]" : "text-[#ef9a86]"}`}>
+      <span className={`text-[9px] font-bold block mt-1 whitespace-nowrap ${down ? "text-[#82d0ad]" : "text-[#ef9a86]"}`}>
         {down ? "↓" : "↑"} {Math.abs(pct).toFixed(1)}%
       </span>
     );
@@ -81,20 +81,20 @@ export function MonthlySummaryCard({
       {/* 3 stat tiles (v0 pattern) */}
       <div className="grid grid-cols-3 gap-2.5">
         <div className="bg-[#181a1b] border border-zinc-900 p-3.5 rounded-[22px] text-left">
-          <span className="text-[10px] text-zinc-500 font-bold block uppercase tracking-widest">Household</span>
-          <span className="text-base font-black text-white block mt-1.5">{formatCurrency(totalGroupSpend, currency)}</span>
+          <span className="text-[9px] text-zinc-500 font-bold block uppercase tracking-[0.12em] whitespace-nowrap">Household</span>
+          <span className="text-[15px] font-black text-white block mt-1.5 whitespace-nowrap">{formatCurrency(totalGroupSpend, currency)}</span>
           {deltaLine(totalGroupSpend, prevGroupSpend)}
         </div>
         <div className="bg-[#181a1b] border border-zinc-900 p-3.5 rounded-[22px] text-left">
-          <span className="text-[10px] text-zinc-500 font-bold block uppercase tracking-widest">Your share</span>
-          <span className="text-base font-black text-white block mt-1.5">{formatCurrency(yourShare, currency)}</span>
+          <span className="text-[9px] text-zinc-500 font-bold block uppercase tracking-[0.12em] whitespace-nowrap">Your share</span>
+          <span className="text-[15px] font-black text-white block mt-1.5 whitespace-nowrap">{formatCurrency(yourShare, currency)}</span>
           {deltaLine(yourShare, prevYourShare)}
         </div>
         <div className="bg-[#181a1b] border border-zinc-900 p-3.5 rounded-[22px] text-left">
-          <span className="text-[10px] text-zinc-500 font-bold block uppercase tracking-widest">Expenses</span>
-          <span className="text-base font-black text-white block mt-1.5">{currentMonth.length}</span>
+          <span className="text-[9px] text-zinc-500 font-bold block uppercase tracking-[0.12em] whitespace-nowrap">Expenses</span>
+          <span className="text-[15px] font-black text-white block mt-1.5 whitespace-nowrap">{currentMonth.length}</span>
           {prevMonth.length > 0 && (
-            <span className="text-[10px] font-bold block mt-1 text-zinc-500">
+            <span className="text-[9px] font-bold block mt-1 text-zinc-500 whitespace-nowrap">
               {countDelta >= 0 ? "+" : ""}{countDelta} vs last mo
             </span>
           )}

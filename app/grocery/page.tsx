@@ -94,7 +94,7 @@ export default function GroceryPage() {
 
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24">
-      <div className="pt-8 pb-4 px-6 flex items-center gap-4 bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
+      <div className="pt-8 pb-4 px-3 sm:px-6 flex items-center gap-4 bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <Link href="/profile" className="p-2 -ml-2 rounded-full hover:bg-zinc-900 transition-colors">
           <ArrowLeft className="h-5 w-5 text-zinc-400" />
         </Link>
@@ -104,7 +104,7 @@ export default function GroceryPage() {
         </div>
       </div>
 
-      <div className="px-6 py-6 space-y-5 text-left overflow-y-auto">
+      <div className="px-3 py-6 sm:px-6 space-y-5 text-left overflow-y-auto">
         <form onSubmit={handleAdd} className="flex gap-2">
           <Input
             value={name}

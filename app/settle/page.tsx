@@ -118,7 +118,7 @@ export default function SettleUpPage() {
   return (
     <div className="flex flex-col h-screen bg-[#0c0e0e] text-zinc-50 relative overflow-hidden select-none">
       {/* Header */}
-      <div className="flex items-center justify-between p-6">
+      <div className="flex items-center justify-between px-3 py-6 sm:p-6">
         <button onClick={() => router.push("/dashboard")} className="p-2 -ml-2 rounded-full hover:bg-zinc-900 transition-colors">
           <ArrowLeft className="h-5 w-5 text-zinc-400" />
         </button>
@@ -128,7 +128,7 @@ export default function SettleUpPage() {
         <div className="w-10"></div>
       </div>
 
-      <div className="flex-1 px-6 pt-4 pb-6 overflow-y-auto text-left">
+      <div className="flex-1 px-3 sm:px-6 pt-4 pb-6 overflow-y-auto text-left">
         {fetching ? (
           <div className="flex flex-col items-center justify-center h-full text-center">
             <p className="text-zinc-550 font-medium text-xs">Loading your debts...</p>

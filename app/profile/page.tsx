@@ -56,7 +56,7 @@ export default async function ProfilePage() {
   return (
     <div className="flex flex-col h-full bg-[#0c0e0e] text-zinc-50 relative pb-24 select-none">
       {/* Header - Mock 3 style */}
-      <div className="pt-8 pb-4 px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
+      <div className="pt-8 pb-4 px-3 sm:px-6 flex justify-between items-center bg-[#0c0e0e]/80 backdrop-blur-md z-40 shrink-0">
         <div className="flex items-center gap-2">
           <h1 className="text-base font-black tracking-wide text-white">
             <img src="/logo.webp" alt="Rentify" className="h-7 w-auto" />
@@ -68,14 +68,14 @@ export default async function ProfilePage() {
       </div>
 
       <ScrollArea className="flex-1">
-        <div className="px-6 py-6 space-y-6 text-left">
+        <div className="px-3 py-6 sm:px-6 space-y-6 text-left">
           
           {/* Centered profile header (v0 pattern) */}
           <div className="flex flex-col items-center text-center pt-2">
             <Avatar className="h-[84px] w-[84px] border-2 border-[#82d0ad]/30 overflow-hidden relative shrink-0">
               <SafeAvatarImage src={user?.image} alt={session.user.name || "User"} iconClassName="h-9 w-9 text-[#82d0ad]" />
             </Avatar>
-            <h2 className="text-xl font-extrabold text-white leading-tight mt-3 tracking-tight">
+            <h2 className="text-[19px] font-extrabold text-white leading-tight mt-3 tracking-tight">
               {session.user.name || "Roommate User"}
             </h2>
             <p className="text-xs text-zinc-500 mt-1 font-semibold">
@@ -122,7 +122,7 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Theme</h4>
-                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Dark or light appearance</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Dark or light</p>
                   </div>
                 </div>
                 <ThemeToggle />

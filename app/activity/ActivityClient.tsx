@@ -93,7 +93,7 @@ export function ActivityClient({
               <IconComp className="h-5 w-5 text-[#82d0ad]" />
             </div>
             <div className="min-w-0">
-              <p className="font-extrabold text-zinc-150 text-sm leading-tight truncate">{item.description}</p>
+              <p className="font-extrabold text-zinc-150 text-[13px] leading-tight truncate">{item.description}</p>
               <p className="text-[10px] text-zinc-500 font-medium mt-0.5">Paid by {isPaidByMe ? "You" : (creator?.name || "Roommate")}</p>
             </div>
           </div>
@@ -120,7 +120,7 @@ export function ActivityClient({
               <ArrowUpRight className="h-5 w-5 text-[#82d0ad]" />
             </div>
             <div className="min-w-0">
-              <p className="font-extrabold text-zinc-150 text-sm leading-tight truncate">Settle Up Payment</p>
+              <p className="font-extrabold text-zinc-150 text-[13px] leading-tight truncate">Settle Up Payment</p>
               <p className="text-[10px] text-zinc-550 mt-0.5 truncate">
                 {isPaidByMe ? "Paid by You" : `Paid by ${payer?.name || "Roommate"}`}{item.note ? ` • ${item.note}` : ""}
               </p>

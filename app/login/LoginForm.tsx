@@ -40,7 +40,7 @@ export function LoginForm() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative overflow-hidden px-6 pb-8 pt-10 justify-between">
+    <div className="flex flex-col min-h-screen bg-[#0c0e0e] text-zinc-50 relative overflow-hidden px-3 sm:px-6 pb-8 pt-10 justify-between">
       {/* Brand Logo - Mock 4 */}
       <div className="text-center pt-4">
         <img src="/logo.webp" alt="Rentify" className="h-10 w-auto mx-auto" />

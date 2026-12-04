@@ -48,6 +48,14 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Plus Jakarta reads heavy at 700+ — cap weights app-wide (owner 2026-12-04:
+   body 400/500, nothing above semibold 600 anywhere) */
+@theme {
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 600;
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
