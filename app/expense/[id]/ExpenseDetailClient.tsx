@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Trash2, Edit2, MessageSquare, Clock, Paperclip, Check, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Trash2, Edit2, MessageSquare, Clock, Paperclip, Check, AlertTriangle, Send } from "lucide-react";
+import { SafeAvatarImage } from "@/components/SafeAvatarImage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -248,47 +249,57 @@ export default function ExpenseDetailClient({ expense, currentUserId, users }: {
         </div>
       )}
 
-      {/* Comments / Mini-Thread */}
+      {/* Comments — Option B (Chat Style, owner-picked 2026-12-04) */}
       <div className="p-6 border-b border-zinc-900">
         <h3 className="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-4 flex items-center gap-1.5">
-          <MessageSquare className="h-4 w-4" /> Comments
+          <MessageSquare className="h-4 w-4 text-[#82d0ad]" /> Comments
         </h3>
-        
+
         <div className="space-y-4 mb-6">
           {expense.comments.length === 0 ? (
             <p className="text-xs text-zinc-500 italic py-2">No comments yet. Start a discussion!</p>
           ) : (
-            expense.comments.map((c: any) => (
-              <div key={c.id} className={`flex gap-3 max-w-[85%] ${c.userId === currentUserId ? 'ml-auto flex-row-reverse' : ''}`}>
-                <div className={`p-3.5 rounded-2xl text-sm ${
-                  c.userId === currentUserId 
-                    ? 'bg-[#82d0ad] text-zinc-950 rounded-tr-none font-medium' 
-                    : 'bg-[#181a1b] border border-zinc-850 rounded-tl-none'
-                }`}>
-                  <p className={`text-[10px] font-bold mb-1 ${
-                    c.userId === currentUserId ? 'text-zinc-950/60' : 'text-zinc-550'
-                  }`}>{c.user.name}</p>
-                  <p className="leading-relaxed">{c.content}</p>
+            expense.comments.map((c: any) => {
+              const mine = c.userId === currentUserId;
+              return (
+                <div key={c.id} className={`flex gap-2.5 items-end ${mine ? "flex-row-reverse" : ""}`}>
+                  <span className="h-8 w-8 rounded-full border border-zinc-800 overflow-hidden shrink-0 block">
+                    <SafeAvatarImage src={c.user?.image} alt={c.user?.name || "Roommate"} iconClassName="h-3.5 w-3.5 text-[#82d0ad]" />
+                  </span>
+                  <div className={`max-w-[80%] px-3.5 py-2.5 text-sm border ${
+                    mine
+                      ? "bg-[#1d2b24] border-[#2a4436] text-zinc-100 rounded-2xl rounded-br-[4px]"
+                      : "bg-[#181a1b] border-[#24272a] text-zinc-150 rounded-2xl rounded-bl-[4px]"
+                  }`}>
+                    <p className="text-[11px] font-bold text-[#82d0ad] mb-0.5 flex items-baseline gap-1.5">
+                      <span>{mine ? "You" : c.user?.name || "Roommate"}</span>
+                      <span className="font-medium text-zinc-500">
+                        {new Date(c.createdAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}
+                      </span>
+                    </p>
+                    <p className="leading-relaxed break-words">{c.content}</p>
+                  </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
 
-        <form onSubmit={handleAddComment} className="flex gap-2">
-          <Input 
-            placeholder="Type your dispute or message..."
+        <form onSubmit={handleAddComment} className="flex gap-2 items-center">
+          <Input
+            placeholder="Write a comment..."
             value={commentText}
             onChange={e => setCommentText(e.target.value)}
-            className="flex-1 bg-[#181a1b] border-zinc-850 focus-visible:ring-[#82d0ad]/50 rounded-xl"
+            className="flex-1 h-[42px] bg-[#181a1b] border-zinc-900 focus-visible:ring-[#82d0ad]/50 rounded-full px-4 text-sm text-zinc-150 placeholder:text-zinc-600"
           />
-          <Button 
-            type="submit" 
+          <button
+            type="submit"
+            aria-label="Send comment"
             disabled={commentLoading || !commentText.trim()}
-            className="bg-[#82d0ad] hover:bg-[#71bda0] text-zinc-950 font-bold px-4 rounded-xl cursor-pointer"
+            className="h-[42px] w-[42px] shrink-0 rounded-full bg-[#82d0ad] hover:bg-[#71bda0] text-zinc-950 flex items-center justify-center cursor-pointer disabled:opacity-50 transition-colors"
           >
-            Send
-          </Button>
+            <Send className="h-4.5 w-4.5" />
+          </button>
         </form>
       </div>
 
