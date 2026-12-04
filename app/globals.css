@@ -269,6 +269,8 @@ html[data-theme="light"] .text-red-400,
 html[data-theme="light"] .text-red-500 { color: #c62828 !important; }
 html[data-theme="light"] .text-green-400 { color: #2e7d5b !important; }
 html[data-theme="light"] .text-blue-400 { color: #1d4ed8 !important; }
+html[data-theme="light"] .text-orange-300,
+html[data-theme="light"] .text-orange-400 { color: #c2410c !important; }
 
 /* Soft FinFlow shadows instead of dark-mode black shadows */
 html[data-theme="light"] .shadow-xl { box-shadow: 0 10px 30px rgba(16, 40, 26, 0.08) !important; }
