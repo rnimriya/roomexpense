@@ -48,6 +48,11 @@ model User {
   emailVerified DateTime? @map("email_verified")
   image         String?
   isPhantom     Boolean   @default(false)
+  // Payment-app handles for settle deep-links (all optional, user-entered).
+  venmoHandle   String?
+  cashAppHandle String?
+  zelleHandle   String?
+  upiId         String?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
@@ -63,6 +68,9 @@ model User {
   splitTemplates      SplitTemplate[]
   notifications       Notification[]
   payments            Payment[]
+  deposits            SecurityDeposit[]
+  groceryItems        GroceryItem[]         @relation("GroceryAddedBy")
+  pushSubscriptions   PushSubscription[]
 
   @@map("users")
 }
@@ -101,8 +109,61 @@ model Apartment {
   splitTemplates SplitTemplate[]
   notifications  Notification[]
   payments       Payment[]
+  deposits       SecurityDeposit[]
+  groceryItems   GroceryItem[]
 
   @@map("apartments")
+}
+
+model SecurityDeposit {
+  id           String    @id @default(cuid())
+  apartmentId  String
+  userId       String
+  amount       Int // Stored in cents
+  paidDate     DateTime  @default(now())
+  returnedDate DateTime?
+  notes        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  apartment Apartment @relation(fields: [apartmentId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([apartmentId, createdAt])
+  @@index([userId])
+  @@map("security_deposits")
+}
+
+model GroceryItem {
+  id          String   @id @default(cuid())
+  apartmentId String
+  name        String
+  qty         String?
+  addedById   String
+  done        Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  apartment Apartment @relation(fields: [apartmentId], references: [id], onDelete: Cascade)
+  addedBy   User      @relation("GroceryAddedBy", fields: [addedById], references: [id], onDelete: Cascade)
+
+  @@index([apartmentId, done, createdAt])
+  @@index([addedById])
+  @@map("grocery_items")
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_subscriptions")
 }
 
 model ApartmentMember {

@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { addRoommateAction } from "@/app/actions";
-import { UserPlus, Sparkles, RefreshCw } from "lucide-react";
-import { PaywallUpgradeModal } from "@/components/PaywallUpgradeModal";
+import { UserPlus, Sparkles } from "lucide-react";
 
 const AVATARS = [
   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=250&auto=format&fit=crop",
@@ -19,14 +18,12 @@ const AVATARS = [
   "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=250&auto=format&fit=crop"
 ];
 
-export function RoommateForm({ apartmentId, memberCount = 1 }: { apartmentId: string; memberCount?: number }) {
+export function RoommateForm({ apartmentId: _apartmentId, memberCount: _memberCount = 1 }: { apartmentId: string; memberCount?: number }) {
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [loading, setLoading] = useState(false);
-  const [paywallOpen, setPaywallOpen] = useState(false);
-  const [paywallTier, setPaywallTier] = useState<"BASIC" | "PRO">("BASIC");
 
   const handleRandomAvatar = () => {
     const randomIndex = Math.floor(Math.random() * AVATARS.length);
@@ -51,22 +48,10 @@ export function RoommateForm({ apartmentId, memberCount = 1 }: { apartmentId: st
       toast.success("Roommate added successfully!");
       router.refresh();
     } catch (err: any) {
-      if (err.message && err.message.includes("PAYWALL_BASIC_TRIGGERED")) {
-        setPaywallTier("BASIC");
-        setPaywallOpen(true);
-      } else if (err.message && err.message.includes("PAYWALL_PRO_TRIGGERED")) {
-        setPaywallTier("PRO");
-        setPaywallOpen(true);
-      } else {
-        toast.error(err.message || "Failed to add roommate");
-      }
+      toast.error(err.message || "Failed to add roommate");
     } finally {
       setLoading(false);
     }
-  };
-
-  const handlePaywallSuccess = async () => {
-    await handleSubmit();
   };
 
   return (
@@ -131,18 +116,6 @@ export function RoommateForm({ apartmentId, memberCount = 1 }: { apartmentId: st
           <UserPlus className="h-4.5 w-4.5" /> Add Roommate
         </button>
       </form>
-
-      {/* SaaS Paywall Upgrade Modal */}
-      {paywallOpen && (
-        <PaywallUpgradeModal
-          open={paywallOpen}
-          onOpenChange={setPaywallOpen}
-          apartmentId={apartmentId}
-          tier={paywallTier}
-          memberCount={memberCount}
-          onSuccess={handlePaywallSuccess}
-        />
-      )}
     </>
   );
 }

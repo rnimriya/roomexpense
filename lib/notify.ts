@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { sendPushToUser } from "@/lib/push";
 
 /** Create in-app notifications for apartment members (excluding the actor). */
 export async function notifyApartmentMembers(params: {
@@ -24,6 +25,14 @@ export async function notifyApartmentMembers(params: {
       link: params.link ?? null,
     })),
   });
+  // Best-effort Web Push alongside the in-app notification (no-op if unconfigured).
+  await Promise.all(
+    members.map((m) =>
+      sendPushToUser(m.userId, { title: params.title, body: params.body, link: params.link }).catch(
+        () => undefined
+      )
+    )
+  );
 }
 
 export async function notifyUser(params: {
@@ -44,4 +53,9 @@ export async function notifyUser(params: {
       link: params.link ?? null,
     },
   });
+  await sendPushToUser(params.userId, {
+    title: params.title,
+    body: params.body,
+    link: params.link,
+  }).catch(() => undefined);
 }

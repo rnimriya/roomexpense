@@ -19,6 +19,10 @@ export default async function AccountSettingsPage() {
       name: true,
       email: true,
       phone: true,
+      venmoHandle: true,
+      cashAppHandle: true,
+      zelleHandle: true,
+      upiId: true,
       apartmentMembers: {
         select: {
           isAdmin: true,
@@ -52,6 +56,10 @@ export default async function AccountSettingsPage() {
             apartmentId={apartment?.id ?? null}
             initialCurrency={apartment?.currency || "USD"}
             isAdmin={membership?.isAdmin ?? false}
+            initialVenmo={user?.venmoHandle || ""}
+            initialCashApp={user?.cashAppHandle || ""}
+            initialZelle={user?.zelleHandle || ""}
+            initialUpi={user?.upiId || ""}
           />
         </div>
 

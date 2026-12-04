@@ -3,6 +3,7 @@ import { authOptions } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Bell, MessageSquare, AlertCircle } from "lucide-react";
+import { PushToggle } from "@/components/PushToggle";
 
 export default async function NotificationsSettingsPage() {
   const session = await getServerSession(authOptions);
@@ -25,6 +26,7 @@ export default async function NotificationsSettingsPage() {
           </p>
 
           <div className="space-y-3.5">
+            <PushToggle />
             {/* Toggle Row 1 */}
             <div className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between">
               <div className="flex items-center gap-3.5">

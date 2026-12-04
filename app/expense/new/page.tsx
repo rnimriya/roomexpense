@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Paperclip, User } from "lucide-react";
+import { Check, Paperclip, User, Camera, ScanLine, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { createExpenseAction, getSplitTemplatesAction, getApartmentMembersAction } from "@/app/actions";
@@ -26,6 +26,81 @@ export default function AddExpensePage() {
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>("");
   const [receiptUrl, setReceiptUrl] = useState<string>("");
   const [isRecurring, setIsRecurring] = useState(false);
+  const [receiptFile, setReceiptFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const [storageNote, setStorageNote] = useState<string>("");
+
+  const handleReceiptFile = async (file: File) => {
+    setReceiptFile(file);
+    setUploading(true);
+    setStorageNote("");
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const res = await fetch("/api/receipts/upload", { method: "POST", body: form });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (res.status === 501) {
+        setStorageNote("Receipt photo storage is not configured yet — the photo stays on this device only. Paste a link below to attach one.");
+        return;
+      }
+      if (!res.ok || !data.url) throw new Error(data.error || "Upload failed.");
+      setReceiptUrl(data.url);
+      toast.success("Receipt photo attached.");
+    } catch (err: any) {
+      toast.error(err.message || "Could not upload receipt photo.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  // Client-side OCR (Tesseract.js from CDN, loaded on demand). Prefills the
+  // amount only when a confident total is found — never fakes a result.
+  const handleScan = async () => {
+    if (!receiptFile) {
+      toast.error("Choose a receipt photo first.");
+      return;
+    }
+    setScanning(true);
+    try {
+      const w = window as unknown as { Tesseract?: { recognize: (img: File, lang: string) => Promise<{ data: { text: string } }> } };
+      if (!w.Tesseract) {
+        await new Promise<void>((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error("Could not load the scanner."));
+          document.head.appendChild(script);
+        });
+      }
+      if (!w.Tesseract) throw new Error("Scanner unavailable.");
+      const { data } = await w.Tesseract.recognize(receiptFile, "eng");
+      const text = data.text || "";
+      // Prefer a number on a "total" line; otherwise the largest money-like number.
+      const money = /(\d{1,3}(?:,\d{3})*\.\d{2})/g;
+      const totalLine = text.split("\n").find((l) => /total/i.test(l) && money.test(l));
+      money.lastIndex = 0;
+      let cents: number | null = null;
+      if (totalLine) {
+        const m = totalLine.match(money);
+        if (m) cents = Math.round(parseFloat(m[m.length - 1].replace(/,/g, "")) * 100);
+      }
+      if (cents === null) {
+        const all = Array.from(text.matchAll(money)).map((m) => Math.round(parseFloat(m[1].replace(/,/g, "")) * 100));
+        if (all.length) cents = Math.max(...all);
+      }
+      if (cents && cents > 0) {
+        setAmountString(String(cents));
+        toast.success(`Scanned amount: ${(cents / 100).toFixed(2)} — please verify before saving.`);
+      } else {
+        toast.error("Could not read an amount from that photo. Please enter it manually.");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Scan failed. Please enter the amount manually.");
+    } finally {
+      setScanning(false);
+    }
+  };
 
   const [members, setMembers] = useState<Member[]>([]);
   const [currency, setCurrency] = useState("USD");
@@ -222,21 +297,46 @@ export default function AddExpensePage() {
               </select>
             </div>
 
-            <div className="w-full">
-              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-2">
-                Receipt link (optional)
+            <div className="w-full space-y-2">
+              <label className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block">
+                Receipt photo (optional)
               </label>
+              <div className="flex gap-2">
+                <label className="flex-1 h-12 bg-[#1e2021] border border-zinc-900 rounded-xl text-sm text-zinc-300 flex items-center justify-center gap-2 cursor-pointer hover:border-zinc-700">
+                  {uploading ? <Loader2 className="h-4 w-4 animate-spin text-[#82d0ad]" /> : <Camera className="h-4 w-4 text-[#82d0ad]" />}
+                  {uploading ? "Uploading…" : receiptFile ? receiptFile.name.slice(0, 24) : "Add receipt photo"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) handleReceiptFile(f);
+                    }}
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={handleScan}
+                  disabled={scanning || !receiptFile}
+                  className="h-12 px-4 bg-zinc-900 border border-zinc-850 hover:border-[#82d0ad]/50 text-zinc-200 font-bold rounded-xl text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                >
+                  {scanning ? <Loader2 className="h-4 w-4 animate-spin" /> : <ScanLine className="h-4 w-4 text-[#82d0ad]" />}
+                  {scanning ? "Scanning…" : "Scan amount"}
+                </button>
+              </div>
+              {storageNote && <p className="text-[9px] text-orange-400">{storageNote}</p>}
               <div className="relative flex items-center">
                 <Paperclip className="absolute left-4 h-4 w-4 text-zinc-500" />
                 <Input
                   value={receiptUrl}
                   onChange={(e) => setReceiptUrl(e.target.value)}
-                  placeholder="https://... (link to a photo of the receipt)"
+                  placeholder="…or paste a link to the receipt image"
                   className="h-12 bg-[#1e2021] border-zinc-900 rounded-xl text-sm pl-11 text-zinc-200"
                 />
               </div>
-              <p className="text-[9px] text-zinc-550 mt-1.5">
-                Receipt photo uploads are not enabled yet — paste a link to the receipt image instead.
+              <p className="text-[9px] text-zinc-550">
+                Scan reads the total from the photo on your device — always verify the amount before saving.
               </p>
             </div>
 

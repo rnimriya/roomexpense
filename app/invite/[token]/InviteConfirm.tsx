@@ -25,13 +25,7 @@ export function InviteConfirm({
       router.push("/dashboard");
       router.refresh();
     } catch (err: any) {
-      if (err.message?.includes("PAYWALL_BASIC_TRIGGERED")) {
-        toast.error("This apartment is full on the Free plan. Ask an admin to upgrade.");
-      } else if (err.message?.includes("PAYWALL_PRO_TRIGGERED")) {
-        toast.error("This apartment is full on the Basic plan. Ask an admin to upgrade.");
-      } else {
-        toast.error(err.message || "Could not join this apartment.");
-      }
+      toast.error(err.message || "Could not join this apartment.");
     } finally {
       setLoading(false);
     }

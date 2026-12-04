@@ -16,6 +16,10 @@ export function AccountForm({
   apartmentId,
   initialCurrency,
   isAdmin,
+  initialVenmo = "",
+  initialCashApp = "",
+  initialZelle = "",
+  initialUpi = "",
 }: {
   initialName: string;
   initialPhone: string;
@@ -23,18 +27,33 @@ export function AccountForm({
   apartmentId: string | null;
   initialCurrency: string;
   isAdmin: boolean;
+  initialVenmo?: string;
+  initialCashApp?: string;
+  initialZelle?: string;
+  initialUpi?: string;
 }) {
   const router = useRouter();
   const [name, setName] = useState(initialName);
   const [phone, setPhone] = useState(initialPhone);
   const [currency, setCurrency] = useState(initialCurrency);
+  const [venmo, setVenmo] = useState(initialVenmo);
+  const [cashApp, setCashApp] = useState(initialCashApp);
+  const [zelle, setZelle] = useState(initialZelle);
+  const [upi, setUpi] = useState(initialUpi);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     try {
-      await updateProfileAction({ name, phone });
+      await updateProfileAction({
+        name,
+        phone,
+        venmoHandle: venmo,
+        cashAppHandle: cashApp,
+        zelleHandle: zelle,
+        upiId: upi,
+      });
       if (apartmentId && isAdmin && currency !== initialCurrency) {
         await updateApartmentSettingsAction({ currency });
       }
@@ -103,6 +122,37 @@ export function AccountForm({
           </select>
         </div>
         {!isAdmin && <p className="text-[8px] text-zinc-600 mt-1">Only apartment admins can change the currency.</p>}
+      </div>
+
+      <div className="pt-2">
+        <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest block mb-1">Payment handles (for settle links)</p>
+        <p className="text-[9px] text-zinc-600 mb-3">Roommates see a one-tap pay button when you save these.</p>
+        <div className="space-y-3">
+          <Input
+            value={venmo}
+            onChange={(e) => setVenmo(e.target.value)}
+            placeholder="Venmo username (without @)"
+            className="h-12 bg-[#181a1b] border-zinc-900 rounded-xl text-zinc-200"
+          />
+          <Input
+            value={cashApp}
+            onChange={(e) => setCashApp(e.target.value)}
+            placeholder="Cash App $cashtag (without $)"
+            className="h-12 bg-[#181a1b] border-zinc-900 rounded-xl text-zinc-200"
+          />
+          <Input
+            value={zelle}
+            onChange={(e) => setZelle(e.target.value)}
+            placeholder="Zelle email or phone"
+            className="h-12 bg-[#181a1b] border-zinc-900 rounded-xl text-zinc-200"
+          />
+          <Input
+            value={upi}
+            onChange={(e) => setUpi(e.target.value)}
+            placeholder="UPI ID (name@bank)"
+            className="h-12 bg-[#181a1b] border-zinc-900 rounded-xl text-zinc-200"
+          />
+        </div>
       </div>
 
       <button

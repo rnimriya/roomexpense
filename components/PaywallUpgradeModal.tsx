@@ -3,10 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Sparkles, CheckCircle2 } from "lucide-react";
+import { Sparkles, CheckCircle2, CreditCard } from "lucide-react";
 import { toast } from "sonner";
 
 const PAYPAL_CLIENT_ID = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
+const STRIPE_PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+
+type Period = "MONTHLY" | "YEARLY";
+const PRICES: Record<Period, string> = { MONTHLY: "4.99", YEARLY: "39.99" };
 
 declare global {
   interface Window {
@@ -21,27 +25,31 @@ declare global {
   }
 }
 
+/**
+ * Premium upgrade: flat per-household price ($4.99/mo or $39.99/yr), one payer.
+ * PayPal (in-modal buttons) and Card/Stripe (hosted checkout redirect).
+ * Unconfigured providers show an honest "not available yet" state.
+ */
 export function PaywallUpgradeModal({
   open,
   onOpenChange,
-  tier,
-  memberCount = 1,
   onSuccess,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   apartmentId?: string;
-  tier: "BASIC" | "PRO";
+  // Legacy props kept so older call sites keep compiling; ignored now.
+  tier?: "BASIC" | "PRO";
   memberCount?: number;
   onSuccess?: () => void;
 }) {
-  const isBasic = tier === "BASIC";
-  const rateUSD = isBasic ? 2.5 : 4.0;
-  const totalUSD = (rateUSD * Math.max(1, memberCount)).toFixed(2);
+  const [period, setPeriod] = useState<Period>("MONTHLY");
   const [sdkReady, setSdkReady] = useState(false);
   const [processing, setProcessing] = useState(false);
   const buttonsRef = useRef<HTMLDivElement>(null);
   const renderedRef = useRef(false);
+  const periodRef = useRef<Period>(period);
+  periodRef.current = period;
 
   useEffect(() => {
     if (!open) {
@@ -58,7 +66,7 @@ export function PaywallUpgradeModal({
         const res = await fetch("/api/paypal/create-order", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ plan: tier }),
+          body: JSON.stringify({ plan: "PREMIUM", period: periodRef.current }),
         });
         const data = (await res.json()) as { id?: string; error?: string };
         if (!res.ok || !data.id) {
@@ -78,7 +86,7 @@ export function PaywallUpgradeModal({
           if (!res.ok || result.status !== "COMPLETED") {
             throw new Error(result.error || "Payment was not completed.");
           }
-          toast.success(`Rentify ${isBasic ? "Basic" : "Pro"} activated for 30 days!`);
+          toast.success("Rentify Premium activated for your household!");
           onSuccess?.();
           onOpenChange(false);
         } catch (err) {
@@ -96,7 +104,28 @@ export function PaywallUpgradeModal({
       buttons.close?.();
       renderedRef.current = false;
     };
-  }, [open, sdkReady, tier, isBasic, onSuccess, onOpenChange]);
+  }, [open, sdkReady, onSuccess, onOpenChange]);
+
+  const handleStripe = async () => {
+    setProcessing(true);
+    try {
+      const res = await fetch("/api/stripe/create-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ period }),
+      });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        throw new Error(data.error || "Could not start card checkout.");
+      }
+      window.location.href = data.url;
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Card checkout failed. Please try again.");
+      setProcessing(false);
+    }
+  };
+
+  const anyConfigured = Boolean(PAYPAL_CLIENT_ID || STRIPE_PUBLISHABLE_KEY);
 
   return (
     <>
@@ -110,49 +139,83 @@ export function PaywallUpgradeModal({
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="bg-zinc-900 border-zinc-800 text-zinc-50 max-w-[90%] rounded-2xl relative overflow-hidden p-6 select-none">
           <div className="absolute top-0 right-0 bg-[#82d0ad]/10 border-b border-l border-[#82d0ad]/20 px-3 py-1 text-[9px] font-bold text-[#82d0ad] rounded-bl-xl uppercase tracking-wider flex items-center gap-1">
-            <Sparkles className="h-3 w-3" /> {PAYPAL_CLIENT_ID ? "PayPal Checkout" : "Coming Soon"}
+            <Sparkles className="h-3 w-3" /> {anyConfigured ? "Premium" : "Coming Soon"}
           </div>
 
           <DialogHeader className="items-center text-center mt-4">
             <div className="h-14 w-14 bg-[#82d0ad]/10 rounded-full flex items-center justify-center mb-2">
               <Sparkles className="h-6 w-6 text-[#82d0ad]" />
             </div>
-            <DialogTitle className="text-xl font-black text-zinc-100">Rentify {isBasic ? "Basic" : "Pro"}</DialogTitle>
+            <DialogTitle className="text-xl font-black text-zinc-100">Rentify Premium</DialogTitle>
             <p className="text-xs text-zinc-450 mt-1.5 max-w-xs mx-auto leading-relaxed">
-              Your apartment has reached the roommate limit of its current plan.
-              {PAYPAL_CLIENT_ID
-                ? " Pay with PayPal to upgrade for 30 days."
+              One flat price for your whole household — one person pays, everyone is covered.
+              {anyConfigured
+                ? ""
                 : " Paid upgrades are not available yet — billing is being set up and will be enabled soon."}
             </p>
           </DialogHeader>
 
-          <div className="my-5 p-4 bg-[#0c0e0e] border border-zinc-850 rounded-2xl space-y-3.5 text-left">
-            <div className="flex justify-between items-center text-xs">
-              <span className="text-zinc-450 font-medium">Pricing:</span>
-              <span className="text-zinc-200 font-bold">${rateUSD.toFixed(2)} / roommate / month</span>
-            </div>
-            <div className="border-t border-zinc-850 pt-3 flex justify-between items-center">
-              <p className="text-xs font-bold text-zinc-100">Total for 30 days ({memberCount} roommate{memberCount === 1 ? "" : "s"})</p>
-              <p className="text-base font-black text-white">${totalUSD}</p>
-            </div>
+          <div className="grid grid-cols-2 gap-2 my-4">
+            {(["MONTHLY", "YEARLY"] as Period[]).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setPeriod(p)}
+                className={`p-3 rounded-xl border text-left cursor-pointer transition-colors ${
+                  period === p
+                    ? "bg-[#82d0ad]/10 border-[#82d0ad]/40"
+                    : "bg-[#0c0e0e] border-zinc-850 hover:border-zinc-700"
+                }`}
+              >
+                <p className="text-[9px] font-bold uppercase tracking-widest text-zinc-500">
+                  {p === "MONTHLY" ? "Monthly" : "Yearly"}
+                </p>
+                <p className="text-base font-black text-white mt-1">
+                  ${PRICES[p]}
+                  <span className="text-[10px] font-bold text-zinc-500"> /{p === "MONTHLY" ? "month" : "year"}</span>
+                </p>
+              </button>
+            ))}
           </div>
 
-          <div className="space-y-2 mb-6 text-left">
-            <div className="flex items-center gap-2 text-xs text-zinc-400">
-              <CheckCircle2 className="h-4 w-4 text-[#82d0ad] shrink-0" />
-              <span>{isBasic ? "Up to 5 roommates per apartment" : "Unlimited roommates per apartment"}</span>
-            </div>
-            <div className="flex items-center gap-2 text-xs text-zinc-400">
-              <CheckCircle2 className="h-4 w-4 text-[#82d0ad] shrink-0" />
-              <span>Split templates & recurring bills</span>
-            </div>
+          <div className="space-y-2 mb-5 text-left">
+            {[
+              "Everything in Free — unlimited roommates & expenses",
+              "CSV import from Splitwise and other apps",
+              "Security-deposit tracking for the whole household",
+            ].map((line) => (
+              <div key={line} className="flex items-center gap-2 text-xs text-zinc-400">
+                <CheckCircle2 className="h-4 w-4 text-[#82d0ad] shrink-0" />
+                <span>{line}</span>
+              </div>
+            ))}
           </div>
 
-          {PAYPAL_CLIENT_ID ? (
-            <div>
-              <div ref={buttonsRef} className="min-h-[45px]" />
-              {processing && <p className="text-[10px] text-zinc-500 text-center mt-2">Confirming payment…</p>}
-              {!sdkReady && <p className="text-[10px] text-zinc-500 text-center mt-2">Loading PayPal…</p>}
+          {anyConfigured ? (
+            <div className="space-y-3">
+              {STRIPE_PUBLISHABLE_KEY && (
+                <button
+                  type="button"
+                  onClick={handleStripe}
+                  disabled={processing}
+                  className="w-full h-12 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition-transform text-sm cursor-pointer disabled:opacity-50"
+                >
+                  <CreditCard className="h-4.5 w-4.5" /> Pay by Card — ${PRICES[period]}
+                </button>
+              )}
+              {PAYPAL_CLIENT_ID && (
+                <div>
+                  <div ref={buttonsRef} className="min-h-[45px]" />
+                  {!sdkReady && <p className="text-[10px] text-zinc-500 text-center mt-2">Loading PayPal…</p>}
+                </div>
+              )}
+              {processing && <p className="text-[10px] text-zinc-500 text-center">Processing…</p>}
+              {!STRIPE_PUBLISHABLE_KEY && (
+                <p className="text-[10px] text-zinc-550 text-center">Card payments are not available yet.</p>
+              )}
+              {!PAYPAL_CLIENT_ID && (
+                <p className="text-[10px] text-zinc-550 text-center">PayPal is not available yet.</p>
+              )}
             </div>
           ) : (
             <button

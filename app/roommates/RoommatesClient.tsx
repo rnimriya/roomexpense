@@ -13,6 +13,9 @@ import { RoommateForm } from "./RoommateForm";
 import { RemoveRoommateButton } from "./RemoveRoommateButton";
 import { InviteLinkBox } from "./InviteLinkBox";
 import { updateRoommateProfileAction, toggleAdminAction, setActiveApartmentAction } from "@/app/actions";
+import { PaywallUpgradeModal } from "@/components/PaywallUpgradeModal";
+import { DepositTracker } from "@/components/DepositTracker";
+import { currencySymbol } from "@/lib/format";
 
 const AVATARS = [
   "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=250&auto=format&fit=crop",
@@ -38,6 +41,7 @@ export function RoommatesClient({
 }) {
   const router = useRouter();
   const [switching, setSwitching] = useState(false);
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
 
   const handleSwitchApartment = async (apartmentId: string) => {
     if (apartmentId === apartment.id || switching) return;
@@ -155,21 +159,42 @@ export function RoommatesClient({
               </select>
             )}
             <p className="text-[10px] text-zinc-455 mt-1 leading-relaxed">
-              {apartment.plan === "PRO" 
-                ? "Pro Plan Active (Unlimited roommates)" 
-                : apartment.plan === "BASIC"
-                ? `Basic Plan Active (${members.length}/2 Roommates limit)`
-                : `Free Plan (${members.length}/1 Roommate limit)`
-              }
-              {apartment.plan !== "FREE" && apartment.planExpiresAt
+              {apartment.plan === "PREMIUM"
+                ? "Premium active — whole household covered"
+                : "Free plan — unlimited roommates & expenses"}
+              {apartment.plan === "PREMIUM" && apartment.planExpiresAt
                 ? ` • Active until ${new Date(apartment.planExpiresAt).toLocaleDateString()}`
                 : ""}
             </p>
+            {apartment.plan !== "PREMIUM" && (
+              <button
+                type="button"
+                onClick={() => setUpgradeOpen(true)}
+                className="mt-2.5 h-9 px-3.5 bg-[#82d0ad] text-zinc-950 hover:bg-[#71bda0] font-black rounded-xl text-[11px] flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+              >
+                <Sparkles className="h-3.5 w-3.5" /> Upgrade — $4.99/mo for the household
+              </button>
+            )}
           </div>
           <span className="text-[9px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider text-[#82d0ad] bg-[#82d0ad]/10 border border-[#82d0ad]/20">
             {apartment.plan}
           </span>
         </div>
+
+        <DepositTracker
+          members={members}
+          currencySymbol={currencySymbol(apartment.currency || "USD")}
+          onUpgrade={() => setUpgradeOpen(true)}
+        />
+
+        {upgradeOpen && (
+          <PaywallUpgradeModal
+            open={upgradeOpen}
+            onOpenChange={setUpgradeOpen}
+            apartmentId={apartment.id}
+            onSuccess={() => router.refresh()}
+          />
+        )}
 
         {/* Search Field - Mock 5 */}
         <div className="relative flex items-center">

@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { MonthlySummaryCard } from "@/components/MonthlySummaryCard";
 import { NotificationsBell } from "@/components/NotificationsBell";
+import { NudgeButton } from "@/components/NudgeButton";
 import { Plus, ArrowUpRight, ArrowDownLeft, Receipt, TrendingUp, User } from "lucide-react";
 import { getUserMembership, ensureApartmentAdmin } from "@/lib/authz";
 import { getApartmentBalances } from "@/lib/balances";
@@ -177,12 +178,15 @@ export default async function DashboardPage() {
                     </div>
                   </div>
 
-                  <div className="text-right">
+                  <div className="text-right flex flex-col items-end gap-1.5">
                     <span className={`text-base font-black tracking-tight ${
                       share > 0 ? 'text-[#82d0ad]' : 'text-orange-400'
                     }`}>
                       {formatCurrency(share, currency)}
                     </span>
+                    {share > 0 && (
+                      <NudgeButton senderId={currentUserId} recipientId={rUser.id} amountCents={share} />
+                    )}
                   </div>
                 </div>
               ))}

@@ -153,8 +153,15 @@ export function LoginForm() {
       <InstallAppButton />
 
       {/* Footer Legal - Mock 4 */}
-      <div className="text-center text-[8px] font-bold tracking-[0.18em] text-zinc-600 max-w-xs mx-auto leading-relaxed pt-4">
-        © 2026 RENTIFY. SPLIT BILLS, NOT FRIENDSHIPS.
+      <div className="text-center text-[8px] font-bold tracking-[0.18em] text-zinc-600 max-w-xs mx-auto leading-relaxed pt-4 space-y-2">
+        <p>© 2026 RENTIFY. SPLIT BILLS, NOT FRIENDSHIPS.</p>
+        <p className="flex flex-wrap justify-center gap-x-3 gap-y-1 normal-case tracking-normal text-[10px] font-medium">
+          <Link href="/tools/rent-split-calculator" className="hover:text-zinc-300">Rent Split Calculator</Link>
+          <Link href="/tools/bill-split-calculator" className="hover:text-zinc-300">Bill Split Calculator</Link>
+          <Link href="/splitwise-alternative" className="hover:text-zinc-300">Splitwise Alternative</Link>
+          <Link href="/privacy" className="hover:text-zinc-300">Privacy</Link>
+          <Link href="/terms" className="hover:text-zinc-300">Terms</Link>
+        </p>
       </div>
     </div>
   );

@@ -43,5 +43,10 @@ export const config = {
     "/roommates/:path*",
     "/invite/:path*",
     "/apartment/:path*",
+    "/rent/:path*",
+    "/grocery/:path*",
+    "/reports/:path*",
+    "/import/:path*",
+    "/billing/:path*",
   ],
 };

@@ -14,8 +14,8 @@ export default async function HelpSettingsPage() {
       a: "Equal splits take the total cost of the expense and divide it evenly among all members in the apartment. For example, a $60 grocery bill with 3 roommates creates a $20 share for each."
     },
     {
-      q: "What is Stripe Connect integration?",
-      a: "Stripe Connect lets you natively pay back roommates with your credit or debit card directly in the app. Funds are transferred securely and update the balance immediately."
+      q: "How do I pay my roommate back?",
+      a: "On the Settle screen you can open Venmo, Cash App, or UPI with the amount prefilled (if your roommate saved their handle in their profile), copy their Zelle details, or pay any other way and record the payment so balances stay correct."
     },
     {
       q: "What is a Phantom Roommate?",
@@ -23,7 +23,11 @@ export default async function HelpSettingsPage() {
     },
     {
       q: "What are the subscription tiers?",
-      a: "Rentify offers 3 tiers: Free (1 roommate), Basic ($5/mo for up to 2 roommates), and Pro ($12/mo for unlimited roommates). Trials are free for 30 days."
+      a: "Free includes unlimited roommates and unlimited expenses — core splitting is free forever. Premium is one flat price for the whole household ($4.99/month or $39.99/year, one person pays) and adds CSV import and security-deposit tracking."
+    },
+    {
+      q: "How do I split rent fairly?",
+      a: "Use the Rent Split tool (Profile → Rent Split Calculator) to split by room size, by income, equally, or prorated for someone who moved in or out mid-month — then create the rent expense in one tap."
     }
   ];
 

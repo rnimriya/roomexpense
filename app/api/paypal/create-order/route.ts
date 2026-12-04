@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
 import { ensureApartmentAdmin, requireMembership, requireUserApartment } from "@/lib/authz";
 import { createPayPalOrder, paypalConfigured } from "@/lib/paypal";
-import { planPriceCents } from "@/lib/plans";
+import { normalizePeriod, planPriceCents } from "@/lib/plans";
 
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
@@ -18,15 +17,18 @@ export async function POST(req: Request) {
   }
 
   let plan = "";
+  let periodRaw: unknown;
   try {
-    const body = (await req.json()) as { plan?: string };
-    plan = (body.plan || "").toUpperCase();
+    const body = (await req.json()) as { plan?: string; period?: string };
+    plan = (body.plan || "PREMIUM").toUpperCase();
+    periodRaw = body.period;
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
-  if (plan !== "BASIC" && plan !== "PRO") {
-    return NextResponse.json({ error: "Plan must be BASIC or PRO." }, { status: 400 });
+  if (plan !== "PREMIUM" && plan !== "BASIC" && plan !== "PRO") {
+    return NextResponse.json({ error: "Plan must be PREMIUM." }, { status: 400 });
   }
+  const period = normalizePeriod(periodRaw);
 
   try {
     const membership = await requireUserApartment(userId);
@@ -36,21 +38,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Only apartment admins can upgrade the plan." }, { status: 403 });
     }
 
-    const memberCount = await prisma.apartmentMember.count({
-      where: { apartmentId: membership.apartmentId },
-    });
-    // Amount is computed server-side from pricing × member count — never from the client.
-    const amountCents = planPriceCents(plan, memberCount);
+    // Flat per-household price, computed server-side — never from the client.
+    const amountCents = planPriceCents("PREMIUM", period);
     if (!amountCents) {
       return NextResponse.json({ error: "Unknown plan." }, { status: 400 });
     }
 
-    const customId = `${membership.apartmentId}:${plan}:${userId}`;
+    const customId = `${membership.apartmentId}:PREMIUM:${period}:${userId}`;
     const order = await createPayPalOrder(
       amountCents,
       "USD",
       customId,
-      `Rentify ${plan === "BASIC" ? "Basic" : "Pro"} — 1 month (${memberCount} roommate${memberCount === 1 ? "" : "s"})`
+      `Rentify Premium — ${period === "YEARLY" ? "1 year" : "1 month"} (whole household)`
     );
     return NextResponse.json({ id: order.id });
   } catch (err) {

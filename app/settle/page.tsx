@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { getPeopleYouOweAction, createSettlementAction } from "@/app/actions";
 import { StripeCheckoutModal } from "@/components/StripeCheckoutModal";
+import { venmoLink, cashAppLink, upiLink, zelleText } from "@/lib/payment-links";
 
 export default function SettleUpPage() {
   const router = useRouter();
@@ -54,12 +55,32 @@ export default function SettleUpPage() {
   }, [payeeId, peopleYouOwe]);
 
   const selectedPayee = peopleYouOwe.find(p => p.userId === payeeId);
-  const payeeEmail = selectedPayee?.user?.email || "";
   const payeeName = selectedPayee?.user?.name || "Roommate";
   const paymentAmount = parseFloat(amountStr) || 0;
+  const paymentCents = Math.round(paymentAmount * 100);
 
-  // Payment deep links
-  const venmoLink = `https://venmo.com/?txn=pay&recipients=${encodeURIComponent(payeeEmail)}&amount=${paymentAmount}&note=${encodeURIComponent("Rentify Settlement")}`;
+  // Payment deep links (only when the roommate saved that handle in their profile)
+  const venmo = selectedPayee?.user?.venmoHandle
+    ? venmoLink(selectedPayee.user.venmoHandle, paymentCents)
+    : null;
+  const cashApp = selectedPayee?.user?.cashAppHandle
+    ? cashAppLink(selectedPayee.user.cashAppHandle, paymentCents)
+    : null;
+  const upi = selectedPayee?.user?.upiId ? upiLink(selectedPayee.user.upiId, paymentCents) : null;
+  const zelle = selectedPayee?.user?.zelleHandle
+    ? zelleText(selectedPayee.user.zelleHandle, paymentCents)
+    : null;
+  const hasAnyHandle = Boolean(venmo || cashApp || upi || zelle);
+
+  const copyZelle = async () => {
+    if (!zelle) return;
+    try {
+      await navigator.clipboard.writeText(zelle);
+      toast.success("Zelle details copied.");
+    } catch {
+      toast.error("Could not copy. Long-press to copy manually.");
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -166,16 +187,51 @@ export default function SettleUpPage() {
                     <CreditCard className="h-4.5 w-4.5" /> Pay by Card
                   </button>
 
-                  <div className="flex gap-3">
-                    <a
-                      href={venmoLink}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex-1 h-11 bg-zinc-900 border border-zinc-850 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-transform text-xs text-center"
-                    >
-                      Venmo Link
-                    </a>
-                  </div>
+                  {hasAnyHandle ? (
+                    <div className="flex flex-wrap gap-2">
+                      {venmo && (
+                        <a
+                          href={venmo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex-1 min-w-[100px] h-11 bg-zinc-900 border border-zinc-850 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-transform text-xs text-center"
+                        >
+                          Venmo
+                        </a>
+                      )}
+                      {cashApp && (
+                        <a
+                          href={cashApp}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex-1 min-w-[100px] h-11 bg-zinc-900 border border-zinc-850 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-transform text-xs text-center"
+                        >
+                          Cash App
+                        </a>
+                      )}
+                      {upi && (
+                        <a
+                          href={upi}
+                          className="flex-1 min-w-[100px] h-11 bg-zinc-900 border border-zinc-850 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-transform text-xs text-center"
+                        >
+                          UPI
+                        </a>
+                      )}
+                      {zelle && (
+                        <button
+                          type="button"
+                          onClick={copyZelle}
+                          className="flex-1 min-w-[100px] h-11 bg-zinc-900 border border-zinc-850 hover:bg-zinc-850 hover:border-zinc-700 text-zinc-200 font-bold rounded-xl flex items-center justify-center gap-1 active:scale-95 transition-transform text-xs text-center cursor-pointer"
+                        >
+                          Copy Zelle
+                        </button>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-[10px] text-zinc-550 text-center leading-relaxed">
+                      {payeeName} has not saved a Venmo, Cash App, Zelle, or UPI handle yet — ask them to add one in Profile → Account Information.
+                    </p>
+                  )}
                   <p className="text-[9px] text-zinc-550 text-center leading-relaxed">
                     Card payments are not configured yet. Pay your roommate directly, then record the payment here so balances stay correct.
                   </p>

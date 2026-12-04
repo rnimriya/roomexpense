@@ -1,8 +1,8 @@
 import { prisma } from "@/lib/prisma";
-import { PLAN_PERIOD_DAYS } from "@/lib/plans";
+import { periodDays, type BillingPeriod } from "@/lib/plans";
 
 /**
- * Record a verified payment and activate the paid plan for one period.
+ * Record a verified payment and activate Premium for one billing period.
  * Idempotent on providerOrderId: a repeated capture/webhook for the same
  * order does not double-extend the plan.
  */
@@ -10,6 +10,8 @@ export async function applyPaidPlan(input: {
   apartmentId: string;
   userId: string;
   plan: string;
+  provider?: string;
+  period?: BillingPeriod;
   providerOrderId: string;
   amountCents: number;
   currency: string;
@@ -21,27 +23,29 @@ export async function applyPaidPlan(input: {
     return { alreadyApplied: true };
   }
 
-  const expiresAt = new Date(Date.now() + PLAN_PERIOD_DAYS * 24 * 60 * 60 * 1000);
+  const provider = (input.provider || "PAYPAL").toUpperCase();
+  const days = periodDays(input.period ?? "MONTHLY");
+  const expiresAt = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
   await prisma.$transaction([
     prisma.payment.upsert({
       where: { providerOrderId: input.providerOrderId },
       create: {
         apartmentId: input.apartmentId,
         userId: input.userId,
-        provider: "PAYPAL",
+        provider,
         providerOrderId: input.providerOrderId,
         amountCents: input.amountCents,
         currency: input.currency,
         status: "COMPLETED",
       },
-      update: { status: "COMPLETED" },
+      update: { status: "COMPLETED", provider },
     }),
     prisma.apartment.update({
       where: { id: input.apartmentId },
       data: {
-        plan: input.plan.toUpperCase(),
+        plan: "PREMIUM",
         planExpiresAt: expiresAt,
-        billingProvider: "PAYPAL",
+        billingProvider: provider,
         subscriptionStatus: "ACTIVE",
         currentPeriodEnd: expiresAt,
       },

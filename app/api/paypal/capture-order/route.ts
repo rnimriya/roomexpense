@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
 import { requireMembership } from "@/lib/authz";
 import { capturePayPalOrder, getPayPalOrder, paypalConfigured } from "@/lib/paypal";
-import { planPriceCents } from "@/lib/plans";
+import { normalizePeriod, planPriceCents } from "@/lib/plans";
 import { applyPaidPlan } from "@/lib/payments";
 import { notifyApartmentMembers } from "@/lib/notify";
 
@@ -35,7 +34,12 @@ export async function POST(req: Request) {
     // this order was created for, and the amount PayPal holds for it.
     const order = await getPayPalOrder(orderId);
     const unit = order.purchase_units?.[0];
-    const [apartmentId, plan, orderUserId] = (unit?.custom_id || "").split(":");
+    const parts = (unit?.custom_id || "").split(":");
+    // New format: apartmentId:PREMIUM:PERIOD:userId. Legacy: apartmentId:PLAN:userId.
+    const apartmentId = parts[0];
+    const plan = parts[1];
+    const period = parts.length >= 4 ? normalizePeriod(parts[2]) : "MONTHLY";
+    const orderUserId = parts.length >= 4 ? parts[3] : parts[2];
     if (!apartmentId || !plan || orderUserId !== userId) {
       return NextResponse.json({ error: "This order does not belong to your account." }, { status: 403 });
     }
@@ -45,8 +49,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Only apartment admins can upgrade the plan." }, { status: 403 });
     }
 
-    const memberCount = await prisma.apartmentMember.count({ where: { apartmentId } });
-    const expectedCents = planPriceCents(plan, memberCount);
+    const expectedCents = planPriceCents("PREMIUM", period);
     const orderAmount = unit?.amount;
     if (!expectedCents || !orderAmount) {
       return NextResponse.json({ error: "Could not verify the order amount." }, { status: 400 });
@@ -69,7 +72,9 @@ export async function POST(req: Request) {
     const { alreadyApplied } = await applyPaidPlan({
       apartmentId,
       userId,
-      plan,
+      plan: "PREMIUM",
+      provider: "PAYPAL",
+      period,
       providerOrderId: orderId,
       amountCents: capturedCents,
       currency: "USD",
@@ -81,12 +86,12 @@ export async function POST(req: Request) {
         actorId: userId,
         type: "PLAN_UPGRADED",
         title: "Plan upgraded",
-        body: `Your apartment is now on the ${plan === "BASIC" ? "Basic" : "Pro"} plan for 30 days.`,
+        body: `Your household is now on Rentify Premium for ${period === "YEARLY" ? "1 year" : "30 days"}.`,
         link: "/roommates",
       }).catch(() => undefined);
     }
 
-    return NextResponse.json({ status: "COMPLETED", plan });
+    return NextResponse.json({ status: "COMPLETED", plan: "PREMIUM" });
   } catch (err) {
     console.error("PayPal capture-order failed:", err instanceof Error ? err.message : err);
     return NextResponse.json({ error: "Could not complete payment. Please try again." }, { status: 502 });

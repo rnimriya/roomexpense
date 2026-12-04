@@ -5,8 +5,9 @@ import { prisma } from "@/lib/prisma";
 import { effectivePlan } from "@/lib/plans";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Shield, Bell, HelpCircle, ChevronRight, User } from "lucide-react";
+import { Shield, Bell, HelpCircle, ChevronRight, User, Home, ShoppingCart, BarChart3, Upload } from "lucide-react";
 import Link from "next/link";
+import { ProfileDataActions } from "@/components/ProfileDataActions";
 
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions);
@@ -136,6 +137,62 @@ export default async function ProfilePage() {
                 <ChevronRight className="h-4 w-4 text-zinc-550" />
               </Link>
 
+              {/* Rent Split */}
+              <Link href="/rent" className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between hover:bg-[#1f2122] transition-colors cursor-pointer block">
+                <div className="flex items-center gap-3.5">
+                  <div className="h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center">
+                    <Home className="h-4.5 w-4.5 text-zinc-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Rent Split Calculator</h4>
+                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">By room size, income, or move-in date</p>
+                  </div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-zinc-550" />
+              </Link>
+
+              {/* Grocery */}
+              <Link href="/grocery" className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between hover:bg-[#1f2122] transition-colors cursor-pointer block">
+                <div className="flex items-center gap-3.5">
+                  <div className="h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center">
+                    <ShoppingCart className="h-4.5 w-4.5 text-zinc-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Shared Grocery List</h4>
+                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">One list for the whole apartment</p>
+                  </div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-zinc-550" />
+              </Link>
+
+              {/* Reports */}
+              <Link href="/reports" className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between hover:bg-[#1f2122] transition-colors cursor-pointer block">
+                <div className="flex items-center gap-3.5">
+                  <div className="h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center">
+                    <BarChart3 className="h-4.5 w-4.5 text-zinc-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Monthly Report</h4>
+                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">Category totals, CSV and print</p>
+                  </div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-zinc-550" />
+              </Link>
+
+              {/* Import */}
+              <Link href="/import" className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between hover:bg-[#1f2122] transition-colors cursor-pointer block">
+                <div className="flex items-center gap-3.5">
+                  <div className="h-9 w-9 bg-zinc-900 border border-zinc-850 rounded-xl flex items-center justify-center">
+                    <Upload className="h-4.5 w-4.5 text-zinc-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Import Expenses (CSV)</h4>
+                    <p className="text-[9px] text-zinc-550 font-medium mt-0.5">Bring history from Splitwise or a spreadsheet</p>
+                  </div>
+                </div>
+                <ChevronRight className="h-4 w-4 text-zinc-550" />
+              </Link>
+
               {/* Help & Support */}
               <Link href="/profile/help" className="bg-[#181a1b] border border-zinc-900 rounded-[20px] p-4.5 flex items-center justify-between hover:bg-[#1f2122] transition-colors cursor-pointer block">
                 <div className="flex items-center gap-3.5">
@@ -150,6 +207,18 @@ export default async function ProfilePage() {
                 <ChevronRight className="h-4 w-4 text-zinc-550" />
               </Link>
             </div>
+          </div>
+
+          {/* Your data */}
+          <div className="space-y-3">
+            <h3 className="text-[9px] font-bold text-zinc-500 uppercase tracking-[0.2em] block mb-2">
+              your data
+            </h3>
+            <ProfileDataActions />
+            <p className="text-[9px] text-zinc-600 leading-relaxed">
+              Read our <Link href="/privacy" className="text-[#82d0ad] hover:underline">Privacy Policy</Link> and{" "}
+              <Link href="/terms" className="text-[#82d0ad] hover:underline">Terms</Link>.
+            </p>
           </div>
 
           {/* Secure Trust Badge */}

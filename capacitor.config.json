@@ -1,0 +1,1 @@
+{"android":{"allowMixedContent":false},"appId":"app.rentify.mobile","appName":"Rentify","backgroundColor":"#0c0e0e","ios":{"contentInset":"automatic"},"server":{"cleartext":false,"url":"https://roomexpense-seven.vercel.app"},"webDir":"public"}

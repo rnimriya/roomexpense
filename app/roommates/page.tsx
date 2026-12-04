@@ -43,6 +43,7 @@ export default async function RoommatesPage() {
     name: apartment.name,
     plan: effectivePlan(apartment),
     planExpiresAt: apartment.planExpiresAt ? apartment.planExpiresAt.toISOString() : null,
+    currency: apartment.currency,
     inviteLinkToken: apartment.inviteLinkToken,
   };
 
