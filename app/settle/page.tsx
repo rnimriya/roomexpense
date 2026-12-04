@@ -128,7 +128,7 @@ export default function SettleUpPage() {
         <div className="w-10"></div>
       </div>
 
-      <div className="flex-1 px-6 pt-4 pb-36 overflow-y-auto text-left">
+      <div className="flex-1 px-6 pt-4 pb-48 overflow-y-auto text-left">
         {fetching ? (
           <div className="flex flex-col items-center justify-center h-full text-center">
             <p className="text-zinc-550 font-medium text-xs">Loading your debts...</p>
