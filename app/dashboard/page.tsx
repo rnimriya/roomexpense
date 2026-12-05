@@ -145,7 +145,7 @@ export default async function DashboardPage() {
       <ScrollArea className="flex-1">
         <div className="px-3 py-6 sm:px-6 space-y-6 text-left">
           {/* Greeting */}
-          <div className="-mb-[18px]">
+          <div className="mb-[12px]">
             <p className="text-xs font-semibold text-zinc-500">{greeting},</p>
             <h2 className="text-[37px] font-extrabold text-zinc-100 tracking-tight">{firstName}</h2>
           </div>
