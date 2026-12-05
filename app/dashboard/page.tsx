@@ -147,7 +147,7 @@ export default async function DashboardPage() {
           {/* Greeting */}
           <div>
             <p className="text-xs font-semibold text-zinc-500">{greeting},</p>
-            <h2 className="text-[20px] font-extrabold text-zinc-100 tracking-tight">{firstName}</h2>
+            <h2 className="text-[37px] font-extrabold text-zinc-100 tracking-tight">{firstName}</h2>
           </div>
 
           {/* Net balance hero (v0 pattern — dark gradient in both themes) */}
