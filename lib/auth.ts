@@ -19,6 +19,10 @@ function oauthProviders() {
       GoogleProvider({
         clientId: process.env.GOOGLE_CLIENT_ID,
         clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+        // Google emails are verified, so linking a Google sign-in to an
+        // existing credentials account with the same email is safe and
+        // prevents OAuthAccountNotLinked errors.
+        allowDangerousEmailAccountLinking: true,
       })
     );
   }
@@ -27,6 +31,7 @@ function oauthProviders() {
       FacebookProvider({
         clientId: process.env.FACEBOOK_CLIENT_ID,
         clientSecret: process.env.FACEBOOK_CLIENT_SECRET,
+        allowDangerousEmailAccountLinking: true,
       })
     );
   }
@@ -35,6 +40,7 @@ function oauthProviders() {
       AppleProvider({
         clientId: process.env.APPLE_CLIENT_ID,
         clientSecret: process.env.APPLE_CLIENT_SECRET,
+        allowDangerousEmailAccountLinking: true,
       })
     );
   }
