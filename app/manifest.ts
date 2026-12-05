@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Split bills, track balances, and settle up with roommates.",
     start_url: "/",
     display: "standalone",
-    background_color: "#04121F",
-    theme_color: "#04121F",
+    background_color: "#0c0e0e",
+    theme_color: "#0c0e0e",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
