@@ -17,7 +17,27 @@ export function applyTheme(theme: ThemeName) {
   }
 }
 
-/** Dark/Light/Basic segmented toggle. Dark is the default theme. */
+const OPTIONS: {
+  name: ThemeName;
+  label: string;
+  bg: string;
+  border: string;
+  icon: typeof Moon;
+  iconColor: string;
+}[] = [
+  { name: "dark", label: "Dark theme", bg: "#0c0e0e", border: "1px solid rgba(140,140,140,0.45)", icon: Moon, iconColor: "#82d0ad" },
+  { name: "light", label: "Light theme", bg: "#43FFDC", border: "1px solid rgba(140,140,140,0.35)", icon: Sun, iconColor: "#04202B" },
+  { name: "basic", label: "Basic theme", bg: "#FFFFFF", border: "2px solid #9CA3AF", icon: Contrast, iconColor: "#000000" },
+];
+
+// Selected ring: 2px offset in the card colour + 3px ring in the theme accent.
+const RING: Record<ThemeName, { offset: string; ring: string }> = {
+  dark: { offset: "#181a1b", ring: "#82d0ad" },
+  light: { offset: "#13202C", ring: "#43FFDC" },
+  basic: { offset: "#FFFFFF", ring: "#000000" },
+};
+
+/** Icon-circle theme picker (Dark/Light/Basic) — no visible text. Dark is the default. */
 export function ThemeToggle() {
   const [theme, setTheme] = useState<ThemeName>("dark");
 
@@ -32,37 +52,30 @@ export function ThemeToggle() {
   };
 
   return (
-    <div className="flex bg-[#1e2021] border border-zinc-900 rounded-full p-1 gap-1" role="group" aria-label="Theme">
-      <button
-        type="button"
-        onClick={() => pick("dark")}
-        aria-pressed={theme === "dark"}
-        className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-black cursor-pointer transition-colors ${
-          theme === "dark" ? "bg-[#82d0ad] text-zinc-950" : "text-zinc-400 hover:text-zinc-200"
-        }`}
-      >
-        <Moon className="h-3.5 w-3.5" /> Dark
-      </button>
-      <button
-        type="button"
-        onClick={() => pick("light")}
-        aria-pressed={theme === "light"}
-        className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-black cursor-pointer transition-colors ${
-          theme === "light" ? "bg-[#82d0ad] text-zinc-950" : "text-zinc-400 hover:text-zinc-200"
-        }`}
-      >
-        <Sun className="h-3.5 w-3.5" /> Light
-      </button>
-      <button
-        type="button"
-        onClick={() => pick("basic")}
-        aria-pressed={theme === "basic"}
-        className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-black cursor-pointer transition-colors ${
-          theme === "basic" ? "bg-[#82d0ad] text-zinc-950" : "text-zinc-400 hover:text-zinc-200"
-        }`}
-      >
-        <Contrast className="h-3.5 w-3.5" /> Basic
-      </button>
+    <div className="flex items-center gap-3" role="group" aria-label="Theme">
+      {OPTIONS.map((o) => {
+        const Icon = o.icon;
+        const selected = theme === o.name;
+        return (
+          <button
+            key={o.name}
+            type="button"
+            onClick={() => pick(o.name)}
+            aria-label={o.label}
+            aria-pressed={selected}
+            className="h-[46px] w-[46px] shrink-0 cursor-pointer rounded-full p-0 flex items-center justify-center"
+            style={{
+              backgroundColor: o.bg,
+              border: o.border,
+              boxShadow: selected
+                ? `0 0 0 2px ${RING[theme].offset}, 0 0 0 5px ${RING[theme].ring}`
+                : undefined,
+            }}
+          >
+            <Icon className="h-[22px] w-[22px]" color={o.iconColor} strokeWidth={2} />
+          </button>
+        );
+      })}
     </div>
   );
 }
