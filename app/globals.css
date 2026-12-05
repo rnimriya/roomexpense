@@ -570,3 +570,5 @@ html[data-theme="basic"] .v0-hero .text-zinc-950 { color: #000000 !important; }
 html[data-theme="basic"] .v0-hero .bg-\[\#82d0ad\]\/15 { background-color: rgba(255, 255, 255, 0.15) !important; }
 html[data-theme="basic"] .v0-hero .bg-\[\#ef9a86\]\/10 { background-color: rgba(255, 255, 255, 0.10) !important; }
 html[data-theme="basic"] .v0-hero .border-\[\#2a3a34\] { border-color: #333333 !important; }
+/* Hero avatar fallback: white User icon needs a dark disc on the black card */
+html[data-theme="basic"] .v0-hero .bg-zinc-900 { background-color: #262626 !important; }
