@@ -158,12 +158,165 @@ html[data-theme="light"] body { background-color: #EFE3CC; color: #1a1710; }
 html[data-theme="light"] .bg-\[\#181a1b\]:not(.shadow-2xl) { box-shadow: 0 6px 18px rgba(122, 92, 40, 0.16); }
 html[data-theme="light"] .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(122, 92, 40, 0.30); }
 
-/* A11y (audit 2026-12-04): zinc-500 #71717a secondary text is 3.6-4.0:1
-   on dark surfaces (fails WCAG AA 4.5:1). Brighten one step in dark
-   theme only; light theme already remaps these classes to #6f6350.
-   #8a8a93 = 5.1:1 on cards (#181a1b), 5.7:1 on page bg (#0c0e0e). */
+/* ============================================================
+   DARK THEME — "Navy + Teal" (owner order 2026-12-05: dark
+   background exactly like his reference screens, colors only,
+   layout untouched). Remaps the hardcoded dark hex classes to
+   the reference palette: page bg deep navy #04121F, cards
+   #13202C, raised/inactive pills #192530, borders #22303D,
+   accent bright teal #43FFDC (dark navy text #04202B on teal
+   fills), secondary text muted blue-grey #8FA3B5, inputs
+   #13202C / placeholder #5F7384, negative soft red #FF8A7A.
+   Light theme (cream) is untouched — its remaps key off the
+   same class names, so component classes must NOT be renamed.
+   ============================================================ */
+
+/* Page backdrop + shadcn tokens (scoped to dark so light keeps its vars) */
+html[data-theme="dark"] {
+  --background: #04121F;
+  --foreground: #ffffff;
+  --card: #13202C;
+  --card-foreground: #ffffff;
+  --popover: #13202C;
+  --popover-foreground: #ffffff;
+  --primary: #43FFDC;
+  --primary-foreground: #04202B;
+  --secondary: #192530;
+  --secondary-foreground: #ffffff;
+  --muted: #192530;
+  --muted-foreground: #8FA3B5;
+  --accent: #192530;
+  --accent-foreground: #ffffff;
+  --border: #22303D;
+  --input: #22303D;
+  --ring: rgba(67, 255, 220, 0.5);
+  --sidebar: #13202C;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #43FFDC;
+  --sidebar-primary-foreground: #04202B;
+  --sidebar-accent: #192530;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #22303D;
+  --sidebar-ring: rgba(67, 255, 220, 0.5);
+}
+html[data-theme="dark"] body { background-color: #04121F; color: #ffffff; }
+
+/* A11y (audit 2026-12-04): zinc-500 #71717a secondary text fails AA on
+   dark surfaces — remapped to the palette's muted blue-grey #8FA3B5
+   (6.9:1 on cards #13202C, 7.9:1 on page bg #04121F). */
+html[data-theme="dark"] .text-zinc-350,
+html[data-theme="dark"] .text-zinc-400,
+html[data-theme="dark"] .text-zinc-450,
+html[data-theme="dark"] .text-zinc-455,
 html[data-theme="dark"] .text-zinc-500,
-html[data-theme="dark"] .text-zinc-600 { color: #8a8a93 !important; }
+html[data-theme="dark"] .text-zinc-550,
+html[data-theme="dark"] .text-zinc-555,
+html[data-theme="dark"] .text-zinc-600,
+html[data-theme="dark"] .text-zinc-650 { color: #8FA3B5 !important; }
+
+/* Page + surfaces */
+html[data-theme="dark"] .bg-\[\#0c0e0e\] { background-color: #04121F !important; }
+html[data-theme="dark"] .bg-\[\#0c0e0e\]\/80 { background-color: rgba(4, 18, 31, 0.85) !important; }
+html[data-theme="dark"] .bg-\[\#0c0e0e\]\/40 { background-color: rgba(4, 18, 31, 0.5) !important; }
+html[data-theme="dark"] .bg-\[\#181a1b\] { background-color: #13202C !important; }
+html[data-theme="dark"] .bg-\[\#181a1b\]\/60 { background-color: rgba(19, 32, 44, 0.6) !important; }
+html[data-theme="dark"] .bg-\[\#181a1b\]\/40 { background-color: rgba(19, 32, 44, 0.4) !important; }
+html[data-theme="dark"] .bg-\[\#1e2021\],
+html[data-theme="dark"] .bg-\[\#1c1e1f\] { background-color: #192530 !important; }
+html[data-theme="dark"] .bg-\[\#242627\],
+html[data-theme="dark"] .bg-\[\#26292a\] { background-color: #22303D !important; }
+html[data-theme="dark"] .bg-\[\#1d2b24\] { background-color: #0A2E33 !important; }
+html[data-theme="dark"] .bg-black { background-color: #04121F !important; }
+html[data-theme="dark"] .bg-zinc-950 { background-color: #04121F !important; }
+html[data-theme="dark"] .bg-zinc-900 { background-color: #13202C !important; }
+html[data-theme="dark"] .bg-zinc-850 { background-color: #13202C !important; }
+html[data-theme="dark"] .bg-zinc-800 { background-color: #192530 !important; }
+html[data-theme="dark"] .bg-zinc-200 { background-color: #22303D !important; }
+html[data-theme="dark"] .bg-zinc-900\/40,
+html[data-theme="dark"] .bg-zinc-900\/30,
+html[data-theme="dark"] .bg-zinc-900\/50 { background-color: rgba(19, 32, 44, 0.55) !important; }
+
+/* Hover surfaces */
+html[data-theme="dark"] .hover\:bg-\[\#1f2122\]:hover { background-color: #192530 !important; }
+html[data-theme="dark"] .hover\:bg-\[\#2c2f30\]:hover { background-color: #22303D !important; }
+html[data-theme="dark"] .hover\:bg-zinc-900:hover { background-color: #192530 !important; }
+html[data-theme="dark"] .hover\:bg-zinc-850:hover { background-color: #192530 !important; }
+html[data-theme="dark"] .hover\:bg-zinc-800:hover { background-color: #22303D !important; }
+
+/* Accent: mint #82d0ad → bright teal #43FFDC (hover #71bda0 → #2EE6C8) */
+html[data-theme="dark"] .bg-\[\#82d0ad\] { background-color: #43FFDC !important; }
+html[data-theme="dark"] .bg-\[\#82d0ad\]\/15 { background-color: rgba(67, 255, 220, 0.15) !important; }
+html[data-theme="dark"] .bg-\[\#82d0ad\]\/10 { background-color: rgba(67, 255, 220, 0.10) !important; }
+html[data-theme="dark"] .bg-\[\#82d0ad\]\/5 { background-color: rgba(67, 255, 220, 0.05) !important; }
+html[data-theme="dark"] .hover\:bg-\[\#71bda0\]:hover { background-color: #2EE6C8 !important; }
+html[data-theme="dark"] .text-\[\#82d0ad\] { color: #43FFDC !important; }
+html[data-theme="dark"] .hover\:text-\[\#82d0ad\]:hover { color: #43FFDC !important; }
+html[data-theme="dark"] .hover\:text-\[\#71bda0\]:hover { color: #2EE6C8 !important; }
+html[data-theme="dark"] .border-\[\#82d0ad\] { border-color: #43FFDC !important; }
+html[data-theme="dark"] .border-\[\#82d0ad\]\/20 { border-color: rgba(67, 255, 220, 0.20) !important; }
+html[data-theme="dark"] .border-\[\#82d0ad\]\/30 { border-color: rgba(67, 255, 220, 0.30) !important; }
+html[data-theme="dark"] .border-\[\#82d0ad\]\/40 { border-color: rgba(67, 255, 220, 0.40) !important; }
+html[data-theme="dark"] .hover\:border-\[\#82d0ad\]\/50:hover { border-color: rgba(67, 255, 220, 0.50) !important; }
+html[data-theme="dark"] .focus\:border-\[\#82d0ad\]\/50:focus { border-color: rgba(67, 255, 220, 0.50) !important; }
+html[data-theme="dark"] .ring-\[\#82d0ad\]\/20 { --tw-ring-color: rgba(67, 255, 220, 0.20) !important; }
+html[data-theme="dark"] .ring-\[\#82d0ad\]\/50 { --tw-ring-color: rgba(67, 255, 220, 0.50) !important; }
+/* Dark text on teal fills (buttons/pills used text-zinc-950 on mint) */
+html[data-theme="dark"] .text-zinc-950 { color: #04202B !important; }
+/* BottomNav center Add mint glow → teal glow */
+html[data-theme="dark"] .shadow-\[0_10px_24px_-6px_rgba\(130\,208\,173\,0\.55\)\] { box-shadow: 0 10px 24px -6px rgba(67, 255, 220, 0.45) !important; }
+
+/* Negative amounts: v0 red → soft red readable on navy */
+html[data-theme="dark"] .text-\[\#ef9a86\] { color: #FF8A7A !important; }
+html[data-theme="dark"] .bg-\[\#ef9a86\] { background-color: #FF8A7A !important; }
+html[data-theme="dark"] .bg-\[\#ef9a86\]\/10 { background-color: rgba(255, 138, 122, 0.10) !important; }
+
+/* Text: zinc greys → blue-grey scale; hero near-whites stay bright */
+html[data-theme="dark"] .text-zinc-200 { color: #D6E2EC !important; }
+html[data-theme="dark"] .text-zinc-300 { color: #B9C9D6 !important; }
+html[data-theme="dark"] .text-zinc-700 { color: #5F7384 !important; }
+html[data-theme="dark"] .text-\[\#9fb3ab\] { color: #8FA3B5 !important; }
+html[data-theme="dark"] .text-\[\#e6edea\] { color: #EAF6F2 !important; }
+html[data-theme="dark"] .text-\[\#eef3f1\] { color: #F2FBF8 !important; }
+html[data-theme="dark"] .placeholder\:text-zinc-700::placeholder,
+html[data-theme="dark"] .placeholder\:text-zinc-600::placeholder { color: #5F7384 !important; }
+
+/* Borders + rings */
+html[data-theme="dark"] .border-zinc-900,
+html[data-theme="dark"] .border-zinc-850,
+html[data-theme="dark"] .border-zinc-800 { border-color: #22303D !important; }
+html[data-theme="dark"] .border-zinc-900\/60,
+html[data-theme="dark"] .border-zinc-900\/50 { border-color: rgba(34, 48, 61, 0.6) !important; }
+html[data-theme="dark"] .border-zinc-700 { border-color: #2E4256 !important; }
+html[data-theme="dark"] .border-zinc-300 { border-color: #2E4256 !important; }
+html[data-theme="dark"] .border-zinc-200 { border-color: #22303D !important; }
+html[data-theme="dark"] .border-zinc-950 { border-color: #22303D !important; }
+html[data-theme="dark"] .border-\[\#24272a\] { border-color: #22303D !important; }
+html[data-theme="dark"] .border-\[\#2a4436\],
+html[data-theme="dark"] .border-\[\#2a3a34\] { border-color: #14524A !important; }
+html[data-theme="dark"] .border-\[\#181a1b\] { border-color: #13202C !important; }
+html[data-theme="dark"] .border-\[\#0c0e0e\] { border-color: #04121F !important; }
+html[data-theme="dark"] .hover\:border-zinc-700:hover { border-color: #3A5468 !important; }
+html[data-theme="dark"] .hover\:border-zinc-800:hover { border-color: #2E4256 !important; }
+html[data-theme="dark"] .ring-zinc-700,
+html[data-theme="dark"] .ring-zinc-800,
+html[data-theme="dark"] .ring-zinc-850 { --tw-ring-color: #22303D !important; }
+html[data-theme="dark"] .divide-zinc-900 > :not([hidden]) ~ :not([hidden]) { border-color: #22303D !important; }
+html[data-theme="dark"] .divide-zinc-900 > :not(:last-child) { border-color: #22303D !important; }
+
+/* Focus rings + group-hover text */
+html[data-theme="dark"] .focus-visible\:ring-\[\#82d0ad\]\/50:focus-visible { --tw-ring-color: rgba(67, 255, 220, 0.50) !important; }
+html[data-theme="dark"] .focus\:ring-\[\#82d0ad\]\/20:focus { --tw-ring-color: rgba(67, 255, 220, 0.20) !important; }
+html[data-theme="dark"] .focus-visible\:ring-zinc-700:focus-visible,
+html[data-theme="dark"] .focus-visible\:ring-zinc-800:focus-visible,
+html[data-theme="dark"] .focus-visible\:ring-zinc-850:focus-visible { --tw-ring-color: #22303D !important; }
+html[data-theme="dark"] .group:hover .group-hover\:text-zinc-300 { color: #B9C9D6 !important; }
+
+/* Inputs: #13202C surface, placeholder #5F7384 */
+html[data-theme="dark"] input.bg-\[\#1e2021\],
+html[data-theme="dark"] textarea.bg-\[\#1e2021\],
+html[data-theme="dark"] select.bg-\[\#1e2021\] { background-color: #13202C !important; }
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #5F7384; }
 
 /* Page + surfaces */
 html[data-theme="light"] .bg-\[\#0c0e0e\] { background-color: #EFE3CC !important; }
@@ -279,9 +432,10 @@ html[data-theme="light"] textarea::placeholder { color: #a08d6b; }
    classes that the light remap does not touch.
    ============================================================ */
 .v0-hero {
-  background: linear-gradient(160deg, #1a2622 0%, #141817 70%);
-  border: 1px solid rgba(130, 208, 173, 0.18);
-  color: #eef3f1;
+  background: linear-gradient(160deg, #0A1B2B 0%, #06262B 55%, #07332F 100%);
+  border: 1px solid rgba(67, 255, 220, 0.28);
+  box-shadow: 0 8px 24px rgba(67, 255, 220, 0.08);
+  color: #f2fbf8;
 }
 html[data-theme="light"] .v0-hero {
   background: linear-gradient(160deg, #0f1716 0%, #1b2725 100%);
