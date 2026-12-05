@@ -80,7 +80,7 @@ export function LoginForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
                 required
-                className="h-13 bg-[#1e2021] border-zinc-900 rounded-xl focus-visible:ring-zinc-700 text-sm pl-11"
+                className="h-13 bg-transparent dark:bg-transparent border-x-0 border-t-0 border-b border-zinc-900 rounded-none focus-visible:ring-0 focus-visible:border-[#82d0ad]/50 text-sm pl-11"
               />
             </div>
           </div>
@@ -103,7 +103,7 @@ export function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 required
-                className="h-13 bg-[#1e2021] border-zinc-900 rounded-xl focus-visible:ring-zinc-700 text-sm pl-11 pr-11"
+                className="h-13 bg-transparent dark:bg-transparent border-x-0 border-t-0 border-b border-zinc-900 rounded-none focus-visible:ring-0 focus-visible:border-[#82d0ad]/50 text-sm pl-11 pr-11"
               />
               <button
                 type="button"
