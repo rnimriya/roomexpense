@@ -10,8 +10,9 @@ type SummaryExpense = {
   participants: { userId: string; amountPaid: number; amountOwed: number }[];
 };
 
-// v0 segmented-bar palette (mint shades, readable in both themes)
-const BAR_COLORS = ["#82d0ad", "#bfe6d3", "#cfd8d6", "#9fb9b0", "#5d8a73"];
+// v0 segmented-bar palette via CSS vars (globals.css): mint shades in
+// dark/light, greys in the Basic (B&W) theme.
+const BAR_COLORS = ["var(--bar-1)", "var(--bar-2)", "var(--bar-3)", "var(--bar-4)", "var(--bar-5)"];
 
 export function MonthlySummaryCard({
   expenses,

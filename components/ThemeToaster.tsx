@@ -8,7 +8,7 @@ export function ThemeToaster() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
-    const read = () => setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    const read = () => setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
     read();
     const obs = new MutationObserver(read);
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

@@ -108,7 +108,7 @@ export default function RootLayout({
         {/* Apply saved theme before first paint (dark is the default) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('rentify-theme');if(t==='light'){document.documentElement.dataset.theme='light';document.documentElement.classList.remove('dark');}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('rentify-theme');if(t==='light'||t==='basic'){document.documentElement.dataset.theme=t;document.documentElement.classList.remove('dark');}}catch(e){}})();`,
           }}
         />
         <script

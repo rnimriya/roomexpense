@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentify — Profile Top Section Options (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; }
+  body { background:#222; }
+  .frame { width:390px; margin:0 auto; min-height:640px; padding:24px 12px; }
+  .frame.dark { background:#0c0e0e; color:#fafafa; }
+  .frame.light { background:#F6F9F9; color:#181a1b; }
+  .mocktag { font-size:9px; letter-spacing:.18em; text-transform:uppercase; opacity:.45; text-align:center; margin-bottom:14px; font-weight:500;}
+  .avatar { border-radius:50%; display:flex; align-items:center; justify-content:center; background:#82d0ad22; border:2px solid #82d0ad55; color:#82d0ad; flex-shrink:0; }
+  .avatar svg { width:42%; height:42%; }
+  .planpill { font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:#82d0ad; background:#82d0ad1a; border:1px solid #82d0ad33; border-radius:999px; padding:3px 8px; }
+  .trialpill { font-size:10px; border-radius:999px; padding:3px 9px; font-weight:500; }
+  .dark .trialpill { color:#a1a1aa; background:#ffffff10; border:1px solid #ffffff1f; }
+  .light .trialpill { color:#52525b; background:#00000008; border:1px solid #00000014; }
+  .muted { font-weight:500; }
+  .dark .muted { color:#71717a; } .light .muted { color:#71717a; }
+  .card { border-radius:22px; }
+  .dark .card { background:#181a1b; border:1px solid #27272a; }
+  .light .card { background:#ffffff; border:1px solid #e4e4e7; }
+  .stat b { display:block; font-size:16px; }
+  .stat small { font-size:10px; font-weight:500; }
+  .dark .stat small { color:#71717a; } .light .stat small { color:#71717a; }
+
+  /* Option A — centered classic */
+  .optA .head { display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:8px; }
+  .optA .avatar { width:84px; height:84px; }
+  .optA h2 { font-size:19px; margin-top:12px; }
+  .optA .email { font-size:12px; margin-top:4px; }
+  .optA .badges { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; justify-content:center; }
+  .optA .stats { display:grid; grid-template-columns:1fr 1fr 1fr; margin-top:20px; padding:12px 0; }
+  .optA .stat { text-align:center; padding:0 8px; }
+  .optA .stat + .stat { border-left:1px solid; }
+  .optA.dark .stat + .stat { border-color:#27272a; } .optA.light .stat + .stat { border-color:#e4e4e7; }
+
+  /* Option B — left-aligned compact */
+  .optB .head { display:flex; align-items:center; gap:14px; padding:4px 2px 0; }
+  .optB .avatar { width:64px; height:64px; }
+  .optB h2 { font-size:18px; }
+  .optB .email { font-size:12px; margin-top:3px; }
+  .optB .badges { display:flex; gap:6px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  .optB .tiles { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:18px; }
+  .optB .tile { border-radius:18px; padding:14px 10px; text-align:center; }
+  .optB.dark .tile { background:#181a1b; border:1px solid #27272a; }
+  .optB.light .tile { background:#ffffff; border:1px solid #dfe3e3; }
+  .optB .tile b { display:block; font-size:15px; }
+  .optB .tile small { font-size:10px; font-weight:500; color:#71717a; }
+
+  /* Option C — gradient hero card */
+  .optC .hero { border-radius:26px; padding:22px 18px 16px; background:linear-gradient(135deg,#14532d 0%,#166534 55%,#15803d 100%); color:#fff; }
+  .optC .hero .top { display:flex; align-items:center; gap:14px; }
+  .optC .avatar { width:64px; height:64px; background:#ffffff22; border-color:#ffffff55; color:#fff; }
+  .optC h2 { font-size:18px; }
+  .optC .email { font-size:12px; margin-top:3px; color:#d1fae5; font-weight:500; }
+  .optC .badges { display:flex; gap:6px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  .optC .planpill { color:#052e16; background:#82d0ad; border-color:#82d0ad; }
+  .optC .trialpill { color:#ecfdf5; background:#ffffff26; border:1px solid #ffffff40; }
+  .optC .apt { font-size:10px; color:#d1fae5; font-weight:500; }
+  .optC .stats { display:grid; grid-template-columns:1fr 1fr 1fr; margin-top:18px; padding-top:14px; border-top:1px solid #ffffff2e; }
+  .optC .stat { text-align:center; }
+  .optC .stat b { color:#fff; }
+  .optC .stat small { color:#a7f3d0; }
+</style>
+</head>
+<body>
+<div class="frame" id="frame"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const opt = (q.get('opt')||'A').toUpperCase();
+const theme = q.get('theme')||'dark';
+const frame = document.getElementById('frame');
+frame.classList.add(theme, 'opt'+opt);
+const userIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+const D = { name:'Alice Johnson', email:'alice@example.com', plan:'PRO', apt:'Downtown Loft', trial:'Trial — 5d left', tracked:'$842.50', expenses:'18', member:'1 mo' };
+const statsHTML = '<div class="stat"><b>'+D.tracked+'</b><small>Tracked</small></div><div class="stat"><b>'+D.expenses+'</b><small>Expenses</small></div><div class="stat"><b>'+D.member+'</b><small>Member</small></div>';
+let html = '<div class="mocktag">Mockup data · Option '+opt+' · '+theme+'</div>';
+if (opt==='A') {
+  html += '<div class="head"><div class="avatar">'+userIcon+'</div><h2>'+D.name+'</h2><p class="email muted">'+D.email+'</p>'
+    + '<div class="badges"><span class="planpill">'+D.plan+'</span><span class="muted" style="font-size:10px">'+D.apt+'</span><span class="trialpill">'+D.trial+'</span></div></div>'
+    + '<div class="card stats">'+statsHTML+'</div>';
+} else if (opt==='B') {
+  html += '<div class="head"><div class="avatar">'+userIcon+'</div><div><h2>'+D.name+'</h2><p class="email muted">'+D.email+'</p>'
+    + '<div class="badges"><span class="planpill">'+D.plan+'</span><span class="muted" style="font-size:10px">'+D.apt+'</span><span class="trialpill">'+D.trial+'</span></div></div></div>'
+    + '<div class="tiles"><div class="tile"><b>'+D.tracked+'</b><small>Tracked</small></div><div class="tile"><b>'+D.expenses+'</b><small>Expenses</small></div><div class="tile"><b>'+D.member+'</b><small>Member</small></div></div>';
+} else {
+  html += '<div class="hero"><div class="top"><div class="avatar">'+userIcon+'</div><div><h2>'+D.name+'</h2><p class="email">'+D.email+'</p>'
+    + '<div class="badges"><span class="planpill">'+D.plan+'</span><span class="apt">'+D.apt+'</span><span class="trialpill">'+D.trial+'</span></div></div></div>'
+    + '<div class="stats">'+statsHTML+'</div></div>';
+}
+frame.innerHTML = html;
+document.title = 'Option '+opt+' '+theme;
+</script>
+</body>
+</html>

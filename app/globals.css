@@ -341,3 +341,232 @@ html[data-theme="light"] .v0-hero {
   color: #f2fbf8;
 }
 .v0-flow { background: rgba(255, 255, 255, 0.05); }
+
+/* ============================================================
+   BASIC THEME — "Uber Black & White" (owner-passed 2026-12-05,
+   3rd theme named "Basic"). Strictly grayscale: page bg
+   #FFFFFF, cards #FFFFFF + border #E2E2E2, grey surfaces
+   #F6F6F6 / #EFEFEF, black #000000 primary text/buttons
+   (white text on black fills), secondary #545454, placeholder
+   #AFAFAF, hero card solid black. Mirrors the light remap
+   structure; dark + light themes are untouched. User photos
+   are never filtered — only svg icons + the logo go grayscale.
+   ============================================================ */
+
+html[data-theme="basic"] { color-scheme: light; }
+
+html[data-theme="basic"] {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #efefef;
+  --secondary-foreground: #000000;
+  --muted: #f6f6f6;
+  --muted-foreground: #545454;
+  --accent: #efefef;
+  --accent-foreground: #000000;
+  --destructive: #000000;
+  --border: #e2e2e2;
+  --input: #e2e2e2;
+  --ring: rgba(0, 0, 0, 0.35);
+  --chart-1: #000000;
+  --chart-2: #545454;
+  --chart-3: #757575;
+  --chart-4: #afafaf;
+  --chart-5: #d9d9d9;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efefef;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #e2e2e2;
+  --sidebar-ring: rgba(0, 0, 0, 0.35);
+  --bar-1: #000000;
+  --bar-2: #545454;
+  --bar-3: #afafaf;
+  --bar-4: #757575;
+  --bar-5: #d9d9d9;
+}
+html[data-theme="basic"] body { background-color: #ffffff; color: #000000; }
+html[data-theme="basic"] .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+
+/* Category-bar segment colors (MonthlySummaryCard reads these vars;
+   dark/light keep the mint shades, Basic goes grey) */
+:root {
+  --bar-1: #82d0ad;
+  --bar-2: #bfe6d3;
+  --bar-3: #cfd8d6;
+  --bar-4: #9fb9b0;
+  --bar-5: #5d8a73;
+}
+
+/* Page + surfaces */
+html[data-theme="basic"] .bg-\[\#0c0e0e\] { background-color: #ffffff !important; }
+html[data-theme="basic"] .bg-\[\#0c0e0e\]\/80 { background-color: rgba(255, 255, 255, 0.85) !important; }
+html[data-theme="basic"] .bg-\[\#0c0e0e\]\/40 { background-color: rgba(255, 255, 255, 0.5) !important; }
+html[data-theme="basic"] .bg-\[\#181a1b\] { background-color: #ffffff !important; }
+html[data-theme="basic"] .bg-\[\#181a1b\]\/60 { background-color: rgba(255, 255, 255, 0.6) !important; }
+html[data-theme="basic"] .bg-\[\#181a1b\]\/40 { background-color: rgba(255, 255, 255, 0.4) !important; }
+html[data-theme="basic"] .bg-\[\#1e2021\],
+html[data-theme="basic"] .bg-\[\#1f2122\],
+html[data-theme="basic"] .bg-\[\#1c1e1f\] { background-color: #efefef !important; }
+html[data-theme="basic"] .bg-\[\#242627\],
+html[data-theme="basic"] .bg-\[\#26292a\],
+html[data-theme="basic"] .bg-\[\#2c2f30\] { background-color: #e2e2e2 !important; }
+html[data-theme="basic"] .bg-\[\#1d2b24\] { background-color: #efefef !important; }
+html[data-theme="basic"] .bg-black { background-color: #ffffff !important; }
+html[data-theme="basic"] .bg-zinc-950 { background-color: #ffffff !important; }
+html[data-theme="basic"] .bg-zinc-900 { background-color: #efefef !important; }
+html[data-theme="basic"] .bg-zinc-850 { background-color: #efefef !important; }
+html[data-theme="basic"] .bg-zinc-800 { background-color: #e2e2e2 !important; }
+html[data-theme="basic"] .bg-zinc-200 { background-color: #e2e2e2 !important; }
+html[data-theme="basic"] .bg-zinc-900\/40,
+html[data-theme="basic"] .bg-zinc-900\/30,
+html[data-theme="basic"] .bg-zinc-900\/50 { background-color: rgba(239, 239, 239, 0.55) !important; }
+/* BottomNav bar: white (Uber) */
+html[data-theme="basic"] .backdrop-blur-md.bg-\[\#181a1b\] { background-color: #ffffff !important; }
+
+/* Hover surfaces */
+html[data-theme="basic"] .hover\:bg-\[\#1f2122\]:hover { background-color: #e2e2e2 !important; }
+html[data-theme="basic"] .hover\:bg-\[\#2c2f30\]:hover { background-color: #d9d9d9 !important; }
+html[data-theme="basic"] .hover\:bg-zinc-900:hover { background-color: #e2e2e2 !important; }
+html[data-theme="basic"] .hover\:bg-zinc-850:hover { background-color: #e2e2e2 !important; }
+html[data-theme="basic"] .hover\:bg-zinc-800:hover { background-color: #d9d9d9 !important; }
+
+/* Text: whites → black; zinc greys → Uber grey scale */
+html[data-theme="basic"] .text-white,
+html[data-theme="basic"] .text-zinc-50,
+html[data-theme="basic"] .text-zinc-100,
+html[data-theme="basic"] .text-zinc-150,
+html[data-theme="basic"] .text-zinc-200 { color: #000000 !important; }
+html[data-theme="basic"] .text-zinc-300 { color: #262626 !important; }
+html[data-theme="basic"] .text-zinc-350,
+html[data-theme="basic"] .text-zinc-400,
+html[data-theme="basic"] .text-zinc-450,
+html[data-theme="basic"] .text-zinc-455,
+html[data-theme="basic"] .text-zinc-500,
+html[data-theme="basic"] .text-zinc-550,
+html[data-theme="basic"] .text-zinc-555,
+html[data-theme="basic"] .text-zinc-600,
+html[data-theme="basic"] .text-zinc-650 { color: #545454 !important; }
+html[data-theme="basic"] .text-zinc-700 { color: #757575 !important; }
+html[data-theme="basic"] .text-\[\#9fb3ab\] { color: #545454 !important; }
+html[data-theme="basic"] .text-\[\#e6edea\] { color: #000000 !important; }
+html[data-theme="basic"] .text-\[\#eef3f1\] { color: #000000 !important; }
+html[data-theme="basic"] .placeholder\:text-zinc-700::placeholder,
+html[data-theme="basic"] .placeholder\:text-zinc-600::placeholder { color: #afafaf !important; }
+/* White text stays white on black fills (delete buttons etc.) */
+html[data-theme="basic"] .bg-red-500.text-white,
+html[data-theme="basic"] .bg-\[\#82d0ad\].text-white { color: #ffffff !important; }
+
+/* Accent: mint #82d0ad → black #000000 (hover #71bda0 → #262626) */
+html[data-theme="basic"] .bg-\[\#82d0ad\] { background-color: #000000 !important; }
+html[data-theme="basic"] .bg-\[\#82d0ad\]\/15 { background-color: rgba(0, 0, 0, 0.08) !important; }
+html[data-theme="basic"] .bg-\[\#82d0ad\]\/10 { background-color: rgba(0, 0, 0, 0.06) !important; }
+html[data-theme="basic"] .bg-\[\#82d0ad\]\/5 { background-color: rgba(0, 0, 0, 0.04) !important; }
+html[data-theme="basic"] .hover\:bg-\[\#71bda0\]:hover { background-color: #262626 !important; }
+html[data-theme="basic"] .text-\[\#82d0ad\] { color: #000000 !important; }
+html[data-theme="basic"] .text-\[\#71bda0\] { color: #262626 !important; }
+html[data-theme="basic"] .hover\:text-\[\#82d0ad\]:hover { color: #000000 !important; }
+html[data-theme="basic"] .hover\:text-\[\#71bda0\]:hover { color: #262626 !important; }
+html[data-theme="basic"] .border-\[\#82d0ad\] { border-color: #000000 !important; }
+html[data-theme="basic"] .border-\[\#82d0ad\]\/20 { border-color: rgba(0, 0, 0, 0.20) !important; }
+html[data-theme="basic"] .border-\[\#82d0ad\]\/30 { border-color: rgba(0, 0, 0, 0.30) !important; }
+html[data-theme="basic"] .border-\[\#82d0ad\]\/40 { border-color: rgba(0, 0, 0, 0.40) !important; }
+html[data-theme="basic"] .hover\:border-\[\#82d0ad\]\/50:hover { border-color: rgba(0, 0, 0, 0.50) !important; }
+html[data-theme="basic"] .focus\:border-\[\#82d0ad\]\/50:focus { border-color: rgba(0, 0, 0, 0.50) !important; }
+html[data-theme="basic"] .focus-visible\:border-\[\#82d0ad\]\/50:focus-visible { border-color: rgba(0, 0, 0, 0.50) !important; }
+html[data-theme="basic"] .ring-\[\#82d0ad\]\/20 { --tw-ring-color: rgba(0, 0, 0, 0.20) !important; }
+html[data-theme="basic"] .ring-\[\#82d0ad\]\/50 { --tw-ring-color: rgba(0, 0, 0, 0.50) !important; }
+/* White text on black fills (buttons/pills used text-zinc-950 on mint) */
+html[data-theme="basic"] .text-zinc-950 { color: #ffffff !important; }
+/* BottomNav center Add mint glow → neutral shadow */
+html[data-theme="basic"] .shadow-\[0_10px_24px_-6px_rgba\(130\,208\,173\,0\.55\)\] { box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.35) !important; }
+
+/* Negative amounts + reds/oranges → black/grey (no color in Basic) */
+html[data-theme="basic"] .text-\[\#ef9a86\] { color: #000000 !important; }
+html[data-theme="basic"] .bg-\[\#ef9a86\] { background-color: #000000 !important; }
+html[data-theme="basic"] .bg-\[\#ef9a86\]\/10 { background-color: rgba(0, 0, 0, 0.06) !important; }
+html[data-theme="basic"] .text-red-400,
+html[data-theme="basic"] .text-red-500 { color: #000000 !important; }
+html[data-theme="basic"] .bg-red-500 { background-color: #000000 !important; }
+html[data-theme="basic"] .hover\:bg-red-600:hover { background-color: #262626 !important; }
+html[data-theme="basic"] .bg-red-500\/10 { background-color: rgba(0, 0, 0, 0.06) !important; }
+html[data-theme="basic"] .bg-red-500\/5 { background-color: rgba(0, 0, 0, 0.04) !important; }
+html[data-theme="basic"] .border-red-500\/30 { border-color: #e2e2e2 !important; }
+html[data-theme="basic"] .hover\:border-red-500\/60:hover { border-color: #000000 !important; }
+html[data-theme="basic"] .text-orange-300 { color: #545454 !important; }
+html[data-theme="basic"] .bg-orange-500 { background-color: #545454 !important; }
+html[data-theme="basic"] .border-orange-500 { border-color: #545454 !important; }
+
+/* Borders + rings */
+html[data-theme="basic"] .border-zinc-900,
+html[data-theme="basic"] .border-zinc-850,
+html[data-theme="basic"] .border-zinc-800 { border-color: #e2e2e2 !important; }
+html[data-theme="basic"] .border-zinc-900\/60,
+html[data-theme="basic"] .border-zinc-900\/50 { border-color: rgba(226, 226, 226, 0.6) !important; }
+html[data-theme="basic"] .border-zinc-700 { border-color: #cfcfcf !important; }
+html[data-theme="basic"] .border-zinc-300 { border-color: #cfcfcf !important; }
+html[data-theme="basic"] .border-zinc-200 { border-color: #e2e2e2 !important; }
+html[data-theme="basic"] .border-zinc-950 { border-color: #ffffff !important; }
+html[data-theme="basic"] .border-\[\#24272a\] { border-color: #e2e2e2 !important; }
+html[data-theme="basic"] .border-\[\#2a4436\],
+html[data-theme="basic"] .border-\[\#2a3a34\] { border-color: #e2e2e2 !important; }
+html[data-theme="basic"] .border-\[\#181a1b\] { border-color: #ffffff !important; }
+html[data-theme="basic"] .border-\[\#0c0e0e\] { border-color: #ffffff !important; }
+html[data-theme="basic"] .hover\:border-zinc-700:hover { border-color: #afafaf !important; }
+html[data-theme="basic"] .hover\:border-zinc-800:hover { border-color: #cfcfcf !important; }
+html[data-theme="basic"] .ring-zinc-700,
+html[data-theme="basic"] .ring-zinc-800,
+html[data-theme="basic"] .ring-zinc-850 { --tw-ring-color: #e2e2e2 !important; }
+html[data-theme="basic"] .divide-zinc-900 > :not([hidden]) ~ :not([hidden]) { border-color: #e2e2e2 !important; }
+html[data-theme="basic"] .divide-zinc-900 > :not(:last-child) { border-color: #e2e2e2 !important; }
+
+/* Focus rings + group-hover text */
+html[data-theme="basic"] .focus-visible\:ring-\[\#82d0ad\]\/50:focus-visible { --tw-ring-color: rgba(0, 0, 0, 0.50) !important; }
+html[data-theme="basic"] .focus\:ring-\[\#82d0ad\]\/20:focus { --tw-ring-color: rgba(0, 0, 0, 0.20) !important; }
+html[data-theme="basic"] .focus-visible\:ring-zinc-700:focus-visible,
+html[data-theme="basic"] .focus-visible\:ring-zinc-800:focus-visible,
+html[data-theme="basic"] .focus-visible\:ring-zinc-850:focus-visible { --tw-ring-color: #e2e2e2 !important; }
+html[data-theme="basic"] .group:hover .group-hover\:text-zinc-300 { color: #262626 !important; }
+
+/* Inputs: #EFEFEF Uber grey fields, black text, placeholder #AFAFAF.
+   Boxless auth inputs (bg-transparent) keep transparent bg with a
+   BLACK bottom underline on white (owner rule). */
+html[data-theme="basic"] input.bg-\[\#1e2021\],
+html[data-theme="basic"] textarea.bg-\[\#1e2021\],
+html[data-theme="basic"] select.bg-\[\#1e2021\] { background-color: #efefef !important; }
+html[data-theme="basic"] input,
+html[data-theme="basic"] textarea { color: #000000; }
+html[data-theme="basic"] input::placeholder,
+html[data-theme="basic"] textarea::placeholder { color: #afafaf; }
+html[data-theme="basic"] input.bg-transparent { border-bottom-color: #000000 !important; }
+
+/* Logo → black wordmark; svg icons (Google G, payment marks) →
+   grayscale. User profile photos are <img> and stay untouched. */
+html[data-theme="basic"] img[src$="logo.webp"] { filter: grayscale(1) brightness(0); }
+html[data-theme="basic"] svg { filter: grayscale(1); }
+
+/* Hero: solid black card, white text (Uber black card) */
+html[data-theme="basic"] .v0-hero {
+  background: #000000;
+  border: 1px solid #000000;
+  color: #ffffff;
+}
+html[data-theme="basic"] .v0-hero .text-\[\#eef3f1\],
+html[data-theme="basic"] .v0-hero .text-\[\#e6edea\] { color: #ffffff !important; }
+html[data-theme="basic"] .v0-hero .text-\[\#9fb3ab\] { color: #afafaf !important; }
+html[data-theme="basic"] .v0-hero .text-\[\#82d0ad\],
+html[data-theme="basic"] .v0-hero .text-\[\#ef9a86\] { color: #ffffff !important; }
+html[data-theme="basic"] .v0-hero .bg-\[\#82d0ad\] { background-color: #ffffff !important; }
+html[data-theme="basic"] .v0-hero .hover\:bg-\[\#71bda0\]:hover { background-color: #e2e2e2 !important; }
+html[data-theme="basic"] .v0-hero .text-zinc-950 { color: #000000 !important; }
+html[data-theme="basic"] .v0-hero .bg-\[\#82d0ad\]\/15 { background-color: rgba(255, 255, 255, 0.15) !important; }
+html[data-theme="basic"] .v0-hero .bg-\[\#ef9a86\]\/10 { background-color: rgba(255, 255, 255, 0.10) !important; }
+html[data-theme="basic"] .v0-hero .border-\[\#2a3a34\] { border-color: #333333 !important; }

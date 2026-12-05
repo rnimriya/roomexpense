@@ -129,7 +129,7 @@ export default async function ProfilePage() {
                   </div>
                   <div>
                     <h4 className="font-extrabold text-zinc-150 text-xs uppercase tracking-wider">Theme</h4>
-                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Dark or light</p>
+                    <p className="text-[9px] text-zinc-500 font-medium mt-0.5">Dark, Light or Basic</p>
                   </div>
                 </div>
                 <ThemeToggle />

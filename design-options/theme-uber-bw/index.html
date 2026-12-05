@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentify — Theme 3: Uber Black &amp; White · All Screens Mockup</title>
+<style>
+  @font-face { font-family:'Plus Jakarta Sans'; src:url('../light-theme-green/fonts/0b1dc8ddaa74ba49-s.0e__wj8580tc5.woff2') format('woff2'); font-weight:200 800; }
+  @font-face { font-family:'Plus Jakarta Sans'; src:url('../light-theme-green/fonts/1a099d89ee94ee96-s.35a5cae5tspm2.woff2') format('woff2'); font-weight:200 800; }
+  @font-face { font-family:'Plus Jakarta Sans'; src:url('../light-theme-green/fonts/e629b5bc06499d58-s.10u7vx61f1ie7.woff2') format('woff2'); font-weight:200 800; }
+  @font-face { font-family:'Plus Jakarta Sans'; src:url('../light-theme-green/fonts/fba5a26ea33df6a3-s.p.18rizl4rsrl42.woff2') format('woff2'); font-weight:200 800; }
+  :root{
+    --bg:#FFFFFF; --card:#FFFFFF; --line:#E2E2E2; --shadow:0 1px 4px rgba(0,0,0,.06);
+    --ink:#000000; --sub:#545454; --teal:#000000; --teal-ink:#000000; --teal-mid:#000000;
+    --pill-off:#EFEFEF; --btn-ink:#FFFFFF; --track:#EFEFEF; --chip:#F6F6F6; --red:#000000;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Plus Jakarta Sans', system-ui, sans-serif; background-color:var(--bg); color:var(--ink); font-weight:600; }
+  .screen { display:none; }
+  .screen.on { display:block; }
+  .col { max-width:480px; margin:0 auto; padding:0 12px 130px; }
+  .col.nonav { padding-bottom:40px; }
+  svg.ic { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  /* header */
+  header { display:flex; align-items:center; justify-content:space-between; padding:28px 0 14px; }
+  header img { height:28px; width:auto; }
+  .wordmark { font-size:20px; letter-spacing:-.5px; color:#000000; }
+  .auth-logo .wordmark { font-size:34px; }
+  .themeseg { display:flex; background:#EFEFEF; border-radius:12px; padding:4px; gap:4px; margin:0 14px 14px; }
+  .themeseg span { flex:1; text-align:center; font-size:11px; padding:8px 0; border-radius:9px; color:#545454; }
+  .themeseg span.on { background:#000000; color:#FFFFFF; }
+  .apt { font-size:11px; color:var(--sub); background:var(--card); border:1px solid var(--line); padding:6px 10px; border-radius:999px; box-shadow:var(--shadow); }
+  .pagetitle { display:flex; align-items:center; gap:12px; padding:28px 0 6px; }
+  .backbtn { width:38px; height:38px; border-radius:50%; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; color:var(--ink); flex-shrink:0; }
+  .backbtn svg { width:18px; height:18px; }
+  .pagetitle h1 { font-size:20px; letter-spacing:-.3px; }
+  .pagetitle .sub { font-size:11px; color:var(--sub); font-weight:500; margin-top:2px; }
+  /* cards / sections */
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow); }
+  .sec { margin-top:24px; }
+  .sec-h { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .sec-h h3 { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--sub); }
+  .sec-h a { font-size:10px; color:var(--teal-ink); text-decoration:none; }
+  /* buttons */
+  .cta { width:100%; height:52px; border:none; border-radius:16px; background:var(--teal); color:var(--btn-ink); font-family:inherit; font-size:15px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+  .cta svg { width:19px; height:19px; }
+  .btn-white { width:100%; height:52px; border-radius:16px; background:var(--card); border:1px solid var(--line); color:var(--ink); font-family:inherit; font-size:14px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; box-shadow:var(--shadow); }
+  .btn-white svg { width:19px; height:19px; }
+  /* forms */
+  .fld { margin-top:14px; }
+  .fld label { display:block; font-size:11px; color:var(--sub); margin-bottom:7px; font-weight:500; }
+  .inp { display:flex; align-items:center; gap:8px; background:#EFEFEF; border:1px solid transparent; border-radius:14px; padding:0 14px; height:50px; box-shadow:var(--shadow); }
+  .inp input { flex:1; border:none; outline:none; background:none; font-family:inherit; font-size:14px; font-weight:500; color:var(--ink); min-width:0; }
+  .inp input::placeholder { color:#AFAFAF; }
+  .inp svg { width:18px; height:18px; color:var(--sub); flex-shrink:0; }
+  .inp-line { display:flex; align-items:center; gap:8px; background:transparent; border:none; border-bottom:1px solid #000000; padding:0 2px; height:44px; }
+  .inp-line input { flex:1; border:none; outline:none; background:none; font-family:inherit; font-size:14px; font-weight:500; color:var(--ink); min-width:0; }
+  .inp-line input::placeholder { color:#AFAFAF; }
+  .inp-line svg { width:18px; height:18px; color:var(--sub); flex-shrink:0; }
+  .or { display:flex; align-items:center; gap:12px; margin:20px 0; color:var(--sub); font-size:11px; font-weight:500; }
+  .or::before,.or::after { content:''; flex:1; height:1px; background:var(--line); }
+  /* auth */
+  .auth-logo { display:flex; justify-content:center; padding:56px 0 10px; }
+  .auth-logo img { height:44px; }
+  .auth h1 { font-size:24px; text-align:center; letter-spacing:-.4px; margin-top:14px; }
+  .auth .tagline { font-size:12px; color:var(--sub); font-weight:500; text-align:center; margin-top:6px; }
+  .auth .card { padding:20px; margin-top:24px; }
+  .auth .foot { text-align:center; font-size:12px; color:var(--sub); font-weight:500; margin-top:20px; }
+  .auth .foot a { color:var(--teal-ink); text-decoration:none; font-weight:600; }
+  .forgot { text-align:right; margin-top:10px; }
+  .forgot a { font-size:11px; color:var(--teal-ink); text-decoration:none; font-weight:600; }
+  /* greeting + hero */
+  .greet p { font-size:12px; color:var(--sub); }
+  .greet h2 { font-size:20px; letter-spacing:-.2px; margin-top:2px; }
+  .hero { margin-top:16px; border-radius:26px; padding:16px; color:#FFFFFF; background:#000000; border:1px solid #000000; box-shadow:0 10px 26px rgba(0,0,0,.22); }
+  .hero .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .hero .lbl { font-size:11px; color:#AFAFAF; margin-bottom:6px; white-space:nowrap; }
+  .hero .amt { font-size:32px; letter-spacing:-.5px; line-height:1; white-space:nowrap; }
+  .pill { display:inline-flex; align-items:center; gap:4px; font-size:9px; letter-spacing:.08em; text-transform:uppercase; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.18); color:#FFFFFF; white-space:nowrap; }
+  .hero .sub { font-size:11px; color:#AFAFAF; margin-top:8px; white-space:nowrap; }
+  .flow { margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+  .frow { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.08); }
+  .av { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#FFFFFF; }
+  .av svg { width:15px; height:15px; }
+  .frow .nm { font-size:12px; color:#FFFFFF; }
+  .frow .amt2 { margin-left:auto; font-size:12px; }
+  .pos { color:#FFFFFF; } .neg { color:#AFAFAF; }
+  .hbtns { display:flex; gap:10px; margin-top:14px; }
+  .hbtns button { flex:1; height:44px; border:none; border-radius:15px; font-family:inherit; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; }
+  .b-teal { background:#FFFFFF; color:#000000; }
+  .b-ghost { background:rgba(255,255,255,.10); color:#FFFFFF; }
+  /* stat tiles */
+  .tiles { display:flex; gap:10px; margin-top:16px; }
+  .tile { flex:1; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:12px; box-shadow:var(--shadow); }
+  .tile .t { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--sub); white-space:nowrap; }
+  .tile .v { font-size:16px; margin-top:5px; letter-spacing:-.3px; }
+  .tile .d { font-size:9px; margin-top:4px; color:var(--teal-ink); white-space:nowrap; }
+  .tile .d.neg2 { color:var(--red); }
+  /* category bar */
+  .catcard { padding:14px; }
+  .segbar { display:flex; height:12px; border-radius:999px; overflow:hidden; gap:2px; }
+  .segbar div:nth-child(1){ background:#000000; } .segbar div:nth-child(2){ background:#545454; } .segbar div:nth-child(3){ background:#AFAFAF; }
+  .legend { display:flex; gap:14px; margin-top:10px; flex-wrap:wrap; }
+  .legend span { font-size:10px; color:var(--sub); display:inline-flex; align-items:center; gap:5px; }
+  .dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+  /* rows */
+  .rm { display:flex; align-items:center; gap:12px; padding:12px; }
+  .rm .av { width:40px; height:40px; background:var(--chip); border:1px solid var(--line); color:var(--teal-ink); }
+  .rm .av svg { width:20px; height:20px; }
+  .rm .mid { flex:1; min-width:0; }
+  .rm .nm { font-size:14px; }
+  .rm .st { font-size:10px; color:var(--sub); font-weight:500; margin-top:2px; }
+  .meter { height:6px; background:var(--track); border-radius:999px; overflow:hidden; margin-top:8px; max-width:140px; }
+  .meter i { display:block; height:100%; border-radius:999px; }
+  .rm .amt3 { font-size:16px; letter-spacing:-.3px; }
+  .rm + .rm { border-top:1px solid var(--line); }
+  .exp { display:flex; align-items:center; gap:12px; padding:12px; }
+  .exp + .exp { border-top:1px solid var(--line); }
+  .chip { width:42px; height:42px; border-radius:14px; background:var(--chip); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--teal-ink); }
+  .chip svg { width:20px; height:20px; }
+  .exp .tt { font-size:13px; }
+  .exp .mt { font-size:10px; color:var(--sub); font-weight:500; margin-top:2px; }
+  .exp .am { margin-left:auto; font-size:13px; text-align:right; }
+  .exp .am small { display:block; font-size:9px; color:var(--sub); font-weight:500; margin-top:2px; }
+  .exp .am small.pos2 { color:var(--teal-ink); }
+  .exp .am small.neg2 { color:var(--red); }
+  /* filter chips */
+  .fchips { display:flex; gap:8px; margin-top:16px; overflow:hidden; }
+  .fchip { font-size:11px; padding:8px 14px; border-radius:999px; background:var(--pill-off); color:var(--ink); white-space:nowrap; }
+  .fchip.on { background:var(--teal); color:var(--btn-ink); }
+  .daylbl { font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--sub); margin:20px 0 10px; }
+  .bubble { background:var(--chip); border:1px solid var(--line); border-radius:4px 16px 16px 16px; padding:9px 12px; font-size:12px; font-weight:500; margin-top:6px; }
+  /* add expense */
+  .amtbig { text-align:center; padding:26px 0 6px; }
+  .amtbig .cur { font-size:20px; color:var(--sub); vertical-align:top; }
+  .amtbig .num { font-size:52px; letter-spacing:-1.5px; line-height:1; }
+  .amtbig .cap { font-size:10px; color:var(--sub); font-weight:500; margin-top:8px; letter-spacing:.14em; text-transform:uppercase; }
+  .catchips { display:flex; gap:8px; flex-wrap:wrap; }
+  .catchip { display:inline-flex; align-items:center; gap:6px; font-size:11px; padding:9px 13px; border-radius:999px; background:var(--pill-off); color:var(--ink); }
+  .catchip svg { width:14px; height:14px; color:var(--teal-ink); }
+  .catchip.on { background:var(--teal); color:var(--btn-ink); }
+  .catchip.on svg { color:var(--btn-ink); }
+  .segtabs { display:flex; background:var(--pill-off); border-radius:14px; padding:4px; gap:4px; }
+  .segtabs span { flex:1; text-align:center; font-size:12px; padding:9px 0; border-radius:11px; color:var(--sub); }
+  .segtabs span.on { background:var(--teal); color:var(--btn-ink); }
+  .splitrow { display:flex; align-items:center; gap:12px; padding:12px; }
+  .splitrow + .splitrow { border-top:1px solid var(--line); }
+  .splitrow .av { width:36px; height:36px; background:var(--chip); border:1px solid var(--line); color:var(--teal-ink); }
+  .splitrow .av svg { width:18px; height:18px; }
+  .splitrow .nm { font-size:13px; flex:1; }
+  .splitrow .amtin { background:var(--chip); border:1px solid var(--line); border-radius:10px; padding:7px 10px; font-size:12px; min-width:74px; text-align:right; }
+  .check { width:22px; height:22px; border-radius:50%; background:var(--teal); color:var(--btn-ink); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .check svg { width:12px; height:12px; stroke-width:3; }
+  .scanbtn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:46px; border-radius:14px; border:1.5px dashed #AFAFAF; background:#F6F6F6; color:var(--teal-ink); font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+  .scanbtn svg { width:17px; height:17px; }
+  /* settle */
+  .duo { display:flex; align-items:center; justify-content:center; gap:0; padding:26px 0 4px; }
+  .duo .av { width:64px; height:64px; background:var(--chip); border:2px solid var(--line); color:var(--teal-ink); }
+  .duo .av svg { width:30px; height:30px; }
+  .duo .arrow { width:44px; height:44px; border-radius:50%; background:var(--teal); color:var(--btn-ink); display:flex; align-items:center; justify-content:center; margin:0 -10px; z-index:2; box-shadow:0 6px 16px rgba(0,0,0,.25); }
+  .duo .arrow svg { width:20px; height:20px; }
+  .settle-cap { text-align:center; font-size:12px; color:var(--sub); font-weight:500; margin-top:14px; }
+  .settle-cap b { color:var(--ink); font-weight:600; }
+  .method { display:flex; align-items:center; gap:12px; padding:14px; }
+  .method + .method { border-top:1px solid var(--line); }
+  .method .mi { width:38px; height:38px; border-radius:12px; background:var(--chip); display:flex; align-items:center; justify-content:center; color:var(--teal-ink); flex-shrink:0; }
+  .method .mi svg { width:19px; height:19px; }
+  .method .mn { font-size:13px; flex:1; }
+  .method .ms { font-size:10px; color:var(--sub); font-weight:500; margin-top:1px; }
+  .radio { width:22px; height:22px; border-radius:50%; border:2px solid #AFAFAF; flex-shrink:0; }
+  .radio.on { border-color:var(--teal-mid); background:var(--teal); box-shadow:inset 0 0 0 3px #FFFFFF; }
+  /* roommates */
+  .housecard { padding:16px; }
+  .housecard .hn { font-size:16px; }
+  .housecard .hm { font-size:11px; color:var(--sub); font-weight:500; margin-top:3px; }
+  .invitebar { display:flex; gap:8px; margin-top:14px; }
+  .invitebar .link { flex:1; background:var(--chip); border:1px solid var(--line); border-radius:12px; padding:11px 12px; font-size:11px; color:var(--sub); font-weight:500; white-space:nowrap; overflow:hidden; }
+  .invitebar button { border:none; border-radius:12px; background:var(--teal); color:var(--btn-ink); font-family:inherit; font-size:12px; font-weight:600; padding:0 16px; cursor:pointer; }
+  .trialcard { padding:16px; background:#000000; border:1px solid #000000; color:#fff; box-shadow:0 8px 22px rgba(0,0,0,.18); }
+  .trialcard .tt { font-size:13px; }
+  .trialcard .ts { font-size:11px; color:#AFAFAF; font-weight:500; margin-top:3px; }
+  .trialcard .trow { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .trialcard button { border:none; border-radius:12px; background:#FFFFFF; color:#000000; font-family:inherit; font-size:12px; font-weight:600; padding:11px 14px; cursor:pointer; white-space:nowrap; }
+  .badge-admin { font-size:8px; letter-spacing:.1em; text-transform:uppercase; background:var(--pill-off); color:var(--teal-ink); border-radius:999px; padding:3px 8px; }
+  /* profile */
+  .prof-head { display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:8px; }
+  .prof-head .av { width:84px; height:84px; background:var(--chip); border:2px solid #E2E2E2; color:var(--teal-ink); }
+  .prof-head .av svg { width:38px; height:38px; }
+  .prof-head h2 { font-size:19px; margin-top:12px; }
+  .prof-head .email { font-size:12px; color:var(--sub); font-weight:500; margin-top:4px; }
+  .badges { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; justify-content:center; }
+  .planpill { font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:var(--btn-ink); background:var(--teal); border-radius:999px; padding:4px 9px; }
+  .trialpill { font-size:10px; color:var(--sub); background:var(--pill-off); border:1px solid var(--line); border-radius:999px; padding:4px 9px; font-weight:500; }
+  .stats3 { display:grid; grid-template-columns:1fr 1fr 1fr; margin-top:20px; padding:14px 0; }
+  .stats3 .stat { text-align:center; padding:0 8px; }
+  .stats3 .stat + .stat { border-left:1px solid var(--line); }
+  .stats3 b { display:block; font-size:16px; }
+  .stats3 small { font-size:10px; color:var(--sub); font-weight:500; }
+  .setrow { display:flex; align-items:center; gap:12px; padding:14px; }
+  .setrow + .setrow { border-top:1px solid var(--line); }
+  .setrow .si { width:36px; height:36px; border-radius:12px; background:var(--chip); display:flex; align-items:center; justify-content:center; color:var(--teal-ink); flex-shrink:0; }
+  .setrow .si svg { width:18px; height:18px; }
+  .setrow .sl { font-size:13px; flex:1; }
+  .setrow .sv { font-size:11px; color:var(--sub); font-weight:500; }
+  .setrow .chev { width:16px; height:16px; color:#AFAFAF; }
+  .setrow.danger .sl { color:var(--red); }
+  .setrow.danger .si { color:var(--red); background:#EFEFEF; }
+  .toggle { width:44px; height:26px; border-radius:999px; background:var(--teal-mid); position:relative; flex-shrink:0; }
+  .toggle::after { content:''; position:absolute; top:3px; right:3px; width:20px; height:20px; border-radius:50%; background:#fff; }
+  /* bottom nav */
+  .nav { position:fixed; left:50%; transform:translateX(-50%); bottom:14px; width:min(456px, calc(100% - 24px)); background:#FFFFFF; border:1px solid var(--line); border-radius:24px; box-shadow:0 10px 28px rgba(0,0,0,.14); display:flex; align-items:flex-end; justify-content:space-around; padding:10px 8px 8px; z-index:40; }
+  .nav a { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:9px; color:var(--sub); text-decoration:none; width:56px; padding:5px 0 3px; border-radius:14px; }
+  .nav a svg { width:21px; height:21px; }
+  .nav a.on { background:var(--teal); color:var(--btn-ink); }
+  .add { width:56px; height:56px; border-radius:50%; background:var(--teal); display:flex; align-items:center; justify-content:center; margin-top:-26px; box-shadow:0 8px 20px rgba(0,0,0,.25); border:4px solid var(--bg); color:var(--btn-ink); }
+  .add svg { width:24px; height:24px; }
+  .tag { position:fixed; bottom:92px; left:50%; transform:translateX(-50%); font-size:10px; background:#000000; color:#FFFFFF; padding:5px 9px; border-radius:999px; z-index:50; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="tag" id="tag"></div>
+
+<!-- ============ LOGIN ============ -->
+<section class="screen" data-name="login">
+  <div class="col nonav auth">
+    <div class="auth-logo"><span class="wordmark">Rentify</span></div>
+    <h1>Welcome back</h1>
+    <p class="tagline">Sign in to continue to your household</p>
+    <div style="margin-top:24px">
+      <div class="fld" style="margin-top:0">
+        <label>Email address</label>
+        <div class="inp-line"><input type="email" placeholder="Enter your email address"></div>
+      </div>
+      <div class="fld">
+        <label>Password</label>
+        <div class="inp-line"><input type="password" placeholder="Enter your password"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      </div>
+      <p class="forgot"><a href="#">Forgot password?</a></p>
+      <button class="cta" style="margin-top:16px">Sign In</button>
+      <div class="or">Or</div>
+      <button class="btn-white"><span style="font-size:17px;font-weight:600;color:#000000;line-height:1">G</span>Continue with Google</button>
+    </div>
+    <p class="foot">Don't have an account? <a href="#">Create one</a></p>
+  </div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="screen" data-name="register">
+  <div class="col nonav auth">
+    <div class="auth-logo"><span class="wordmark">Rentify</span></div>
+    <h1>Create your account</h1>
+    <p class="tagline">Join Rentify and start splitting with your flat</p>
+    <div style="margin-top:24px">
+      <div class="fld" style="margin-top:0">
+        <label>Full name</label>
+        <div class="inp-line"><input type="text" placeholder="Enter your name"></div>
+      </div>
+      <div class="fld">
+        <label>Email address</label>
+        <div class="inp-line"><input type="email" placeholder="Enter your email address"></div>
+      </div>
+      <div class="fld">
+        <label>Password</label>
+        <div class="inp-line"><input type="password" placeholder="Create a password"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      </div>
+      <div class="fld">
+        <label>Confirm password</label>
+        <div class="inp-line"><input type="password" placeholder="Confirm your password"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      </div>
+      <button class="cta" style="margin-top:18px">Create Account</button>
+      <div class="or">Or</div>
+      <button class="btn-white"><span style="font-size:17px;font-weight:600;color:#000000;line-height:1">G</span>Continue with Google</button>
+    </div>
+    <p class="foot">Already have an account? <a href="#">Sign in</a></p>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="screen" data-name="dashboard">
+  <div class="col">
+    <header>
+      <span class="wordmark">Rentify</span>
+      <span class="apt">Downtown Loft</span>
+    </header>
+    <div class="greet">
+      <p>Good evening,</p>
+      <h2>Alice Johnson</h2>
+    </div>
+    <div class="hero">
+      <div class="top">
+        <div>
+          <p class="lbl">Your net balance</p>
+          <h2 class="amt">+$1,674.03</h2>
+        </div>
+        <span class="pill">▲ 12% vs last month</span>
+      </div>
+      <p class="sub">You're owed overall across 2 roommates</p>
+      <div class="flow">
+        <div class="frow">
+          <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <span class="nm">Bob owes you</span>
+          <span class="amt2 pos">$1,842.50</span>
+        </div>
+        <div class="frow">
+          <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <span class="nm">You owe Charlie</span>
+          <span class="amt2 neg">$168.47</span>
+        </div>
+      </div>
+      <div class="hbtns">
+        <button class="b-teal">↙ Settle up</button>
+        <button class="b-ghost">↗ Expense</button>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><p class="t">This month</p><p class="v">$842.50</p><p class="d">▲ 8% vs Nov</p></div>
+      <div class="tile"><p class="t">You paid</p><p class="v">$512.00</p><p class="d">▲ 3% vs Nov</p></div>
+      <div class="tile"><p class="t">Settled</p><p class="v">$210.00</p><p class="d neg2">▼ 5% vs Nov</p></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Categories</h3><a href="#">View all</a></div>
+      <div class="card catcard">
+        <div class="segbar"><div style="width:45%"></div><div style="width:30%"></div><div style="width:25%"></div></div>
+        <div class="legend">
+          <span><i class="dot" style="background:#000000"></i>Groceries 45%</span>
+          <span><i class="dot" style="background:#545454"></i>Utilities 30%</span>
+          <span><i class="dot" style="background:#AFAFAF"></i>Dining 25%</span>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Roommate balances</h3><a href="#">Roommates</a></div>
+      <div class="card">
+        <div class="rm">
+          <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <div class="mid">
+            <p class="nm">Bob Smith</p>
+            <p class="st">Owes you · 6 shared expenses</p>
+            <div class="meter"><i style="width:82%;background:#000000"></i></div>
+          </div>
+          <span class="amt3" style="color:var(--teal-ink)">+$1,842.50</span>
+        </div>
+        <div class="rm">
+          <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <div class="mid">
+            <p class="nm">Charlie Lee</p>
+            <p class="st">You owe · 3 shared expenses</p>
+            <div class="meter"><i style="width:24%;background:#AFAFAF"></i></div>
+          </div>
+          <span class="amt3" style="color:var(--red)">−$168.47</span>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Recent expenses</h3><a href="#">Activity</a></div>
+      <div class="card">
+        <div class="exp">
+          <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.4A2 2 0 0 0 9.4 17h7.9a2 2 0 0 0 2-1.6L20.6 7H6"/><circle cx="9.5" cy="21" r="1.4"/><circle cx="17.5" cy="21" r="1.4"/></svg></span>
+          <div><p class="tt">Weekly groceries</p><p class="mt">Today · Groceries · Paid by Alice</p></div>
+          <span class="am">$96.40<small class="pos2">You lent $64.27</small></span>
+        </div>
+        <div class="exp">
+          <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+          <div><p class="tt">Electricity bill</p><p class="mt">Yesterday · Utilities · Paid by Bob</p></div>
+          <span class="am">$142.18<small class="neg2">You owe $47.39</small></span>
+        </div>
+        <div class="exp">
+          <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11h16M5 11a7 7 0 0 1 14 0M3 17h18M12 4v2"/></svg></span>
+          <div><p class="tt">Dinner at Luigi's</p><p class="mt">Dec 2 · Dining · Paid by Charlie</p></div>
+          <span class="am">$58.75<small class="neg2">You owe $19.58</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTIVITY ============ -->
+<section class="screen" data-name="activity">
+  <div class="col">
+    <header>
+      <span class="wordmark">Rentify</span>
+      <span class="apt">Downtown Loft</span>
+    </header>
+    <div class="greet">
+      <h2 style="font-size:20px">Activity</h2>
+      <p style="margin-top:3px">Everything happening in your flat</p>
+    </div>
+    <div class="fchips">
+      <span class="fchip on">All</span><span class="fchip">Expenses</span><span class="fchip">Settlements</span><span class="fchip">Comments</span>
+    </div>
+    <p class="daylbl">Today</p>
+    <div class="card">
+      <div class="exp">
+        <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.4A2 2 0 0 0 9.4 17h7.9a2 2 0 0 0 2-1.6L20.6 7H6"/><circle cx="9.5" cy="21" r="1.4"/><circle cx="17.5" cy="21" r="1.4"/></svg></span>
+        <div style="flex:1;min-width:0"><p class="tt">Weekly groceries</p><p class="mt">Groceries · Paid by Alice · 2:14 PM</p></div>
+        <span class="am">$96.40<small class="pos2">You lent $64.27</small></span>
+      </div>
+      <div class="exp">
+        <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+        <div style="flex:1;min-width:0">
+          <p class="tt">Bob commented</p>
+          <div class="bubble">Milk and eggs are in the fridge</div>
+        </div>
+      </div>
+      <div class="exp">
+        <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M21 7H9M7 21l-4-4 4-4M3 17h12"/></svg></span>
+        <div style="flex:1;min-width:0"><p class="tt">Charlie paid you</p><p class="mt">Settlement · UPI · 11:02 AM</p></div>
+        <span class="am">$120.00<small class="pos2">Settled</small></span>
+      </div>
+    </div>
+    <p class="daylbl">Yesterday</p>
+    <div class="card">
+      <div class="exp">
+        <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+        <div style="flex:1;min-width:0"><p class="tt">Electricity bill</p><p class="mt">Utilities · Paid by Bob · 6:40 PM</p></div>
+        <span class="am">$142.18<small class="neg2">You owe $47.39</small></span>
+      </div>
+      <div class="exp">
+        <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11h16M5 11a7 7 0 0 1 14 0M3 17h18M12 4v2"/></svg></span>
+        <div style="flex:1;min-width:0"><p class="tt">Dinner at Luigi's</p><p class="mt">Dining · Paid by Charlie · 9:15 PM</p></div>
+        <span class="am">$58.75<small class="neg2">You owe $19.58</small></span>
+      </div>
+      <div class="exp">
+        <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
+        <div style="flex:1;min-width:0"><p class="tt">December rent</p><p class="mt">Rent · Paid by Alice · 9:00 AM</p></div>
+        <span class="am">$1,800.00<small class="pos2">You lent $1,200.00</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADD EXPENSE ============ -->
+<section class="screen" data-name="add">
+  <div class="col nonav">
+    <div class="pagetitle">
+      <span class="backbtn"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+      <div><h1>Add Expense</h1><p class="sub">Split it with your roommates</p></div>
+    </div>
+    <div class="amtbig">
+      <span class="cur">$</span><span class="num">96.40</span>
+    </div>
+    <div class="card" style="padding:16px">
+      <div class="fld" style="margin-top:0">
+        <label>Description</label>
+        <div class="inp" style="box-shadow:none"><input type="text" value="Weekly groceries"></div>
+      </div>
+      <div class="fld">
+        <label>Category</label>
+        <div class="catchips">
+          <span class="catchip on"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3h2l2.4 12.4A2 2 0 0 0 9.4 17h7.9a2 2 0 0 0 2-1.6L20.6 7H6"/><circle cx="9.5" cy="21" r="1.4"/><circle cx="17.5" cy="21" r="1.4"/></svg>Groceries</span>
+          <span class="catchip"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>Rent</span>
+          <span class="catchip"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Utilities</span>
+          <span class="catchip"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11h16M5 11a7 7 0 0 1 14 0M3 17h18M12 4v2"/></svg>Dining</span>
+          <span class="catchip"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>Other</span>
+        </div>
+      </div>
+      <div class="fld">
+        <label>Paid by</label>
+        <div class="inp" style="box-shadow:none"><input type="text" value="Alice Johnson (You)"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+      </div>
+      <button class="scanbtn" style="margin-top:16px"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M3 12h18"/></svg>Scan receipt to auto-fill</button>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Split</h3></div>
+      <div class="segtabs"><span class="on">Equal</span><span>Exact</span><span>Percent</span></div>
+      <div class="card" style="margin-top:12px">
+        <div class="splitrow">
+          <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <span class="nm">Alice Johnson</span>
+          <span class="amtin">$32.13</span>
+          <span class="check"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        </div>
+        <div class="splitrow">
+          <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <span class="nm">Bob Smith</span>
+          <span class="amtin">$32.13</span>
+          <span class="check"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        </div>
+        <div class="splitrow">
+          <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <span class="nm">Charlie Lee</span>
+          <span class="amtin">$32.14</span>
+          <span class="check"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        </div>
+      </div>
+    </div>
+    <button class="cta" style="margin-top:24px">Add Expense</button>
+  </div>
+</section>
+
+<!-- ============ SETTLE UP ============ -->
+<section class="screen" data-name="settle">
+  <div class="col nonav">
+    <div class="pagetitle">
+      <span class="backbtn"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+      <div><h1>Settle Up</h1><p class="sub">Record a payment between roommates</p></div>
+    </div>
+    <div class="duo">
+      <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+      <span class="arrow"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+      <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+    </div>
+    <p class="settle-cap"><b>Bob Smith</b> pays <b>Alice Johnson</b></p>
+    <div class="amtbig" style="padding-top:14px">
+      <span class="cur">$</span><span class="num">1,842.50</span>
+      <p class="cap">Full balance</p>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Payment method</h3></div>
+      <div class="card">
+        <div class="method">
+          <span class="mi"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>
+          <div style="flex:1"><p class="mn">Card</p><p class="ms">Debit or credit card</p></div>
+          <span class="radio on"></span>
+        </div>
+        <div class="method">
+          <span class="mi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5l7 14 4-9M15 5h5M15 10h5"/></svg></span>
+          <div style="flex:1"><p class="mn">Venmo</p><p class="ms">Open Venmo to pay</p></div>
+          <span class="radio"></span>
+        </div>
+        <div class="method">
+          <span class="mi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-1-1.7-1.5-3-1.5-1.9 0-3.5 1.8-3.5 4s1.6 4 3.5 4c1.3 0 2.4-.5 3-1.5"/></svg></span>
+          <div style="flex:1"><p class="mn">Cash App</p><p class="ms">Open Cash App to pay</p></div>
+          <span class="radio"></span>
+        </div>
+        <div class="method">
+          <span class="mi"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+          <div style="flex:1"><p class="mn">UPI</p><p class="ms">GPay, PhonePe, Paytm</p></div>
+          <span class="radio"></span>
+        </div>
+        <div class="method">
+          <span class="mi"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14L5 20h14"/></svg></span>
+          <div style="flex:1"><p class="mn">Zelle</p><p class="ms">Bank-to-bank transfer</p></div>
+          <span class="radio"></span>
+        </div>
+        <div class="method">
+          <span class="mi"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M5.5 9.5h.01M18.5 14.5h.01"/></svg></span>
+          <div style="flex:1"><p class="mn">Cash</p><p class="ms">Paid in person</p></div>
+          <span class="radio"></span>
+        </div>
+      </div>
+    </div>
+    <div class="fld">
+      <label>Note (optional)</label>
+      <div class="inp"><input type="text" placeholder="e.g. December rent share"></div>
+    </div>
+    <button class="cta" style="margin-top:22px">Record Payment</button>
+  </div>
+</section>
+
+<!-- ============ ROOMMATES ============ -->
+<section class="screen" data-name="roommates">
+  <div class="col">
+    <header>
+      <span class="wordmark">Rentify</span>
+      <span class="apt">Downtown Loft</span>
+    </header>
+    <div class="greet">
+      <h2 style="font-size:20px">Roommates</h2>
+      <p style="margin-top:3px">Your household and balances</p>
+    </div>
+    <div class="card housecard" style="margin-top:16px">
+      <p class="hn">Downtown Loft</p>
+      <p class="hm">3 members · Created by Alice Johnson</p>
+      <div class="invitebar">
+        <span class="link">rentify.app/invite/invite-token-123</span>
+        <button>Share</button>
+      </div>
+    </div>
+    <div class="card trialcard" style="margin-top:14px">
+      <div class="trow">
+        <div>
+          <p class="tt">Premium trial — 5 days left</p>
+          <p class="ts">Whole household covered · $4.98/mo after</p>
+        </div>
+        <button>Upgrade</button>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Members &amp; balances</h3><a href="#">Settle up</a></div>
+      <div class="card">
+        <div class="rm">
+          <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <div class="mid">
+            <p class="nm">Alice Johnson <span class="badge-admin">Admin</span></p>
+            <p class="st">You · alice@example.com</p>
+          </div>
+          <span class="amt3" style="color:var(--teal-ink)">+$1,674.03</span>
+        </div>
+        <div class="rm">
+          <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <div class="mid">
+            <p class="nm">Bob Smith</p>
+            <p class="st">Owes you · 6 shared expenses</p>
+            <div class="meter"><i style="width:82%;background:#000000"></i></div>
+          </div>
+          <span class="amt3" style="color:var(--teal-ink)">+$1,842.50</span>
+        </div>
+        <div class="rm">
+          <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <div class="mid">
+            <p class="nm">Charlie Lee</p>
+            <p class="st">You owe · 3 shared expenses</p>
+            <div class="meter"><i style="width:24%;background:#AFAFAF"></i></div>
+          </div>
+          <span class="amt3" style="color:var(--red)">−$168.47</span>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Shared bills this month</h3></div>
+      <div class="card">
+        <div class="exp">
+          <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
+          <div style="flex:1;min-width:0"><p class="tt">December rent</p><p class="mt">Split equally · 3 ways</p></div>
+          <span class="am">$1,800.00</span>
+        </div>
+        <div class="exp">
+          <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+          <div style="flex:1;min-width:0"><p class="tt">Electricity bill</p><p class="mt">Split equally · 3 ways</p></div>
+          <span class="am">$142.18</span>
+        </div>
+        <div class="exp">
+          <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12a10 10 0 0 1 20 0M5.5 12a6.5 6.5 0 0 1 13 0M9 12a3 3 0 0 1 6 0"/><circle cx="12" cy="16.5" r="1.2"/></svg></span>
+          <div style="flex:1;min-width:0"><p class="tt">Wi-Fi</p><p class="mt">Split equally · 3 ways</p></div>
+          <span class="am">$60.00</span>
+        </div>
+      </div>
+    </div>
+    <button class="cta" style="margin-top:24px"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Invite Roommate</button>
+  </div>
+</section>
+
+<!-- ============ PROFILE ============ -->
+<section class="screen" data-name="profile">
+  <div class="col">
+    <header>
+      <span class="wordmark">Rentify</span>
+      <span class="apt">Downtown Loft</span>
+    </header>
+    <div class="prof-head">
+      <span class="av"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+      <h2>Alice Johnson</h2>
+      <p class="email">alice@example.com</p>
+      <div class="badges">
+        <span class="planpill">Premium</span>
+        <span class="trialpill">Downtown Loft</span>
+        <span class="trialpill">Trial — 5d left</span>
+      </div>
+    </div>
+    <div class="card stats3">
+      <div class="stat"><b>$842.50</b><small>Tracked</small></div>
+      <div class="stat"><b>18</b><small>Expenses</small></div>
+      <div class="stat"><b>1 mo</b><small>Member</small></div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Account</h3></div>
+      <div class="card">
+        <div class="setrow">
+          <span class="si"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+          <span class="sl">Account Information</span>
+          <svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+        <div class="setrow">
+          <span class="si"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="sl">Change Password</span>
+          <svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+        <div class="setrow" style="border-bottom:none">
+          <span class="si"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+          <span class="sl">Theme</span>
+          <span class="sv">Black &amp; White</span>
+        </div>
+        <div class="themeseg"><span>Dark</span><span>Light</span><span class="on">Black &amp; White</span></div>
+        <div class="setrow">
+          <span class="si"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
+          <span class="sl">Apartment</span>
+          <span class="sv">Downtown Loft</span>
+          <svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+        <div class="setrow">
+          <span class="si"><svg class="ic" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/></svg></span>
+          <span class="sl">Notifications</span>
+          <span class="toggle"></span>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>Your Data</h3></div>
+      <div class="card">
+        <div class="setrow">
+          <span class="si"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>
+          <span class="sl">Export Data</span>
+          <svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+        <div class="setrow">
+          <span class="si"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span>
+          <span class="sl">Sign Out</span>
+          <svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+        <div class="setrow danger">
+          <span class="si"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span>
+          <span class="sl">Delete My Account</span>
+          <svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="nav" id="nav">
+  <a data-nav="dashboard" href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6h-6v6H3z"/></svg>Home</a>
+  <a data-nav="activity" href="#"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Activity</a>
+  <span class="add"><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M12 5v14M5 12h14"/></svg></span>
+  <a data-nav="roommates" href="#"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.6M17.8 15.4c2 .6 3.2 2 3.7 4.6"/></svg>Roommates</a>
+  <a data-nav="profile" href="#"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Profile</a>
+</nav>
+
+<script>
+  var q = new URLSearchParams(location.search).get('screen') || 'dashboard';
+  var NAVSCREENS = { dashboard:1, activity:1, roommates:1, profile:1 };
+  document.querySelectorAll('.screen').forEach(function(s){
+    s.classList.toggle('on', s.getAttribute('data-name') === q);
+  });
+  document.querySelectorAll('#nav a').forEach(function(a){
+    a.classList.toggle('on', a.getAttribute('data-nav') === q);
+  });
+  document.getElementById('nav').style.display = NAVSCREENS[q] ? 'flex' : 'none';
+  document.getElementById('tag').textContent = 'UBER B&W THEME · ' + q.toUpperCase();
+  document.title = 'Rentify Uber B&W — ' + q;
+</script>
+</body>
+</html>
