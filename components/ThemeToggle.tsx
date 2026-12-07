@@ -30,7 +30,7 @@ const OPTIONS: {
   { name: "basic", label: "Basic theme", bg: "#FFFFFF", border: "2px solid #9CA3AF", icon: Contrast, iconColor: "#000000" },
 ];
 
-// Selected ring: 2px offset in the card colour + 3px ring in the theme accent.
+// Selected ring: 2px offset in the card colour + 2px ring in the theme accent.
 const RING: Record<ThemeName, { offset: string; ring: string }> = {
   dark: { offset: "#181a1b", ring: "#82d0ad" },
   light: { offset: "#13202C", ring: "#43FFDC" },
@@ -52,7 +52,7 @@ export function ThemeToggle() {
   };
 
   return (
-    <div className="flex items-center gap-3" role="group" aria-label="Theme">
+    <div className="flex items-center gap-2.5" role="group" aria-label="Theme">
       {OPTIONS.map((o) => {
         const Icon = o.icon;
         const selected = theme === o.name;
@@ -63,16 +63,16 @@ export function ThemeToggle() {
             onClick={() => pick(o.name)}
             aria-label={o.label}
             aria-pressed={selected}
-            className="h-[46px] w-[46px] shrink-0 cursor-pointer rounded-full p-0 flex items-center justify-center"
+            className="h-[32px] w-[32px] shrink-0 cursor-pointer rounded-full p-0 flex items-center justify-center"
             style={{
               backgroundColor: o.bg,
               border: o.border,
               boxShadow: selected
-                ? `0 0 0 2px ${RING[theme].offset}, 0 0 0 5px ${RING[theme].ring}`
+                ? `0 0 0 2px ${RING[theme].offset}, 0 0 0 4px ${RING[theme].ring}`
                 : undefined,
             }}
           >
-            <Icon className="h-[22px] w-[22px]" color={o.iconColor} strokeWidth={2} />
+            <Icon className="h-[16px] w-[16px]" color={o.iconColor} strokeWidth={2} />
           </button>
         );
       })}
