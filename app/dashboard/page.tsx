@@ -95,11 +95,6 @@ export default async function DashboardPage() {
   const netBalance = netBalances.get(currentUserId) ?? 0;
   const currency = apartment.currency;
 
-  // Greeting (text only — headers never show the user's avatar)
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-  const firstName = (session.user.name || "there").split(" ")[0];
-
   // Peer balances from simplified debts (positive share = they owe you).
   const roomiesToOwe = users
     .filter((u) => u.id !== currentUserId)
@@ -144,12 +139,6 @@ export default async function DashboardPage() {
 
       <ScrollArea className="flex-1">
         <div className="px-3 py-6 sm:px-6 space-y-6 text-left">
-          {/* Greeting */}
-          <div className="mb-[4px]">
-            <p className="text-xs font-semibold text-zinc-500">{greeting},</p>
-            <h2 className="text-[37px] font-extrabold text-zinc-100 tracking-tight">{firstName}</h2>
-          </div>
-
           {/* Net balance hero (v0 pattern — dark gradient in both themes) */}
           <div className="v0-hero rounded-[26px] p-4 relative overflow-hidden shadow-xl">
             <div className="flex flex-col gap-4 relative z-10">
